@@ -1,6 +1,13 @@
 // The imported app owns its forms. Keep its React tree mounted across approved routes.
 (() => {
  const initial = new URLSearchParams(location.search);
+ if(initial.get('scene')==='audit' || initial.get('screen')==='mentor-audit'){
+   const target=new URL('/',location.origin);
+   target.searchParams.set('screen','mentor-form');
+   target.searchParams.set('scenario','fresh');
+   location.replace(target);
+   return;
+ }
  const registry = window.MENTOR_SCREENS;
  const token = initial.get('token');
  let screen = initial.get('screen'), scenario = initial.get('scenario');
@@ -29,12 +36,13 @@
   const expected = entry.sourceScreen || id;
   return [product, root].every(el => el && el.dataset.role === entry.role && el.dataset.ticket === entry.ticket && el.dataset.hubScreen === expected)
    && (id !== 'mentor-form' || root.classList.contains('is-creating') === (scene !== 'owner-edit'))
-   && (id !== 'mentor-calendar' || !!root.querySelector('.mp-owner-actions [aria-label="編輯資料"]'));
+   && (id !== 'mentor-calendar' || !!root.querySelector('.mp-owner-actions .mp-profile-edit'));
  };
  const selectors = {
-  'favorite-toggle':'.mp-actions [aria-pressed]', 'favorite-login':'[role=dialog]:has(.f753-primary)', 'mentor-reviews':'.mp-reviews', 'mentor-booking':'.xc-plan-rail', 'mentor-profile':'.mp-identity-section', header:'.xt-topbar', member:'.xt-member-card', booking:'.xt-welcome-next', input:'main input:not([type=hidden])',
-  textarea:'main textarea', chip:'.xt-compact-chip', profile:'main[data-hub-screen]', avatar:'.fr-portrait,.xt-profile-identity img',
-  toast:'[role=status]', button:'main button'
+  ...window.HUB_DIRECTORY_SELECTORS,
+  'favorite-login':'[role=dialog]:has(.f753-primary)', 'mentor-reviews':'.mp-reviews', 'mentor-booking':'.xc-plan-rail', 'mentor-profile':'.mp-identity-section', header:'.xt-topbar', member:'.xt-member-card', booking:'.xt-welcome-next', input:'main input:not([type=hidden])',
+  textarea:'main textarea', chip:'.xt-compact-field .xt-compact-chip', profile:'main[data-hub-screen]', avatar:'.fr-portrait,.xt-profile-identity img',
+  button:'main button'
  };
  let lastRole;
  const roleOf = () => document.querySelector('.xt-product[data-member="guest"]')?'guest':document.querySelector('.identity-header[data-role]')?.dataset.role;
@@ -91,7 +99,7 @@
  function refresh(){
   const product=document.querySelector('.xt-product');
   if(!product)return;
-  const planRail=product.querySelector('.xc-public .mp-booking:has(> .xc-plan-rail)');
+  const planRail=product.querySelector('.mp-booking:has(> .xc-plan-rail)');
   if(planRail!==observedPlanRail){
    planSizeObserver.disconnect();
    observedPlanRail=planRail;
@@ -133,7 +141,7 @@
   const person=product.dataset.person||'';
 
   if(openingEmptyEditor && current==='mentee-profile-empty' && matches(product,'mentee-profile')){
-   const edit=product.querySelector('.mp-backend-action');
+   const edit=product.querySelector('.mp-profile-edit');
    if(edit){openingEmptyEditor=false;edit.click();}
    return;
   }
@@ -159,13 +167,6 @@
    if(verified && !product.dataset.hubScreen && page!==outbound){
     outbound=page;send('mentor-extension',{page});
    }
-   return;
-  }
-  // Review shortcuts select fixtures without resetting the source app's session role.
-  // Open the target through the Hub so its role and local demo data match a direct visit.
-  if(next[0]!==screen && screen==='mentor-audit'){
-   const target=next.join('/');
-   if(outbound!==target){outbound=target;send('navigate',{screen:next[0],scenario:next[1]});}
    return;
   }
   window.applyHubLegacyState?.(next[0],next[1],product);

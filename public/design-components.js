@@ -30,7 +30,7 @@
   }
   group('booking-payment','841',mentor,[
     ['HoldCountdown','時段保留倒數','.xc-hold','checkout','顯示剩餘分秒，最後一分鐘切換提醒狀態。'],
-    ['PaymentMethod','付款方式','.xc-payment-options','checkout','選取信用卡後，前往藍新完成付款。'],
+    ['PaymentMethod','付款方式','.xc-payment-options','checkout','信用卡支援 Visa、Mastercard、JCB，選取後顯示勾選狀態。'],
     ['ReceiptEmail','收據寄送 Email','.xc-form-block:has(input[type=email])','checkout','收據寄送列為第 02 段，Email 為必填。'],
     ['OrderSummary','訂單摘要','.xc-order-summary','checkout','列出導師、方案、日期、時間與付款金額。'],
     ['PaymentConsent','付款同意列','.xc-consent','checkout','同意條款後可繼續付款，條款可以獨立開啟。'],
@@ -40,13 +40,20 @@
     ['PaymentRules','付款與退款說明','.xc-refund-rules','checkout','在送出前查看取消與退款規則。']
   ]);
   group('public-profile','840',mentor,[
-    ['BookingPlanCard','方案卡與最快可約標記','.xc-plan-card','default','方案名稱與單次費用並列，接續說明、最近可約時段與選擇按鈕。方案清單隨整頁捲動。'],
+    ['BookingPlanCard','會談方案卡','.xc-plan-option .xc-plan-card','default','公開頁與本人頁共用時長、名稱、費用和說明。公開頁可選擇方案。本人頁採一致的中性卡面，從方案欄管理時段。'],
     ['CalendarSlots','日期與可預約時段','.xc-calendar-slots','booking-paid','選取日期後顯示對應時段。'],
     ['QuestionnaireFields','方案事前問卷','.xc-questionnaire','booking-paid','只列導師自訂題目，未設定題目時省略。'],
     ['BookingSelection','預約視窗與方案摘要','.xc-booking-dialog','booking-free','同一視窗選擇時段、作答並送出。'],
     ['RoleBookingNotice','預約身分提醒','.xc-booking-role-toast','public-mentor','導師嘗試預約時停留原頁，以可關閉浮動通知提醒切換身分。'],
     ['LevelPopover','等級徽章與說明','.mp-level-group','default','點擊等級旁圖示查看級距。'],
     ['ExpandableReview','長評價收合','.xm-review-content','reviews','長評價可展開並收回。'],
+  ]);
+  group('public-profile','830',mentor,[
+    ['ProfileTags','個人頁技能與主題標籤','#xt-mentor-profile :is(.mp-services > .xt-compact-chips, .mp-skills > :is(.mp-skill-tags,.xt-member-card__skills)) > li','default','導師服務與學員想加強的技能使用淡品牌色。導師專業能力與學員想了解的主題使用白底、中性細框。兩款皆為唯讀，隨內容換行。']
+  ]);
+  group('mentor-form','830',mentor,[
+    ['Checkbox','勾選框','button[role="checkbox"],input[type="checkbox"]:not([aria-hidden="true"],[role="switch"],.fr-switch *)','fresh','選取時顯示品牌青綠底與白色勾號。','Checkbox'],
+    ['RemoveAction','項目刪除按鈕','form button.bg-status-error-default[aria-haspopup="dialog"]:has(>svg),button.fr-danger[data-xm-size="icon"],:is(.p3-entry-actions,.p3-inline-actions) button.p3-danger:has(>svg)','owner-edit','刪除項目使用淡紅底與深紅字或圖示，保留既有確認流程。純圖示款的按鈕為 44 × 44px。'],
   ]);
   group('mentor-growth','746',mentor,[
     ['LevelProgress','導師等級與升級進度','.xm-level-card','growth-l2','顯示目前等級、有效時數及下一級差額。'],
@@ -79,10 +86,10 @@
     ['BankVerification','收款帳戶驗證','.xc-bank-settings','income-settings-missing','支援未設定、審核中及退件情境。']
   ]);
   group('mentor-bookings','842',mentor,[
-    ['ReservationPlan','預約方案與費用','.xc-booking-plan-line','bookings-upcoming','顯示方案與當次費用。'],
-    ['ReservationAnswers','問卷回答摺疊列','.xc-booking-questions:not(.booking-private-reason)','bookings-upcoming','有問卷回答時顯示。題數與箭頭並列，點整列展開題目和回答。'],
+    ['ReservationPlan','預約方案與費用','.xc-booking-plan-line','bookings-upcoming','顯示方案與當次費用。窄版的金額靠右，與問卷列右緣對齊。'],
+    ['ReservationAnswers','問卷回答摺疊列','.xc-booking-questions:not(.booking-private-reason)','bookings-upcoming','有問卷回答時顯示。窄版收合列與展開內容皆從頭像左緣延伸至金額右緣。題數與箭頭靠右，點整列可展開或收合。答案使用灰階 600 與一般字重。'],
     ['PrivateReason','本人填寫的取消或婉拒原因','.booking-private-reason','bookings-history','只有原因填寫者的卡片提供查看入口。'],
-    ['BookingActions','預約卡操作列','.booking-actions','bookings-history','聯絡入口與會談操作分列左右，依角色和狀態呈現。']
+    ['BookingActions','預約卡操作列','.booking-actions','bookings-history','寬版在左側聯絡，會談操作靠右。窄版採獨立白卡，滿寬主按鈕在上，次操作置中在下。卡片與主按鈕共用圓角。']
   ]);
   group('team-support','829',mentor,[
     ['ContributionAmount','支持金額與自訂金額','.p2-amount-options','support','選擇預設金額或自行輸入。'],
@@ -159,8 +166,11 @@
     ['HoursAdjustment','時數調整提醒','.xl-notice','growth-refund','退款扣回時數後保留已取得的等級。']
   ]);
   group('public-profile','840',mentor,[
-    ['PlanAvailability','最快可約時段','.xc-plan-next','default','顯示方案最近可預約的日期與時間。'],
+    ['PlanAvailability','最快可約標籤','.xc-public .xc-plan-option > .xt-card-badge','default','導師公開頁以品牌淡底及標籤標出最早有空位的方案。無可用時段時隱藏標籤。白色膠囊為 80 × 28px，使用 12px 一般字重與 0.08em 字距。'],
     ['QuestionSelect','單選問卷選項','.xc-questionnaire [role=combobox]','booking-paid','開啟選單作答，回到題目可看到先前選項。']
+  ]);
+  group('mentor-calendar','837',mentor,[
+    ['OwnerPlanManage','設定時段與管理方案','.xc-owner-plan-manage','owner-empty','導師可從方案欄進入後台的時段設定。尚無上架方案時也保留此入口。']
   ]);
   group('mentee-growth','844',growth,[
     ['JourneyTasks','任務記錄','.p3-task-list','growth','會談任務依所屬紀錄呈現。'],
@@ -190,10 +200,11 @@
     'team-support':{'payment-method':'support-checkout','receipt-email':'support-checkout','payment-consent':'support-checkout'},
     'feedback-tip':{'payment-method':'tip-checkout','receipt-email':'tip-checkout','contribution-checkout':'tip-checkout','contribution-amount':'tip-feedback','contribution-failure':'tip-failed','feedback':'tip-feedback','rating':'tip-feedback'},
     'mentee-edit':{'editor-nav':'default','editor-save-bar':'default','compact-picker':'default','direction-tabs':'default','experience-rows':'default'},
-    'mentor-calendar':{'social-links':'owner','level-popover':'owner','expandable-review':'owner-reviews'},
-    'public-profile':{'social-links':'default','booking-form':'booking-paid'},
+    'mentee-profile':{'profile-tags':'default'},
+    'mentor-calendar':{'social-links':'owner','level-popover':'owner','expandable-review':'owner-reviews','mentor-booking':'owner','booking-plan-card':'owner','profile-tags':'owner'},
+    'public-profile':{'social-links':'default','booking-form':'booking-paid','mentor-booking':'default'},
     'mentor-search':{'mentor-filter':'default','notification-bell':'default'},
-    chat:{'private-reason':'booking-mentor-reasons','booking-actions':'booking-mentor','reservation':'booking-mentor','feedback':'booking-mentor-history'},
+    chat:{'private-reason':'booking-mentor-reasons','booking-actions':'booking-mentor','reservation':'booking-mentor','feedback':'booking-mentor-history','profile-tags':'profile-v2'},
     'mentor-reservations':{'private-reason':'history','booking-actions':'default','reservation':'default','feedback':'history'},
     'mentee-reservations':{'private-reason':'history','booking-actions':'default','reservation':'default','feedback':'history'},
     'mentor-bookings':{'reservation':'bookings-upcoming','feedback':'bookings-history'},
@@ -224,16 +235,16 @@
     ['LinksEditor','七平台連結欄位','#group-links','owner-edit','依平台驗證網址，支援 GitHub 和個人網站。','LinksSection']
   ]);
   group('public-profile','830',mentor,[
-    ['ProfileIndustries','產業標籤','.mp-industry-tags','default','依填寫產業顯示標籤。'],
+    ['ProfileIndustries','產業標籤','.mp-industry-tags,.mp-about-hashtags','default','依填寫產業顯示標籤。'],
     ['ProfileExperience','閱讀版經歷列','.xt-experience-rows','default','工作與教育經歷共用日期、標題及描述的排列。'],
     ['MentorSummary','導師摘要列','.mp-summary','default','並列評分、完成場次、經驗與地點。','MentorSummaryBar'],
     ['LevelBadge','導師等級徽章','.xl-badge,.xl-pill','default','L1 至 L5 各具對應標記，可搭配等級說明。'],
     ['MentorHeader','身分導覽與帳號選單','header.identity-header','default','依身分與裝置寬度顯示導覽、未讀通知、帳號及身分切換。']
   ]);
   group('mentor-bookings','842',mentor,[
-    ['ReservationDetails','預約卡明細','.xc-booking-plan-line','bookings-upcoming','呈現方案、款項與自訂問卷答案；取消或婉拒原因只提供給填寫者。'],
-    ['BookingContact','預約卡聯絡入口','.contact-booking','bookings-upcoming','由預約卡開啟與該對象的聊聊，包含首次聯絡。'],
-    ['BookingHistoryStatus','歷史紀錄狀態','.status-badge','bookings-history','終止或異常狀態顯示在卡片右上，會談操作位於右下。']
+    ['ReservationDetails','預約卡明細','.xc-booking-plan-line','bookings-upcoming','窄版日期與會談時間同列，從頭像左緣起排。方案金額靠右，自訂問卷收合與展開時皆對齊同一組邊界。取消或婉拒原因由填寫者查看。'],
+    ['BookingContact','預約卡聯絡入口','.contact-booking','bookings-upcoming','寬版在操作列顯示圖示與文字。窄版保留卡片右上角的聯絡圖示，可開啟與該筆預約對象的聊聊。'],
+    ['BookingHistoryStatus','歷史紀錄狀態','.booking-history .booking-status .status-badge:not(.p2-reviewed,.p2-tipped)','bookings-history','已取消、已婉拒或未進行的狀態標示位於卡片右上。手機的聯絡圖示位於下一列的日期與時間旁。']
   ]);
   group('mentor-plans','837',mentor,[
     ['PlanPreview','方案編輯即時摘要','.xm-plan-summary','plan-paid','依目前輸入呈現方案名稱、時長、價格等資料。'],
@@ -249,21 +260,20 @@
     ['PoolSearch','導師關鍵字搜尋','.p2-search-bar','mentor-search','搜尋職位、公司或領域，送出後更新導師清單。'],
     ['PoolPopularJobs','熱門職位快捷篩選','.p2-popular','mentor-search','點職位更新關鍵字與符合條件的導師。'],
     ['PoolFilters','導師技能、主題及產業篩選','.p2-filter-dialog','mentor-search-filters','技能、主題可複選，產業單選；套用後回到導師列表。'],
-    ['PoolCard','搜尋結果導師卡','.p2-mentor-card','mentor-search','顯示職稱、公司、擅長方向與收藏狀態，可開啟同一位導師的公開頁。'],
+    ['MentorCardTag','導師卡主題標籤','.p2-card-tags > span,.f753-tags > span','default','主題名稱以淺灰底、深色字的無框膠囊呈現。標籤依空間換行，剩餘數量以 +N 顯示。','Tag'],
+    ['PoolCard','搜尋結果導師卡','.p2-mentor-card,.f753-card','mentor-search','顯示職稱、公司、擅長方向與收藏狀態，可開啟同一位導師的公開頁。'],
     ['PoolEmpty','導師搜尋無符合結果','.p2-empty','mentor-search-empty','保留搜尋條件，提供清除篩選的入口。']
   ]);
   group('mentor-components','830',mentor,[
     ['AvatarPolicy','導師／學員頭像對照','.avatar-policy','components','切換身分後實際操作預設圖與真人照片限制。'],
     ['GalleryQuestionType','回答類型互動範例','.fr-questionnaire-demo','components','選擇回答類型後即時顯示當前選項。']
   ]);
-  group('mentor-audit','830',mentor,[
-    ['MentorAudit','PRD 對照與情境入口','.fr-audit','audit','依需求查看核對紀錄，由 ticket 與情境連結前往驗收。']
-  ]);
   group('mentor-form','830',mentor,[
     ['LeaveEditorDialog','離開編輯確認','[role=dialog]:has(button[class*=destructive])','leave','有未儲存資料時可繼續編輯，或捨棄本次變更離開。'],
     ['InlineValidation','表單錯誤提示','.xt-inline-error,[aria-invalid=true]','required-error','儲存前定位未通過驗證的欄位；保留已輸入資料。']
   ]);
   group('mentor-bookings','842',mentor,[
+    ['ContextAction','圖示文字按鈕','button[data-context-action="icon"]','bookings-upcoming','圖示在前，使用中性膠囊底色，滑入時加深。'],
     ['BookingTabs','預約紀錄分頁','.booking-tabs','bookings-upcoming','依角色切換即將到來、待回覆與歷史紀錄。'],
     ['BookingReasonInput','取消與婉拒原因輸入','.fr-booking-dialog textarea.form-textarea','bookings-pending','取消或婉拒時必須填寫原因，送出後在本人歷史卡查看。'],
     ['BookingRefund','取消付費預約退款說明','.xc-booking-refund','bookings-upcoming','依取消角色及與會談的時間距離顯示退款結果。']
@@ -271,9 +281,11 @@
   group('feedback-tip','834',mentor,[
     ['AutoCancelNotice','預約自動取消提醒','.booking-auto-notice','mentee-auto-cancelled','未獲回覆而自動取消的場次不開放評價。'],
     ['RatingPrivacy','評價姓名遮罩提示','.privacy-info','tip-feedback','評分步驟的說明可透過鍵盤取得，提示公開評價會遮罩姓名。'],
-    ['ReviewedBadge','已評價與已贊助標示','.p2-reviewed,.p2-tipped','tip-success','學員歷史卡分別標示回饋與贊助完成狀態。']
+    ['ReviewedBadge','已評價標示','.booking-history .booking-status .p2-reviewed','mentee-history','有評分的學員歷史卡在右上顯示「已評價」，可從卡片底部的「查看回饋」展開紀錄。'],
+    ['SponsoredBadge','已贊助標示','.booking-history .booking-status .p2-tipped','tip-success','免費場次完成贊助後，在學員歷史卡右上顯示「已贊助」及金額，與「已評價」並列。']
   ]);
   group('mentor-welcome','830',mentor,[
+    ['StatusRow','圖示狀態列','.xt-status-row','welcome','淺灰底搭配品牌色圖示，末端放置操作按鈕或倒數。'],
     ['BookingSetupAction','開放可預約時段入口','.xt-activation-task--standalone','welcome','由導師建立完成頁前往設定時段，也可從頁尾先返回本人頁。']
   ]);
   // Shared controls and illustrations from the mentor component manifest.
@@ -305,7 +317,45 @@
       if(!screen.components.includes(id))screen.components.push(id);
     }
   }
-  usedOn('role-switch','role-shared','mentor-header');
+  usedOn('mentor-form','owner-edit','chip');
+  usedOn('mentee-edit','default','chip checkbox remove-action');
+  usedOn('signup','default','checkbox');
+  usedOn('onboarding','step3','checkbox');
+  usedOn('mentor-plans','plan-paid','remove-action');
+  usedOn('milestones','growth','checkbox remove-action');
+  usedOn('mentee-growth','growth','checkbox remove-action');
+  usedOn('mentor-search','mentor-search-filters','checkbox');
+  usedOn('booking-payment','checkout','checkbox');
+  usedOn('team-support','support-checkout','checkbox');
+  usedOn('feedback-tip','tip-checkout','checkbox payment-consent');
+  const historyScenarios = {
+    'mentor-bookings':'bookings-history', 'mentor-reservations':'history',
+    'mentee-reservations':'history', history:'default',
+    chat:'booking-mentor-history', 'feedback-tip':'mentee-history',
+  };
+  for (const [screen, scene] of Object.entries(historyScenarios)) {
+    usedOn(screen, scene, 'reservation booking-actions booking-contact booking-history-status');
+  }
+  for (const [screen, scene] of Object.entries({
+    'mentee-reservations':'history', history:'default', chat:'booking-mentee-history', 'feedback-tip':'mentee-history',
+  })) {
+    usedOn(screen, scene, 'reviewed-badge');
+  }
+  const guestExamples = {
+    home:'default', about:'default', terms:'default', privacy:'default', maintenance:'default',
+    signin:'default', signup:'default', onboarding:'step1', verify:'default', verified:'default',
+    forgot:'default', 'forgot-sent':'default', reset:'default', 'reset-done':'default',
+    'login-feedback':'signin', 'mentor-search':'guest', 'public-profile':'guest',
+    chat:'guest', 'team-support':'support-guest',
+  };
+  for (const [screenId, scenario] of Object.entries(guestExamples)) {
+    usedOn(screenId, scenario, 'guest-header');
+  }
+  usedOn('role-switch','role-shared','mentor-header pool-card favorite-card favorite-toggle level-badge mentor-card-tag');
+  usedOn('public-profile','public-mentor','pool-card favorite-card mentor-card-tag');
+  usedOn('chat','profile-v2','profile-industries');
+  usedOn('history','default','mentor-recommendations');
+  usedOn('mentee-reservations','history','mentor-recommendations');
   usedOn('team-support','support-checkout','payment-fields rule-hint commerce-art');
   usedOn('feedback-tip','tip-checkout','payment-fields contribution-summary rule-hint commerce-art');
   usedOn('mentor-income','income','rule-hint commerce-art');
@@ -313,6 +363,13 @@
   usedOn('mentee-profile','default','profile-industries profile-experience');
   usedOn('mentee-edit','default','edit-header edit-name editable-avatar job-experience education links-editor');
   usedOn('mentor-calendar','owner','profile-industries profile-experience mentor-summary level-badge');
+  usedOn('booking-payment','checkout','status-row');
+  usedOn('mentor-calendar','owner','context-action');
+  usedOn('mentee-profile','default','context-action');
+  usedOn('mentor-plans','plans-filled','context-action');
+  usedOn('public-profile','default','context-action');
+  usedOn('mentor-welcome','welcome','context-action');
+  usedOn('feedback-tip','mentee-history','context-action');
   usedOn('mentor-form','fresh','mentor-header');
   usedOn('mentor-welcome','welcome','mentor-header');
   usedOn('mentor-bookings','bookings-upcoming','status-pill');
@@ -321,9 +378,16 @@
   usedOn('mentor-search','default','level-badge mentor-header favorites-header favorite-card favorite-toggle');
   usedOn('mentor-search','menu','account-menu identity-switch');
   usedOn('mentor-search','favorite-login','favorite-login');
-  usedOn('favorites','default','level-badge pool-card favorite-card favorite-toggle favorites-header');
+  usedOn('favorites','default','level-badge pool-card favorite-card favorite-toggle favorites-header mentor-card-tag');
   usedOn('favorites','empty-favorites','favorites-empty');
-  usedOn('mentor-audit','audit','mentor-header');
+  usedOn('public-profile','saved','favorite-toggle toast');
+  usedOn('mentor-search','favorite-saved','toast');
+  usedOn('favorites','favorite-removed','toast');
+  usedOn('history','failure','toast');
+  usedOn('login-feedback','single','toast');
+  usedOn('mentor-form','save-error','toast');
+  usedOn('chat','favorite-login','favorite-toggle');
+  usedOn('chat','reservation-failure','toast');
   // The shared account header is also available from ordinary product routes.
   // Pick a signed-in example for screens that include guest or modal fixtures.
   const accountExamples={
@@ -333,7 +397,7 @@
     'mentor-reservations':'default','mentee-reservations':'default',favorites:'default',chat:'list',
     'mentor-growth':'growth-l2','mentor-bookings':'bookings-upcoming','mentor-plans':'plans-filled',
     'mentor-income':'income','booking-payment':'checkout','team-support':'support','feedback-tip':'mentee-history',
-    'mentor-audit':'audit','role-switch':'role-shared','mentee-growth':'growth',
+    'role-switch':'role-shared','mentee-growth':'growth',
     milestones:'growth','growth-report':'report-owner'
   };
   for(const [id,example] of Object.entries(accountExamples)) {
@@ -355,16 +419,17 @@
     page.components.push(id);
   }
   const direct = {
-    header:'header',button:'main button,footer button',avatar:'.mp-avatar img,.avatar,.fr-portrait img',
+    ...window.HUB_DIRECTORY_SELECTORS,
+    header:'[data-hub-header="guest"],header',
+    button:'.hp-button,.p3-dual-track a,.bg-brand-500:is(button,a,[role=button]):not([role=checkbox],[aria-selected]),a.inline-flex.border-brand-500,button.inline-flex.border-brand-500,.primary-button:not(.danger-button),.f753-primary,.send-button,.xt730-primary,#xt740-full .xt-btn',
+    avatar:'.mp-avatar img,.avatar,.fr-portrait img',
     feedback:'.xt730-dialog,.xt-card,.feedback-dialog,.fr-booking-dialog:has(.feedback-step)',rating:'.xt730-stars,.xt-stars,.rating-stars',
     reservation:'.xt730-history-item,.booking-card',input:'main input:not([type=hidden])',textarea:'main textarea',
-    hero:'.hp-hero',quote:'.hp-quotes',chip:'.xt-compact-chip',member:'.xt-member-card',booking:'.xt-welcome-next',
+    hero:'.hp-hero',quote:'.hp-quotes',chip:'.xt-compact-field .xt-compact-chip',member:'.xt-member-card',booking:'.xt-welcome-next',
     profile:'.xt-profile-block,.editor-section','chat-files':'.sent-file','chat-composer':'.composer-area','chat-list':'.conversation-list','chat-thread':'.chat-room',
     'mentor-filter':'.p2-filter-dialog,.f753-filter,[aria-label*="篩選"]','booking-form':'.xc-booking-dialog,.reservation-form',
     'favorites-header':'[data-hub-component="favorites-header"],header.identity-header',
-    'favorite-toggle':'[data-hub-component="favorite-toggle"],.mp-actions button[aria-pressed],.p2-card-save',
     'favorite-login':'[data-hub-component="favorite-login"],[role="dialog"]:has(.f753-primary)',
-    'favorite-card':'[data-hub-component="favorite-card"],.p2-mentor-card',
     'favorites-empty':'[data-hub-component="favorites-empty"]',
     'account-menu':'[data-hub-component="account-menu"],.identity-menu',
     'notification-bell':'[aria-label="通知"],[aria-label="開啟通知選單"]'
@@ -448,7 +513,7 @@
     'CommerceUI.tsx':'hold-countdown calendar-slots questionnaire-fields booking-plan-card plan-availability question-select threshold-marker status-pill ledger-empty',
     'ActivationChecklist.tsx':'booking-setup-action','BookingFlow.tsx':'booking-selection','BookingRoleNotice.tsx':'role-booking-notice','BookingOutcome.tsx':'booking-outcome processing-indicator',
     'Checkout.tsx':'payment-result payment-rules payment-consent','PaymentFields.tsx':'payment-method receipt-email payment-fields',
-    'Bookings.tsx':'booking-actions feedback-edit booking-contact booking-history-status booking-tabs booking-reason-input booking-refund auto-cancel-notice rating-privacy reviewed-badge','ReservationDetails.tsx':'reservation-details reservation-plan reservation-answers private-reason',
+    'Bookings.tsx':'booking-actions feedback-edit booking-contact booking-history-status booking-tabs booking-reason-input booking-refund auto-cancel-notice rating-privacy reviewed-badge sponsored-badge','ReservationDetails.tsx':'reservation-details reservation-plan reservation-answers private-reason',
     'SharedAvailability.tsx':'availability-grid availability-overrides schedule-legend','Plans.tsx':'plan-list-row plan-editor plan-questions bank-required plan-preview',
     'Growth.tsx':'hours-ledger level-rules growth-loading growth-error hours-adjustment','Income.tsx':'transaction-detail payout-record bank-verification account-status',
     'IncomeVisuals.tsx':'revenue-sources','RevenueOverview.tsx':'recent-transactions',
@@ -458,8 +523,8 @@
     'CompactCategoryField.tsx':'compact-picker','AvatarPolicy.tsx':'avatar-chooser avatar-policy','EditableProfileImages.tsx':'editable-avatar',
     'MentorReadView.tsx':'mentee-summary mentor-summary profile-industries','ProfileSections.tsx':'profile-empty profile-experience',
     'LevelVisual.tsx':'level-badge level-popover','MentorHeader.tsx':'identity-switch identity-trigger identity-banner',
-    'App.tsx':'identity-confirmation mentor-audit leave-editor-dialog','QuestionnaireSelect.tsx':'gallery-question-type question-type',
-    'MentorSearch.tsx':'mentor-recommendations pool-search pool-filters pool-card pool-popular-jobs pool-empty',
+    'App.tsx':'identity-confirmation leave-editor-dialog','QuestionnaireSelect.tsx':'gallery-question-type question-type',
+    'MentorSearch.tsx':'mentor-recommendations pool-search pool-filters pool-card favorite-card pool-popular-jobs pool-empty',
     'src/components/profile/edit/ReorderControl.tsx':'experience-rows'
   };
   for(const [file,ids] of Object.entries(files))
@@ -467,20 +532,173 @@
   for(const c of D.components.filter(item=>item.sourceFile)){
     c.mapping='導師站 v72 · app/'+c.sourceFile+(c.sourceComponent?' · '+c.sourceComponent.export:'');
   }
+  for (const [id, file, ticket] of [
+    ['status-row', 'StatusRow.tsx', '841'], ['context-action', 'ContextAction.tsx', '842'],
+    ['booking-plan-card', 'CommerceUI.tsx', '840'], ['plan-availability', 'CommerceUI.tsx', '840'],
+    ['owner-plan-manage', 'MentorReadView.tsx', '837'],
+  ]) {
+    const component = D.components.find(c => c.id === id);
+    component.sourceFile = file;
+    component.mapping = 'Design Hub · scripts/mentor-hub.patch · app/' + file;
+    component.catalogDate = '2026-11-25';
+    component.changes.unshift({ticket, date:'2026-11-25', text:component.rules[0]});
+  }
   // A design composed of Storybook controls is still a Hub design unless its own case exists.
   const relatedStories={
-    'direction-tabs':'MenteeDirectionPreferenceSection','pool-card':'MentorCard','pool-search':'MentorPoolSearchBar',
+    'direction-tabs':'MenteeDirectionPreferenceSection','pool-search':'MentorPoolSearchBar',
     'pool-popular-jobs':'PopularPositionChips','pool-filters':'MentorFilterDropdown','mentor-header':'Header',
     'identity-switch':'UserDropdown','edit-header':'EditPageHeader','editable-avatar':'AvatarUpload',
     'rule-hint':'Popover','period-control':'Tabs','calendar-slots':'Calendar','profile-experience':'ExperienceSection'
   };
   const canonical = window.HUB_STORY_REFERENCES;
+  const reservation = D.components.find(c=>c.id==='reservation');
+  reservation.rules = [
+    '桌機、平板與手機共用白卡和近白冷灰畫布。每張卡顯示一筆預約，展開內容維持同一寬度。',
+    '歷史卡的狀態位於姓名列右端。桌機在卡片底部左側聯絡對方，右側查看紀錄或回饋。清單寬度在 640px 以內時，聯絡圖示與日期時間同列靠右，會談操作留在底部。',
+  ];
+  const bookingContact = D.components.find(c=>c.id==='booking-contact');
+  bookingContact.rules = ['寬版於卡片底部左側顯示聯絡圖示與文字。窄版即將到來與待回覆卡的聯絡圖示在姓名列右端，歷史卡的聯絡圖示在日期時間右端。'];
+  for (const id of ['reservation','booking-history-status','reviewed-badge','sponsored-badge','booking-actions','booking-contact']) {
+    const component = D.components.find(c=>c.id===id);
+    component.catalogDate = '2026-11-25';
+    component.mapping = 'Design Hub · scripts/mentor-hub.patch（Bookings.tsx）、public/shared/context-actions.css'
+      + (id==='sponsored-badge'?'':'、public/shared/booking-layout.js（聊聊預約）');
+    component.changes.unshift({ticket:['reviewed-badge','sponsored-badge'].includes(id)?'834':'842',date:component.catalogDate,text:component.rules[0]});
+  }
+  const bookingStories = [
+    ['導師已確認會談','history-mentor-confirmed-with-public-rating'],
+    ['學員已評價','history-mentee-rated-public'],
+    ['學員待回饋','history-mentee-needs-feedback'],
+  ].map(([name,state])=>({name,url:D.storybook+'?path=/story/'+encodeURIComponent(canonical.ReservationCard.split('--')[0]+'--'+state)}));
+  M.newDesigns.reservation = {level:'組合元件',scope:reservation.rules[0],reuse:bookingStories};
+  const directoryCardRules = [
+    '白色卡面使用 16px 圓角。照片內縮 8px，使用 8px 內圓角。內文左右 16px，底部 24px。',
+    '桌機與平板照片比例 412:292，手機 332:292。桌機卡片上限 414px，手機上限 334px；少量結果維持相同卡寬。',
+    '同一清單的卡片等寬等高，底部主題列對齊。桌機與平板欄距 20px，手機列距 24px。',
+    '姓名使用深色標題字與等級並列，右側以品牌色顯示平均分數。姓名、職稱與公司、完成場次依序排列，相鄰兩列各留 8px。後兩列同為 12px，職稱與公司用較深的灰字，場次用較淺的灰字，顯示「已完成 N 場配對課程」。無評分與場次時收起對應資訊。',
+    '工作經驗位於照片內。簡介上方的分隔線與內文相隔 20px，簡介到下方標籤至少留 20px。主題使用淺灰底、深色字膠囊，並隨內容換行。點卡面開啟該位導師個人頁，右上書籤可獨立切換收藏。',
+  ];
+  for (const [id,ticket] of [['pool-card','839'],['favorite-card','753']]) {
+    const component = D.components.find(c=>c.id===id);
+    component.rules = [...directoryCardRules];
+    component.catalogDate = '2026-11-25';
+    component.changes.unshift({ticket,date:component.catalogDate,text:'導師搜尋與收藏清單採等高卡片，姓名、職稱與場次的列距為 8px，職稱與場次同為 12px 並以深淺區分，底部主題採用無框的淺灰底標籤。'});
+    component.mapping = 'MentorSearch.tsx · public/shared/mentor-cards.css';
+  }
+  const cardTag = D.components.find(c=>c.id==='mentor-card-tag');
+  cardTag.rules.push('文字 12px、行高 18px，膠囊最小高度 26px。上下各留 4px、左右各留 8px，標籤間距 8px。卡片列出前兩個主題，超過時以獨立的 +N 膠囊顯示其餘數量。');
+  cardTag.kind = '基礎元素';
+  cardTag.code = 'src/components/mentor-pool/mentor-card/Tag.tsx';
+  cardTag.mapping = 'Storybook · MentorPool / Tag · public/shared/mentor-cards.css';
+  cardTag.catalogDate = '2026-11-25';
+  cardTag.changes = [{ticket:'839',date:cardTag.catalogDate,text:'導師卡的主題沿用前端 Tag 並採用淺灰實底、深色文字、膠囊圓角。'}];
+  M.newDesigns[cardTag.id] = {level:cardTag.kind, scope:cardTag.rules[0], reuse:[
+    ['一般標籤','default'], ['短標籤','short-label'], ['長標籤','long-label'],
+  ].map(([name,state])=>({name,url:D.storybook+'?path=/story/'+encodeURIComponent(canonical.Tag.split('--')[0]+'--'+state)}))};
+  const recommendations = D.components.find(c=>c.id==='mentor-recommendations');
+  recommendations.rules = ['同組推薦卡等高並沿用相片圓角。姓名採 16px 標題字，職稱 14px，公司使用 12px 輔助字。「查看導師」按鈕位於卡片底部，開啟該位導師的公開頁。'];
+  recommendations.catalogDate = '2026-11-25';
+  recommendations.changes.unshift({ticket:'834',date:recommendations.catalogDate,text:recommendations.rules[0]});
+  const mentorCardStories = [
+    ['平均分與完成場次','default'],['無評分與場次','no-ratings-or-sessions'],
+    ['長姓名','long-name-with-rating'],['已收藏','bookmarked'],
+  ].map(([name,state])=>({name,url:D.storybook+'?path=/story/'+encodeURIComponent(canonical.MentorCard.split('--')[0]+'--'+state)}));
+  for (const id of ['pool-card','favorite-card']) {
+    M.newDesigns[id] = {level:'組合元件', scope:directoryCardRules[0], reuse:mentorCardStories};
+  }
+  const bookmark = D.components.find(c=>c.id==='favorite-toggle');
+  bookmark.code = 'src/components/favorites/MentorBookmarkButton.tsx';
+  bookmark.commit = '11b02711eac24dc20e359a9d654d69ed4ace0b8f';
+  bookmark.mapping = 'Storybook · Favorites / MentorBookmarkButton。卡片使用浮在照片上的按鈕，個人頁使用頁首書籤。';
+  bookmark.catalogDate = '2026-11-25';
+  bookmark.rules.push('照片右上角的白底書籤為 44 × 44px、圓角 16px，距卡片上緣與右緣各 16px。未收藏時顯示深灰輪廓，已收藏時顯示品牌色實心書籤。');
+  bookmark.changes.unshift({ticket:'753',date:bookmark.catalogDate,text:'補齊卡片與導師公開頁的收藏狀態、按鈕尺寸及對應 Storybook 案例。'});
+  M.newDesigns[bookmark.id] = {level:bookmark.kind, scope:bookmark.rules[0], reuse:[
+    ['卡片 · 未收藏','unfavorited-overlay'], ['卡片 · 已收藏','favorited-overlay'],
+    ['個人頁 · 未收藏','profile-header-outline'], ['個人頁 · 已收藏','profile-header-outline-favorited'],
+    ['訪客收藏','guest-unauthenticated'],
+  ].map(([name,state])=>({name,url:D.storybook+'?path=/story/'+encodeURIComponent(canonical.MentorBookmarkButton.split('--')[0]+'--'+state)}))};
+  const toast = D.components.find(c=>c.id==='toast');
+  toast.catalogDate = '2026-11-25';
+  toast.rules = ['通知浮在頁首下方，外框圓角 16px 並帶陰影。可使用關閉鈕收起。',
+    '收藏導師、登入後收藏與取消收藏的成功提示採白底，文字和關閉叉號共用品牌青綠色。失敗採錯誤提示，可關閉後重試。'];
+  toast.mapping = 'Storybook · Toast 提供一般與錯誤狀態。收藏成功提示的文字、關閉鈕與陰影沿用 Design Hub 通知樣式。';
+  toast.changes.unshift({ticket:'758',date:toast.catalogDate,text:'收藏與取消收藏成功提示統一採白底、品牌色文字及關閉叉號。'});
+  M.newDesigns[toast.id] = {level:toast.kind,scope:toast.rules[0],reuse:[
+    ['一般提示','default'],['錯誤提示','destructive'],
+  ].map(([name,state])=>({name,url:D.storybook+'?path=/story/'+encodeURIComponent(canonical.Toast.split('--')[0]+'--'+state)}))};
+  const checkbox = D.components.find(c=>c.id==='checkbox');
+  checkbox.mapping='Design Hub · public/shared/design-system.css · 勾選框的底色、勾號與鍵盤焦點';
+  const removeAction = D.components.find(c=>c.id==='remove-action');
+  removeAction.mapping='Design Hub · public/shared/context-actions.css · 經歷、方案問卷與里程碑刪除入口';
+  const profileTags = D.components.find(c=>c.id==='profile-tags');
+  for(const component of [checkbox,removeAction,profileTags]){
+    component.catalogDate='2026-11-25';
+    component.changes=[{ticket:'830',date:component.catalogDate,text:component.rules[0]}];
+  }
+  profileTags.mapping = 'Design Hub · public/shared/design-system.css · MentorReadView / MenteeReadView';
+  profileTags.rules.push('字級 12px、行高 18px、最小高度 30px。左右各留 12px，相鄰標籤間距 8px。');
+  M.newDesigns['profile-tags'] = {
+    level:'共用區塊', scope:'導師和學員個人頁共用同一組唯讀標籤尺寸。',
+    reuse:[
+      ['導師服務','mentor-services'], ['導師專業能力','mentor-expertise'],
+      ['學員想加強的技能','mentee-skill-enhancement'], ['學員想了解的主題','mentee-talk-topics'],
+    ].map(([name,state])=>({name, url:D.storybook+'?path=/story/'+encodeURIComponent(canonical.ProfileBadgeSection.split('--')[0]+'--'+state)})),
+  };
+  const guestStories = [['Header','guest-state'], ['GuestActionButtons','confirmed-guest'], ['HamburgerMenu','guest']];
+  M.newDesigns['guest-header'] = {
+    level:'共用區塊', scope:'首頁的公開導覽與兩個帳號入口沿用相同的響應式排列。',
+    reuse:guestStories.map(([name,state])=>({
+      name, url:D.storybook+'?path=/story/'+encodeURIComponent(canonical[name].split('--')[0]+'--'+state),
+    })),
+  };
   for(const [id,name] of Object.entries(relatedStories)){
     if(!canonical[name]) continue;
     const c=D.components.find(item=>item.id===id);
     M.newDesigns[id] ||= {level:c.kind,scope:c.rules[0],reuse:[]};
     M.newDesigns[id].reuse.push({name,url:D.storybook+'?path=/story/'+encodeURIComponent(canonical[name])});
   }
+  // Concrete control usages in the integrated forms. Keep generic controls
+  // discoverable alongside their domain-specific parent in each screen's catalog.
+  const formControls = {
+    home: ['button'],
+    chat: ['button'],
+    privacy: ['button'],
+    terms: ['button'],
+    favorites: ['button'],
+    'role-switch': ['button'],
+    'mentee-growth': ['button'],
+    milestones: ['button'],
+    'growth-report': ['button'],
+    'mentor-search': ['input', 'button'],
+    'public-profile': ['button'],
+    'mentee-edit': ['input', 'textarea'],
+    'booking-payment': ['input'],
+    'team-support': ['input'],
+    'feedback-tip': ['input'],
+  };
+  for (const [screenId, controls] of Object.entries(formControls)) {
+    const screen = get(screenId);
+    for (const id of controls) if (!screen.components.includes(id)) screen.components.push(id);
+  }
+  for (const field of D.components.filter(c => c.id === 'input' || c.id === 'textarea')) {
+    field.rules.push('直排表單的標籤與欄位間距為手機 12px、平板與桌機 16px。相鄰欄位組間距為 24px。', '精簡彈窗的標籤與欄位間距為 12px。', '獨立欄位的外圓角為 16px，組合欄位的相接邊平齊。');
+  }
+  for (const component of D.components.filter(c => ['account-menu','leave-editor-dialog','role-booking-notice'].includes(c.id))) {
+    component.rules.push('獨立浮層的外框使用 16px 圓角。');
+  }
+  const button = D.components.find(component => component.id === 'button');
+  button.rules = [
+    '一般主按鈕採品牌青綠底與 14px Regular 白字。大型款字級為 15px，兩種尺寸共用 16px 外圓角。',
+    '白字陰影的不透明度為 7%，向下偏移 0.5px。品牌外框款使用白底、綠字及細框。',
+    '停用的實心主按鈕以淡色底及白字顯示。滑入、按下及鍵盤焦點維持相同尺寸。',
+  ];
+  button.examples = {...button.examples, home:'default', chat:'favorite-login',
+    favorites:'empty-favorites', 'role-switch':'role-notice-mentor',
+    'mentee-growth':'growth-empty', milestones:'milestone', 'growth-report':'report-login'};
+  const input = D.components.find(component => component.id === 'input');
+  input.examples = {...input.examples, 'mentor-search':'mentor-search', 'mentee-edit':'default',
+    'booking-payment':'checkout', 'team-support':'support-checkout', 'feedback-tip':'tip-checkout'};
   for(const c of D.components) {
     c.screens=D.screens.filter(s=>s.components.includes(c.id)).map(s=>s.id);
     const story=c.story||storyNames[c.id]||M.existing[c.id]?.name;

@@ -25,11 +25,11 @@
       'image-error': '.xt-image-upload-error', 'save-error': '.xt-toast', saving: '.editor-header [aria-busy=true], .editor-header button:disabled', leave: dialog,
     },
     'mentor-welcome': {'card-back': '.xt-member-card'},
-    'mentor-calendar': {'owner-reviews': review, 'owner-reviews-expanded': review, 'owner-empty': '.mp-plans'},
+    'mentor-calendar': {'owner-reviews': review, 'owner-reviews-expanded': review, 'owner-empty': '.xc-owner-plan-rail .xc-empty'},
     'public-profile': {
       reviews: review, 'no-reviews': '.mp-review-empty', 'public-mentor': '.xc-booking-role-toast',
       'public-no-plans': '.xc-plan-rail .xc-empty', 'public-unavailable': '.xc-plan-rail .xc-empty',
-      login: dialog, failure: '.xt-toast', saved: '.mp-actions [aria-pressed=true]',
+      login: dialog, failure: '.xt-toast[role=alert]', saved: '.xt-toast[data-notice=favorite]',
       'booking-free': '.xc-booking-dialog', 'booking-paid': '.xc-booking-dialog', 'booking-no-questions': '.xc-booking-dialog',
     },
     'mentor-search': {
@@ -70,7 +70,19 @@
     },
   };
 
-  window.hubMentorEntry = ({screen,scenario}) => {
+  window.hubMentorEntry = ({screen,scenario,component}) => {
+    if ((screen === 'mentor-search' && scenario === 'favorite-saved') ||
+        (screen === 'favorites' && scenario === 'favorite-removed')) {
+      return {target:'.xt-toast[data-notice=favorite]',prepare(doc) {
+        const win=doc.defaultView, fixture=win.hubFavorites?.noticeExample;
+        if (!fixture || !doc.querySelector('.p2-pool-grid')) return false;
+        win.dispatchEvent(new win.CustomEvent('hub-favorite-notice',{detail:fixture.title}));
+        return true;
+      }};
+    }
+    if (component === 'feedback-edit') {
+      return open('.booking-review-heading', '.booking-history:has(.p2-reviewed) .booking-actions .text-action', 'center');
+    }
     if (screen === 'role-switch') {
       if (scenario.startsWith('role-notice-')) {
         const role = scenario === 'role-notice-mentor' ? 'Mentor' : 'Mentee';

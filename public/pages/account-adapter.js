@@ -5,7 +5,7 @@
   const module = params.get('module'), scenario = params.get('scenario') || 'default';
   const route = (params.get('route') || '').split('?')[0];
   const member = params.get('memberRole');
-  const sharedRoute = ['/about','/terms','/privacy'].includes(route);
+  const sharedRoute = ['/about','/terms','/privacy','/maintenance'].includes(route);
   let reopen = params.get('menuOpen') === '1';
   const installed = new Map();
   const post = (type, data) => parent.postMessage({channel:'xt-hub', token:params.get('token'), type, ...data}, location.origin);

@@ -1,0 +1,269 @@
+/* The chat snapshot consumes whole CSS colors. Preserve that API while reading
+   the same product palette and meanings as the native HSL frontend. */
+html:root {
+  --color-text-primary: var(--ds-fg);
+  --color-text-secondary: var(--ds-fg-secondary);
+  --color-text-tertiary: var(--ds-fg-muted);
+  --color-text-disable: var(--ds-fg-disabled);
+  --color-text-white: hsl(var(--ds-text-white-hsl));
+  --color-background-bottom: var(--ds-surface-muted);
+  --color-background-bottom-secondary: var(--ds-surface-subtle);
+  --color-background-white: var(--ds-surface);
+  --color-background-border: var(--ds-border);
+  --color-background-hover: var(--ds-surface-hover);
+  --color-brand-50: var(--ds-brand-subtle);
+  --color-brand-100: var(--ds-brand-weak);
+  --color-brand-200: hsl(var(--ds-brand-200-hsl));
+  --color-brand-300: hsl(var(--ds-brand-300-hsl));
+  --color-brand-400: hsl(var(--ds-brand-400-hsl));
+  --color-brand-500: hsl(var(--ds-brand-500-hsl));
+  --color-brand-600: hsl(var(--ds-brand-600-hsl));
+  --color-brand-700: var(--ds-brand-ink);
+  --color-brand-800: hsl(var(--ds-brand-800-hsl));
+  --color-brand-900: hsl(var(--ds-brand-900-hsl));
+  --color-gray-100: hsl(var(--ds-gray-100-hsl));
+  --color-gray-200: hsl(var(--ds-gray-200-hsl));
+  --color-gray-300: hsl(var(--ds-gray-300-hsl));
+  --color-gray-400: hsl(var(--ds-gray-400-hsl));
+  --color-gray-500: hsl(var(--ds-gray-500-hsl));
+  --color-gray-600: hsl(var(--ds-gray-600-hsl));
+  --color-gray-700: hsl(var(--ds-gray-700-hsl));
+  --color-gray-800: hsl(var(--ds-gray-800-hsl));
+  --color-gray-900: hsl(var(--ds-gray-900-hsl));
+  --color-status-success-default: var(--ds-success);
+  --color-status-success-active: hsl(var(--ds-status-success-active-hsl));
+  --color-status-error-default: var(--ds-danger);
+  --color-status-error-active: hsl(var(--ds-status-error-active-hsl));
+  --color-status-warning-default: var(--ds-warning);
+  --color-status-warning-active: hsl(var(--ds-status-warning-active-hsl));
+  --color-status-info-default: var(--ds-info);
+  --color-status-info-active: hsl(var(--ds-status-info-active-hsl));
+  --color-blue-default: hsl(var(--ds-blue-default-hsl));
+  --color-blue-active: hsl(var(--ds-blue-active-hsl));
+  --color-pink-default: hsl(var(--ds-pink-default-hsl));
+  --color-pink-active: hsl(var(--ds-pink-active-hsl));
+  --color-jade-default: hsl(var(--ds-jade-default-hsl));
+  --color-jade-active: hsl(var(--ds-jade-active-hsl));
+  --color-lime-default: hsl(var(--ds-lime-default-hsl));
+  --color-lime-active: hsl(var(--ds-lime-active-hsl));
+  --color-orange-default: hsl(var(--ds-orange-default-hsl));
+  --color-orange-active: hsl(var(--ds-orange-active-hsl));
+  --color-purple-default: hsl(var(--ds-purple-default-hsl));
+  --color-purple-active: hsl(var(--ds-purple-active-hsl));
+  --color-light: hsl(var(--ds-light-hsl));
+  --color-dark: hsl(var(--ds-dark-hsl));
+  --color-avatar-background: hsl(var(--ds-avatar-background-hsl));
+  --color-avatar-border: hsl(var(--ds-avatar-border-hsl));
+  --color-avatar-overlay: hsl(var(--ds-avatar-overlay-hsl));
+  --color-auth-gradient-1: hsl(var(--ds-auth-gradient-1-hsl));
+  --color-auth-gradient-2: hsl(var(--ds-auth-gradient-2-hsl));
+  --color-auth-gradient-3: hsl(var(--ds-auth-gradient-3-hsl));
+  --color-mentor-hero-gradient-1: hsl(var(--ds-mentor-hero-gradient-1-hsl));
+  --color-mentor-hero-gradient-2: hsl(var(--ds-mentor-hero-gradient-2-hsl));
+  --color-mentor-hero-gradient-3: hsl(var(--ds-mentor-hero-gradient-3-hsl));
+  --color-mentor-hero-gradient-4: hsl(var(--ds-mentor-hero-gradient-4-hsl));
+  --color-navy: hsl(var(--ds-navy-hsl));
+  --color-logo-blue: hsl(var(--ds-logo-blue-hsl));
+  --color-bd-blue: hsl(var(--ds-bd-blue-hsl));
+  --color-marketing-orange: hsl(var(--ds-marketing-orange-hsl));
+  --color-landing-purple-light: hsl(var(--ds-landing-purple-light-hsl));
+  --brand: var(--ds-brand-fill);
+  --brand-dark: var(--ds-brand-ink);
+  --brand-light: var(--ds-brand-weak);
+  --ink: var(--ds-fg);
+  --muted: var(--ds-fg-muted);
+  --line: var(--ds-border);
+}
+
+#xt-mentor-profile {
+  --xt-ink: var(--ds-fg);
+  --xt-secondary: var(--ds-fg-secondary);
+  --xt-muted: var(--ds-fg-muted);
+  --xt-border: var(--ds-border);
+  --xt-brand-text: var(--ds-brand-ink);
+}
+
+/* Radix mounts chat dialogs beside the application root. */
+:is(#root, .confirm-dialog) :is(.outline-button,.f753-outline,.danger-button) {
+  height:var(--ds-control-height);
+  border-radius:var(--ds-radius-control);
+  font-size:var(--ds-font-control);
+}
+#root .booking-card .booking-actions :is(.outline-button,.danger-button) {
+  height:var(--ds-control-height-sm);
+  min-height:var(--ds-control-height-sm);
+}
+:is(#root, .confirm-dialog) :is(.primary-button:where(:not(.danger-button)),.f753-primary,.send-button),
+#root .header-actions .outline-button,
+#root .f753-header-actions .f753-outline {
+  box-sizing:border-box;
+  height:var(--ds-action-height);
+  min-height:var(--ds-action-height);
+  min-width:var(--ds-action-min-width);
+  padding:0 var(--ds-action-padding-x);
+  border-radius:var(--ds-action-radius);
+  font-size:var(--ds-action-font-size);
+  font-weight:var(--ds-action-font-weight);
+  line-height:var(--ds-action-line-height);
+}
+#root #xt-mentor-profile .reservation-form > .primary-button {
+  height:var(--ds-action-height);
+  border-radius:var(--ds-action-radius);
+}
+#root .f753-search .f753-primary {
+  padding-inline:var(--ds-action-padding-x-sm);
+}
+#root .send-button {
+  min-width:0;
+  width:var(--ds-action-height);
+  padding:0;
+}
+:is(#root, .confirm-dialog) :is(.primary-button:where(:not(.danger-button)),.f753-primary,.send-button,.chat-fab) {
+  background-color:var(--ds-action-primary-bg);
+  border-color:var(--ds-action-primary-bg);
+  color:var(--ds-action-primary-fg);
+  text-shadow:var(--ds-action-primary-text-shadow);
+  &:hover:not(:disabled,[aria-disabled=true]) {
+    background-color:var(--ds-action-primary-hover);
+    border-color:var(--ds-action-primary-hover);
+  }
+  &:active:not(:disabled,[aria-disabled=true]) {
+    background-color:var(--ds-action-primary-active);
+    border-color:var(--ds-action-primary-active);
+  }
+  &:is(:disabled,[aria-disabled=true]) {
+    background-color:var(--ds-action-disabled-bg);
+    border-color:var(--ds-action-disabled-bg);
+    color:var(--ds-action-disabled-fg);
+    text-shadow:none;
+    opacity:1;
+  }
+}
+:is(#root, .confirm-dialog) :is(.outline-button,.f753-outline) {
+  background-color:var(--ds-surface);
+  border-color:var(--ds-border);
+  color:var(--ds-fg);
+}
+:is(#root, .confirm-dialog) :is(.outline-button,.f753-outline):hover:not(:disabled,[aria-disabled=true]) { background-color:var(--ds-surface-hover); }
+:is(#root, .confirm-dialog) :is(.outline-button,.f753-outline):is(:disabled,[aria-disabled=true]) { color:var(--ds-fg-disabled); }
+:is(#root, .confirm-dialog) :is(.header-actions .outline-button,.f753-header-actions .f753-outline):not(:disabled,[aria-disabled=true]) {
+  background-color:var(--ds-surface);
+  border-color:var(--ds-action-outline-border);
+  color:var(--ds-action-outline-fg);
+  text-shadow:none;
+  &:hover { background-color:var(--ds-brand-subtle); }
+  &:active { background-color:var(--ds-brand-weak); }
+}
+:is(#root, .confirm-dialog) .danger-button {
+  background-color: var(--ds-danger);
+  border-color: var(--ds-danger);
+  color: var(--ds-on-danger);
+}
+:is(#root, .confirm-dialog) .danger-button:hover:not(:disabled) {
+  background-color: color-mix(in srgb,var(--ds-danger) 90%,var(--ds-fg));
+}
+:is(#root, .confirm-dialog) .danger-button:disabled { opacity: .55; }
+
+html:has(#root .booking-page), body:has(#root .booking-page) { background-color: var(--ds-page-canvas); }
+.booking-card { background: var(--ds-surface); border-radius: var(--ds-radius-card); }
+.bubble:not(.removed) { background-color: var(--ds-surface); }
+.own .bubble:not(.removed) { background-color: var(--ds-chat-bubble-own); }
+.search-wrap, .composer, .login-page input, .field-label :is(textarea,select) {
+  background-color: var(--ds-field-bg);
+  border-color: var(--ds-field-border);
+}
+:is(.search-wrap,.composer):has(:focus-visible) {
+  border-color: var(--ds-focus);
+  box-shadow: 0 0 0 2px var(--ds-focus);
+}
+:where(button,a,input,textarea,select):focus-visible { outline-color: var(--ds-focus); }
+
+/* The guest chat entry uses the same stacked credentials as product sign-in. */
+.login-page form { row-gap:var(--ds-field-group-gap); }
+.login-page form > label { row-gap:var(--ds-field-label-gap); }
+.login-page form > .field-error {
+  margin-block-start:calc(var(--ds-space-2) - var(--ds-field-group-gap));
+}
+
+.dialog-overlay { background-color: var(--ds-overlay); }
+.confirm-dialog {
+  color: var(--ds-fg);
+  background-color: var(--ds-surface);
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-dialog);
+  box-shadow: var(--ds-shadow-dialog);
+}
+/* The cancellation prompt and its textarea are siblings of the dialog footer. */
+.confirm-dialog:has(> p + .form-textarea) {
+  row-gap:var(--ds-space-4);
+  & > p + .form-textarea {
+    margin-block-start:calc(var(--ds-field-dialog-label-gap) - var(--ds-space-4));
+  }
+}
+.dialog-overlay.feedback-overlay {
+  background: var(--ds-scrim-feedback);
+  -webkit-backdrop-filter: blur(var(--ds-blur-feedback));
+  backdrop-filter: blur(var(--ds-blur-feedback));
+}
+.confirm-dialog.feedback-dialog {
+  border-radius: var(--ds-feedback-radius);
+  box-shadow: var(--ds-shadow-feedback);
+}
+.confirm-dialog .field-label:has(textarea,select) { row-gap:var(--ds-field-dialog-label-gap); }
+.feedback-dialog p + :is(.choice-row,.reason-options) { margin-block-start:var(--ds-field-dialog-label-gap); }
+.feedback-dialog :is(.choice-row,.reason-options) label {
+  border-radius: var(--ds-radius-control-sm);
+  background: var(--ds-field-bg);
+  border-color: var(--ds-field-border);
+}
+.feedback-dialog :is(.choice-row,.reason-options) label:hover { background: var(--ds-brand-subtle); }
+.feedback-dialog :is(.choice-row,.reason-options) label:has(:checked) {
+  background: var(--ds-brand-subtle);
+  border-color: var(--ds-brand-ink);
+}
+.rating-stars { color: var(--ds-rating-on); }
+
+.f753-toast, .app-toast {
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-control);
+  box-shadow: var(--ds-shadow-toast);
+}
+:is(.f753-toast,.app-toast).is-error {
+  background: var(--ds-danger);
+  border-color: var(--ds-danger);
+  color: var(--ds-on-danger);
+}
+
+/* The directory and embedded mentor profile also appear as chat entry points. */
+.dm-tabs > button { color: var(--ds-fg-secondary); }
+.dm-tabs > button[aria-selected=true] { color: var(--ds-brand-ink); border-bottom-color: var(--ds-brand-ink); }
+.dm-tabs > button:hover { background-color: var(--ds-brand-subtle); }
+.dm-tabs span, #xt-mentor-profile .xt-compact-chip {
+  background: var(--ds-brand-weak);
+  color: var(--ds-brand-ink);
+  border-radius: var(--ds-radius-pill);
+}
+.dm-day[aria-pressed=true] > span, #xt-mentor-profile .mp-day[aria-pressed=true] > span {
+  background: var(--color-brand-500);
+  color: var(--ds-fg);
+}
+.dm-day:disabled, #xt-mentor-profile .mp-day:disabled { color: var(--ds-fg-disabled); }
+.dm-day:not(:disabled):hover > span, #xt-mentor-profile .mp-day:not(:disabled):hover > span {
+  box-shadow: inset 0 0 0 1px var(--ds-brand-ink);
+}
+.dm-day:focus-visible, #xt-mentor-profile .mp-day:focus-visible { outline-color: var(--ds-focus); }
+#xt-mentor-profile .reservation-form {
+  row-gap:var(--ds-field-group-gap);
+}
+#xt-mentor-profile .reservation-form fieldset { margin-block-end:0; }
+#xt-mentor-profile .reservation-form legend { margin-block-end:var(--ds-field-label-gap); }
+.f753-card, .f753-search, .f753-bookmark { background-color: var(--ds-surface); border-color: var(--ds-border); }
+.f753-search:focus-within { box-shadow: 0 0 0 2px var(--ds-focus); }
+.f753-bookmark { color: var(--ds-fg); border-radius: var(--ds-radius-control-sm); }
+.f753-bookmark[aria-pressed=true] { color: var(--ds-brand-ink); }
+.f753-bookmark:hover { background-color: var(--ds-brand-subtle); border-color: var(--ds-brand-ink); }
+.f753-empty > span { color: var(--ds-brand-ink); background: var(--ds-brand-subtle); }
+.xl-ladder li[data-state=earned] + li::before,
+.xl-ladder li[data-state=earned] + li[data-state=current]::before { background: var(--ds-chart-primary); }

@@ -15486,7 +15486,9 @@ function Chat({ state: s, setState, open, back, find, send, retry, toast }) {
 var import_react11 = __toESM(require_react(), 1);
 var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
 function Bookings({ state: s, setState, contact, toast, heading, showHours = false, feedbackUnlisted = false }) {
-  const cards = s.bookingRecords || bookingSeeds.map((card) => feedbackUnlisted && card.id === "h1" ? { ...card, feedback: { ...card.feedback, isPublic: false } } : card);
+/* HUB_BOOKING_LAYOUT */
+  const {listRef, compact} = window.HubBookingLayout.useBookingList(import_react11);
+/* HUB_BOOKING_END */  const cards = s.bookingRecords || bookingSeeds.map((card) => feedbackUnlisted && card.id === "h1" ? { ...card, feedback: { ...card.feedback, isPublic: false } } : card);
   const allReservations = [...(s.reservations || []).filter((b) => !cards.some((c) => c.id === b.id)).map((b) => ({ ...b, tab: "pending" })), ...cards];
   const setCards = (update) => setState((prev) => ({ ...prev, bookingRecords: update(allReservations) }));
   const [expanded, setExpanded] = (0, import_react11.useState)(null), [action, setAction] = (0, import_react11.useState)(null), [reply, setReply] = (0, import_react11.useState)(""), [feedback, setFeedback] = (0, import_react11.useState)(null);
@@ -15509,7 +15511,7 @@ function Bookings({ state: s, setState, contact, toast, heading, showHours = fal
       label,
       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: allCards.filter((b) => b.tab === key).length })
     ] }, key)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-list", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-list", /* HUB_BOOKING_LIST */ref:listRef, /* HUB_BOOKING_END */children: [
       !rows.length && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-empty", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(CalendarDays, { size: 28 }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: tab === "pending" ? "\u76EE\u524D\u6C92\u6709\u5F85\u56DE\u8986\u7684\u9810\u7D04" : tab === "upcoming" ? "\u76EE\u524D\u6C92\u6709\u5373\u5C07\u5230\u4F86\u7684\u9810\u7D04" : "\u76EE\u524D\u6C92\u6709\u6B77\u53F2\u7D00\u9304" })
@@ -15518,7 +15520,7 @@ function Bookings({ state: s, setState, contact, toast, heading, showHours = fal
         const p = s.people.find((p2) => p2.id === b.person);
         const reason = privateBookingReason(b, s.role);
         const unlisted = !mentor && b.feedback?.isPublic === false;
-        return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: `booking-card booking-${b.tab}`, children: [
+        return /* HUB_BOOKING_CARD */window.HubBookingLayout.archivedCard(import_react11, compact, b, mentor, /* HUB_BOOKING_END *//* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: `booking-card booking-${b.tab}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-identity", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Avatar, { person: p }),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
@@ -15600,7 +15602,7 @@ function Bookings({ state: s, setState, contact, toast, heading, showHours = fal
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { className: "primary-button", onClick: () => setAction({ card: b, kind: "\u63A5\u53D7\u9810\u7D04" }), children: "\u63A5\u53D7\u9810\u7D04" })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { className: "primary-button danger-button", onClick: () => setAction({ card: b, kind: "\u53D6\u6D88\u9810\u7D04" }), children: "\u53D6\u6D88\u9810\u7D04" }) : null })
           ] })
-        ] }, b.id);
+        ] }, b.id)/* HUB_BOOKING_CLOSE */)/* HUB_BOOKING_END */;
       })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Modal, { open: !!action, title: action?.kind || "", onClose: close, actions: action && action.kind !== "\u6703\u8B70\u8CC7\u8A0A" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
@@ -16083,7 +16085,7 @@ function MentorPool({ onSelect }) {
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("strong", { className: "f753-rating", children: "8.5 / 10" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "f753-role", children: "Senior UX Designer \xB7 CreativeUX Design Studio" }),
-            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "f753-completed", children: "\u5DF2\u5B8C\u6210 128 \u5834 1-on-1" }),
+            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "f753-completed", children: "\u5DF2\u5B8C\u6210 128 \u5834\u914D\u5C0D\u8AB2\u7A0B" }),
             /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { children: "\u900F\u904E\u7814\u7A76\u8207\u8A2D\u8A08\uFF0C\u5E6B\u52A9\u4F60\u91D0\u6E05\u8077\u6DAF\u65B9\u5411\u8207\u4F5C\u54C1\u96C6\u7684\u4E0B\u4E00\u6B65\u3002" }),
             /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "f753-tags", children: [
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: "UI Design" }),

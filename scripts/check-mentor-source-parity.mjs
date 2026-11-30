@@ -44,7 +44,13 @@ for (const reference of Object.values(references)) {
   assert.ok(reference.version.startsWith('v'+imported.siteVersion+' · '),reference.id);
   mapped.add(reference.scene);
 }
-const missing = scenes.map(([scene])=>scene).filter(scene=>!mapped.has(scene));
+// v25 intentionally retires the internal FR audit from the product catalog.
+// Its legacy Hub deep link still resolves to the mentor form; every other
+// source scenario must have a current product screen or design reference.
+assert.equal(routes['mentor-audit'],undefined);
+assert.ok(!mapped.has('audit'));
+assert.match(read('hub.js'),/if\(S\.screen==='mentor-audit'\)\{S\.screen='mentor-form';S\.scenario='fresh';S\.ticket='all';\}/);
+const missing = scenes.map(([scene])=>scene).filter(scene=>scene!=='audit'&&!mapped.has(scene));
 assert.deepEqual(missing,[],'Source scenarios missing from Hub screens and design references: '+missing.join(', '));
 for(const canonical of mentorComponents){
   const matches = hub.components.filter(c=>c.sourceComponent?.id===canonical.id);

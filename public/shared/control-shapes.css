@@ -1,0 +1,155 @@
+/* Shared rectangular surfaces in the embedded product clients. Several snapshots scope
+   their styles to an app ID, while Radix mounts menus and fields directly under body. */
+:is(#xt742, #xtmentee, #root, #xt-mentor-profile, html) :is(
+  .xt-profile-setting-card, .mp-profile-empty, .mentor-guidelines, .fr-aside-card,
+  .xt-slot-editor, .xt-slot-list > p, .xt-resume, .xt-guide-placeholder,
+  .xt-activation__panel, .xt-activation__error, .xt-activation-task,
+  .xt-member-card, .xt-member-card__face, .xt-avatar-dialog,
+  .mentor-editor .editor-cover, .mentor-editor .xt-field-control > .mb-4.rounded-lg,
+  .mp-level-info > div, .profile-reorder-menu, .xt-compact-panel, .xt-compact-selector,
+  .xm-account-menu, .xm-field-menu, .xm-date-popover, .xm-period-control, .xt-cover-upload-error, .xt-toast,
+  .xl-hero, .xl-progress, .xl-stat, .xl-track-card, .xl-ledger, .xl-empty-hours,
+  .xl-state, .xl-notice, .xl-intro, .xl-skeleton > div, .xm-level-milestones .xm-milestone, .xl-popover, .xl-popover .xl-ladder, .xl-rules,
+  .fr-growth-hero, .fr-journey, .fr-journey details > div, .fr-adjustment, .fr-status-banner,
+  .fr-segment, .fr-plan-editor, .fr-plan-list, .fr-plan-list > article, .fr-question, .fr-time-grid,
+  .xm-growth-overview, .xm-growth-stats > div, .xm-dashboard-stats, .xm-level-card,
+  .xm-activity-card, .xm-choice-card, .xm-availability, .xm-shared-summary,
+  .xm-schedule-summary, .xm-custom-slots, .xm-date-bookings, .xm-mobile-transactions,
+  .xm-wallet, .xm-finance-analysis, .xm-revenue-trend, .xm-revenue-wallet,
+  .xm-revenue-recent, .xm-revenue-sources, .xm-revenue-bank, .xm-period-tooltip,
+  .xc-empty, .xc-payment-result-icon, .xc-processing-card, .xc-plan-card, .xc-resume-payment, .xc-selected-plan,
+  .xc-calendar-slots, .xc-demo-calendar, .xc-hold, .xc-checkout-grid > form,
+  .xc-payment-options > label, .xc-order-summary, .xc-refund-rules, .xc-payment-alert,
+  .xc-income-summary, .xc-balance-stats, .xc-threshold, .xc-payout-calendar, .xc-bank-row,
+  .xc-add-bank, .xc-breakdown, .xc-payout-record, .xc-upload, .xc-account-notice,
+  .xc-booking-questions, .xc-booking-refund, .xc-income-chart, .xc-income-mix,
+  .xc-income-metric, .xc-chart-card, .xc-mix-card, .xc-income-section, .xc-bank-settings,
+  .xc-booking-dialog, .xc-gateway-dialog, .xc-terms-dialog, .xc-transaction-dialog,
+  .fr-plan-bank-dialog, .xm-dialog, .p2-support-dialog, .p2-filter-dialog, .p2-thanks-dialog,
+  .p2-search-bar, .p2-contribution-summary, .p2-payment-failure, .p2-recommendations article,
+  .email-card, .pool-card, .pool-search, .dm-calendar, .dm-expertise-row,
+  .booking-feedback, .booking-note, .reservation-note-preview, .feedback-noshow-warning,
+  .confirm-dialog, .fr-booking-dialog, .choice-row label, .feedback-dialog .reason-options label,
+  .f753-search, .f753-toast, .f753-login, .app-toast, .notification-popover,
+  .emoji-picker, .message-menu, .search-wrap, .composer, .sent-file, .unavailable-notice,
+  .paused-booking, .inbox-overview .conversation, .chat-shell .conversation,
+  .p3-card, .p3-hint, .p3-account-menu, .p3-profile-summary dl, .p3-experience-form,
+  .p3-getting-started, .p3-growth-hero, .p3-timeline-item, .p3-skill-map, .p3-report-mini,
+  .p3-report-sheet, .p3-modal, .p3-modal [role="dialog"], .p3-modal-session, .p3-auth-card,
+  .p3-role-options button, .p3-stat-grid > div, .p3-toast, .journey-sheet,
+  .xt-compact-panel .border-background-border.rounded-md,
+  [role="dialog"].bg-background-white.shadow-lg:not(.xt-category-sheet),
+  [role="alertdialog"].bg-background-white.shadow-lg
+) {
+  border-radius: var(--ds-radius-control, 16px);
+}
+
+/* The legacy modals declare their own radii as important on both desktop and mobile. */
+:is(#xt742, #root, html) :is(
+  .xl-intro, .xc-booking-dialog, .xc-gateway-dialog, .xc-terms-dialog, .xc-transaction-dialog,
+  .f753-login
+) {
+  border-radius: var(--ds-radius-control, 16px) !important;
+}
+
+/* Input areas and menu rows use the same outline. Circular selection indicators,
+   range tracks, date cells, and the switches inside these forms retain their shapes. */
+:is(#xt742, #xtmentee, #root, html) :is(
+  .xt-field-control, .mp-name-editor, .xc-field, .fr-plan-form, .fr-plan-editor,
+  .xc-bank-settings, .xc-booking-form, .xc-checkout, .p2-contribution-checkout,
+  .p2-support-dialog, .xm-date-fields, .p2-message-field, .p3-field, .p3-modal,
+  .p3-auth-card, .login-page
+) :is(
+  input:not([type]), input[type="text"], input[type="email"], input[type="password"],
+  input[type="url"], input[type="tel"], input[type="number"], input[type="date"],
+  input[type="time"], textarea, select, button[role="combobox"]
+),
+:is(#xt742, #xtmentee, #root, html) :is(
+  .form-textarea, .xm-field-control, .p2-custom-amount, .p3-select select,
+  .profile-reorder > button, .profile-reorder-menu > button,
+  .xm-field-menu [role="option"], .xm-account-menu nav button, .mentor-editor .editor-nav button,
+  .p3-account-menu > button, .p3-editor-layout nav button, .p3-entry-actions button,
+  .p3-select-trigger, .f753-menu-item, .message-menu [role="menuitem"]
+),
+[data-ds-native] :is(input, textarea, select, button[role="combobox"]):is(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl):not([type="checkbox"], [type="radio"], [role="checkbox"], [role="switch"], .rounded-full) {
+  /* The editor snapshot specifies controls separately by field, type and validation
+     state. Keep this shape even when a control's state-specific selector wins. */
+  border-radius: var(--ds-radius-control, 16px) !important;
+}
+
+/* Authentication, account setup, and the member welcome card use the native kit. */
+[data-ds-native] :is(
+  .shadow-card.bg-background-white.rounded-2xl,
+  .overflow-hidden.rounded-2xl.shadow-xl,
+  .overflow-hidden.rounded-2xl.shadow-xl .border-background-border.rounded-xl,
+  .bg-background-white.border.rounded-2xl.shadow-md,
+  header a.rounded-sm, footer a.rounded-sm
+) {
+  border-radius: var(--ds-radius-control, 16px);
+}
+
+/* CTAs already use the independently configurable regular/large action tokens.
+   These legacy action controls are outside the shared native Button implementation. */
+:is(#xt742, #xtmentee, #root, html) :is(
+  .xt-compact-add, .xt-activation__task-action, .xc-slot-list > button,
+  .p2-filter-options label, .reservation-slots button, .p2-amount-options button,
+  .f753-menu-close, .p3-edit-icon, .xm-picker-heading button, .xm-period-control button,
+  .identity-header .identity-trigger, .identity-menu nav :is(button, a),
+  .xm-plans .fr-segment button,
+  .booking-card .booking-actions .text-action, .p3-text-button,
+  .xc-plan-card > button.xm-action, .xl-notice > button, .xc-bank-edit-footer > button,
+  .xm-review-toggle, .booking-empty > .outline-button, .mp-booking .mp-manage-plans,
+  .xm-stat dd > button, .xm-period-bars > button, .xm-revenue-card-head > button,
+  .xm-recent-list li > button, .xm-payout-record-link, .xt-social-item,
+  .xc-success .xc-success-actions > button.xm-action,
+  .fr-segment button, .xc-chart-switch > button, .xm-milestones button, .xm-rule-link
+) {
+  border-radius: var(--ds-action-radius, var(--ds-radius-control, 16px));
+}
+
+#xt742 .xc-plan-card > button.xm-action:is(.h-11, .h-12) {
+  border-radius: var(--ds-action-radius-lg, var(--ds-radius-control, 16px));
+}
+
+#xt742 .p2-active-filters > button {
+  border-radius: var(--ds-radius-pill, 999px);
+}
+
+/* The compact booking card and its primary action deliberately share a size variant. */
+:is(#root, #xt742) .booking-page .booking-list > .booking-card {
+  border-radius: var(--ds-radius-control, 16px);
+}
+@container booking-list (max-width: 640px) {
+  :is(#root, #xt742) .booking-page .booking-list > .booking-card {
+    border-radius: var(--ds-action-radius-lg, var(--ds-radius-control, 16px));
+  }
+}
+
+/* Frozen review/landing snapshots use prefixed classes instead of the product names. */
+:is(#xt730-desktop, #xt730-mobile) :is(
+  .xt730-dialog textarea, .xt730-window, .xt730-header-pop, .xt730-booking-message,
+  .xt730-privacy-tooltip, .xt730-detail, .xt730-other-tab, .xt730-toast
+),
+#xt740-full :is(.xt-back, .xt-pop, .xt-notification, .xt-detail, .xt-noshow-warning),
+#xt-home709 :is(.p3-dual-track, .hp-quote, .hp-account-pop button) {
+  border-radius: var(--ds-radius-control, 16px);
+}
+
+/* Joined surfaces retain a flush seam with the adjoining header, row or screen edge. */
+#xt742 .xt-profile-banner, #xt742 .xt-category-sheet,
+#xt742 .xm-tabs > button {
+  border-radius: var(--ds-radius-control, 16px) var(--ds-radius-control, 16px) 0 0;
+}
+#xt742 .xt-profile-preview, #xt740-full .xt-preview {
+  border-radius: 0 0 var(--ds-radius-control, 16px) var(--ds-radius-control, 16px);
+}
+#xt742 .xc-transactions :is(th, td):first-child {
+  border-radius: var(--ds-radius-control, 16px) 0 0 var(--ds-radius-control, 16px);
+}
+#xt742 .xc-transactions :is(th, td):last-child {
+  border-radius: 0 var(--ds-radius-control, 16px) var(--ds-radius-control, 16px) 0;
+}
+
+@media print {
+  .p3-report-sheet { border-radius: 0; }
+}

@@ -21,11 +21,44 @@ for (const id of chat[0].components) {
 const provenance = JSON.parse(fs.readFileSync(path.join(root, 'chat/integration.json')));
 for (const [file, hash] of Object.entries(provenance.sourceFiles)) {
   let source = fs.readFileSync(path.join(root,'chat',file));
+  // Source provenance is signed with LF; Windows Git checkouts may use CRLF.
+  if (/\.(?:js|css|html|svg|txt)$/.test(file)) {
+    source = Buffer.from(source.toString().replace(/\r\n/g,'\n'));
+  }
   if (file === 'app.js') {
-    const code = source.toString();
+    let code = source.toString();
     const hooks = /^[ \t]*\/\* HUB_ACCOUNT_START \*\/[\s\S]*?\/\* HUB_ACCOUNT_END \*\/\n/gm;
     assert.equal(Array.from(code.matchAll(hooks)).length, 4, 'The chat adapter has four explicit integration points');
-    source = Buffer.from(code.replace(hooks,''));
+    code = code.replace(hooks,'');
+    // v25 adds a shared layout at exactly four tagged render boundaries.
+    // Removing only those additions must recover the signed original handlers.
+    for (const tag of ['LAYOUT','LIST','CARD','CLOSE']) {
+      const bookingHook = new RegExp('/\\* HUB_BOOKING_'+tag+' \\*/[\\s\\S]*?/\\* HUB_BOOKING_END \\*/','g');
+      const matches = Array.from(code.matchAll(bookingHook));
+      assert.equal(matches.length,1,'Expected one marked booking layout adapter: '+tag);
+      code = code.replace(bookingHook,'');
+    }
+    const newLabel = String.raw`className: "f753-completed", children: "\u5DF2\u5B8C\u6210 128 \u5834\u914D\u5C0D\u8AB2\u7A0B"`;
+    const sourceLabel = String.raw`className: "f753-completed", children: "\u5DF2\u5B8C\u6210 128 \u5834 1-on-1"`;
+    assert.equal(code.split(newLabel).length,2,'Expected one adapted directory session label');
+    source = Buffer.from(code.replace(newLabel,sourceLabel));
+  }
+  if (file === 'index.html' || file === 'audit.html') {
+    // v25 review shell and audit only add the approved external style layers.
+    // Leave all unrelated markup untouched for the signed source comparison.
+    let code = source.toString();
+    for (const [style, newline] of [
+      ['/shared/design-system.css',false],
+      ['/chat/review-system.css',false],
+      ['/shared/context-actions.css',true],
+      ['/shared/control-shapes.css',false]
+    ]) {
+      const cssLink = new RegExp('<link rel="stylesheet" href="'+style.replace('.','\\.')+'\\?v=[a-f0-9]{12}">'+(newline?'\n':''),'g');
+      assert.equal(Array.from(code.matchAll(cssLink)).length,1,'Expected one Hub stylesheet: '+style+' in '+file);
+      code = code.replace(cssLink,'');
+      assert.ok(fs.existsSync(path.resolve(root,style.slice(1))),'Missing Hub stylesheet '+style);
+    }
+    source = Buffer.from(code);
   }
   const actual = crypto.createHash('sha256').update(source).digest('hex');
   assert.equal(actual, hash, `Approved source differs: ${file}`);

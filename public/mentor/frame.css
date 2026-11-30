@@ -3,27 +3,28 @@
 #xt742 .xt-device-stage .xt-device-surface {width:100%;max-width:none;border:0;border-radius:0;box-shadow:none}
 #xt742 .xt-device-stage .xt-device-surface .xt-product {height:100dvh;max-height:none}
 html:not(.verified) #xt742 {visibility:hidden}
-.mentor-inspect {position:fixed;pointer-events:none;z-index:2147483647;border:2px solid #007aff;border-radius:4px}
+.mentor-inspect {position:fixed;pointer-events:none;z-index:2147483647;border:2px solid var(--ds-hub-accent);border-radius:4px}
 
 /* Single-session feedback uses the #730/#740 queue's card treatment. */
 #xt742 .xt-overlay-anchor>div:has(+.fr-booking-dialog.feedback-dialog){
-  background:#1d1f2538;
-  -webkit-backdrop-filter:blur(3px);
-  backdrop-filter:blur(3px);
+  background:var(--ds-feedback-overlay);
+  -webkit-backdrop-filter:blur(var(--ds-feedback-blur));
+  backdrop-filter:blur(var(--ds-feedback-blur));
 }
-#xt742 .fr-booking-dialog.feedback-dialog{box-shadow:0 12px 28px #00000012}
+#xt742 .fr-booking-dialog.feedback-dialog{border-radius:var(--ds-feedback-radius);box-shadow:var(--ds-shadow-feedback)}
+#xt742 .feedback-dialog .field-label:has(> textarea) { row-gap: var(--ds-field-dialog-label-gap); }
 #xt742 .fr-booking-dialog.feedback-dialog .reason-options,
 #xt742 .fr-booking-dialog.feedback-dialog .choice-row{display:grid;gap:6px}
 #xt742 .fr-booking-dialog.feedback-dialog .choice-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label{
-  display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 12px;
-  border:1px solid hsl(var(--color-background-border));border-radius:6px;
-  background:hsl(var(--color-background-white));font-size:14px;line-height:20px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;min-height:var(--ds-control-height);padding:8px 12px;
+  border:1px solid var(--ds-border);border-radius:var(--ds-radius-control-sm);
+  background:var(--ds-surface);font-size:var(--ds-font-control);line-height:var(--ds-line-control);cursor:pointer;
 }
 #xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) input{width:16px;height:16px;margin:0}
 #xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label:hover,
-#xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label:has(:checked){background:var(--color-brand-50)}
-#xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label:has(:checked){border-color:hsl(var(--color-brand-700))}
+#xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label:has(:checked){background:var(--ds-brand-subtle)}
+#xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label:has(:checked){border-color:var(--ds-brand-ink)}
 @media(max-width:640px){#xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label{min-height:44px}}
 
 /* The embedded canvas can be shorter than a product page, even at desktop width. */
@@ -36,16 +37,16 @@ body[data-xt-device] .identity-menu[role=dialog] {
 .identity-menu .identity-options{flex:none}
 
 /* The product is the scroll container. Keep the end of a tall plan list in reach. */
-#xt742 .xc-public .mp-booking:has(> .xc-plan-rail) {
+#xt742 .mp-booking:has(> .xc-plan-rail) {
   max-height: none;
   overflow: visible;
   top: min(96px, calc(100dvh - var(--hub-plan-height, 100dvh) - 16px));
 }
 
-#xt742 :is(.xc-public, .xc-gallery) .xc-plan-card {
+#xt742 .xc-plan-option > .xc-plan-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "meta meta" "title price" "description description" "date date" "action action";
+  grid-template-areas: "meta meta" "title price" "description description";
   align-items: baseline;
   gap: 8px 12px;
   padding: 18px;
@@ -59,57 +60,307 @@ body[data-xt-device] .identity-menu[role=dialog] {
     white-space: nowrap;
   }
   & > .xc-plan-price strong { font-size: 18px; line-height: 26px; }
-  & > .xc-plan-next {
-    grid-area: date;
-    margin: 4px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--xm-line);
+  & > .xc-plan-unavailable {
+    grid-column: 1 / -1;
+    color: var(--ds-fg-secondary);
+    font-size: var(--ds-action-font-size);
   }
-  & > button { grid-area: action; margin: 4px 0 0; }
+  & > button { grid-column: 1 / -1; margin: 4px 0 0; }
+}
+#xt742 .xc-owner-plan-rail > h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+#xt742 .xc-owner-plan-rail > .xc-owner-plan-manage {
+  justify-self: stretch;
 }
 
-/* Reservation questionnaire disclosure, shared by both booking views. */
+/* The questionnaire is one full-width disclosure in both states. */
 #xt742 .xc-booking-questions:not(.booking-private-reason) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 0;
-  background: transparent;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-control);
 
   & > summary {
-    width: fit-content;
-    max-width: 100%;
-    min-height: 44px;
-    gap: 12px;
-    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
     box-sizing: border-box;
-    background: var(--xm-surface);
-    border: 1px solid var(--xm-line);
-    border-radius: 8px;
-    color: var(--xm-ink);
+    min-height: var(--ds-action-height);
+    gap: var(--ds-space-3);
+    padding: 10px var(--ds-space-3);
+    border: 0;
+    border-radius: inherit;
+    color: var(--ds-fg);
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
   }
   & > summary::-webkit-details-marker { display: none; }
-  & > summary:hover { background: var(--xm-canvas); }
-  & > summary:focus-visible { outline: 2px solid var(--xm-brand-ink); outline-offset: 2px; }
+  & > summary:hover { background: var(--ds-surface-subtle); }
+  & > summary:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
   & > summary > span {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     flex: none;
     white-space: nowrap;
-    color: hsl(var(--color-text-primary) / .72);
+    color: var(--ds-fg-secondary);
     font-size: 13px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
-  & > summary svg { display: block; width: 16px; height: 16px; }
+  & > summary svg { width: 16px; height: 16px; }
   &[open] > summary svg { transform: rotate(180deg); }
-  & > dl {
-    margin: 12px 0 0;
-    padding: 0 0 0 12px;
-    border-inline-start: 2px solid var(--xm-line);
-    gap: 12px;
+  & dl {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: var(--ds-space-4);
+    margin: 0;
+    padding: var(--ds-space-3);
+    border-top: 1px solid var(--ds-border);
+    overflow-wrap: anywhere;
   }
-  & dt { color: hsl(var(--color-text-primary) / .72); font-size: 13px; line-height: 20px; }
-  & dd { margin: 2px 0 0; color: var(--xm-ink); font-size: 14px; line-height: 22px; }
+  & dt { margin: 0; color: var(--ds-fg-secondary); font-size: 13px; line-height: 20px; }
+  & dd { margin: 4px 0 0; color: hsl(var(--ds-gray-600-hsl)); font-size: 14px; font-weight: 400; line-height: 22px; white-space: pre-wrap; }
+}
+
+/* Profile, booking and dashboard snapshots use different names for the same foundations. */
+#xt742, #xt-mentor-profile {
+  --xt-text: var(--ds-fg);
+  --xt-ink: var(--ds-fg);
+  --xt-secondary: var(--ds-fg-secondary);
+  --xt-muted: var(--ds-fg-muted);
+  --xt-bg: var(--ds-surface);
+  --xt-subtle: var(--ds-surface-subtle);
+  --xt-border: var(--ds-border);
+  --xt-brand: var(--ds-brand-fill);
+  --xt-brand-text: var(--ds-brand-ink);
+}
+#xt742 {
+  --xm-ink: var(--ds-fg);
+  --xm-muted: var(--ds-fg-secondary);
+  --xm-caption: var(--ds-fg-muted);
+  --xm-line: var(--ds-border);
+  --xm-surface: var(--ds-surface);
+  --xm-brand: var(--ds-brand-fill);
+  --xm-brand-ink: var(--ds-brand-ink);
+  --xm-brand-weak: var(--ds-brand-subtle);
+  --xm-error: var(--ds-danger);
+  --mentor-ink: var(--ds-fg);
+  --mentor-secondary: var(--ds-fg-secondary);
+  --mentor-surface: var(--ds-surface);
+  --mentor-line: var(--ds-border);
+  --mentor-accent: var(--ds-brand-ink);
+  --mentor-tint: var(--ds-brand-subtle);
+  --mentor-radius-feature: var(--ds-radius-feature);
+  --mentor-row-radius: var(--ds-radius-card);
+}
+/* These routes share a neutral page background. The snapshot also uses its old
+   canvas variable for status chips and chart tracks, so bind the page itself. */
+#xt742 .xt-product:is([data-page="bookings"], [data-page="my-bookings"], [data-page="mentee-bookings"], [data-page="growth"], [data-page="plans"], [data-page="income"]) {
+  background-color: var(--ds-page-canvas);
+}
+
+#xt742 :is(.booking-page,.fr-booking-dialog,.p2-feedback,.p2-history-layout) {
+  --ink: var(--ds-fg);
+  --muted: var(--ds-fg-muted);
+  --line: var(--ds-border);
+  --brand: var(--ds-brand-fill);
+  --brand-dark: var(--ds-brand-ink);
+}
+/* These two booking-specific source aliases are complete colors, unlike native HSL channels. */
+#xt742 :is(.booking-page,.fr-booking-dialog) {
+  --color-text-secondary: inherit;
+  --color-brand-50: inherit;
+}
+#xt742 :is(.booking-page,.fr-booking-dialog) :is(.status-badge,.booking-note > span,.form-textarea,.privacy-info) {
+  color: var(--ds-fg-secondary);
+}
+#xt742 .fr-booking-dialog .choice-row label:has(:checked) { background: var(--ds-brand-subtle); }
+
+/* The snapshot sets local dimensions on native Buttons as well as its older
+   booking actions. Both use the same sizes, including when an action is disabled. */
+#xt742 button:is(.bg-brand-500.text-text-primary, .primary-button:not(.danger-button)) {
+  box-sizing: border-box;
+  height: fit-content;
+  min-height: var(--ds-action-height);
+  padding: 0 var(--ds-action-padding-x);
+  border-radius: var(--ds-action-radius);
+  font-size: var(--ds-action-font-size);
+  line-height: var(--ds-action-line-height);
+  font-weight: var(--ds-action-font-weight);
+
+  &.h-9 { padding-inline: var(--ds-action-padding-x-sm); }
+  &.size-10 { width: var(--ds-action-height); padding: 0; }
+  &:is(.h-11,.xl-intro-cta),
+  :is(.xc-booking-submit,.xc-checkout-submit,.xc-success-actions,.p2-dialog-actions) > & {
+    min-height: var(--ds-action-height-lg);
+    border-radius: var(--ds-action-radius-lg);
+    font-size: var(--ds-action-font-size-lg);
+    line-height: var(--ds-action-line-height-lg);
+  }
+}
+#xt742 .p2-search-bar {
+  gap: 10px;
+  padding: 10px 12px;
+}
+#xt742 .p2-search-bar button[type=submit] {
+  min-width: var(--ds-action-min-width);
+  padding-inline: var(--ds-action-padding-x-sm);
+}
+#xt742 :is(.booking-card .booking-actions,.fr-booking-dialog,.booking-page) .primary-button:not(.danger-button) {
+  background-color: var(--ds-action-primary-bg);
+  border-color: var(--ds-action-primary-bg);
+  color: var(--ds-action-primary-fg);
+  text-shadow: var(--ds-action-primary-text-shadow);
+
+  @media (hover: hover) {
+    &:enabled:hover {
+      background-color: var(--ds-action-primary-hover);
+      border-color: var(--ds-action-primary-hover);
+    }
+  }
+  &:enabled:active {
+    background-color: var(--ds-action-primary-active);
+    border-color: var(--ds-action-primary-active);
+  }
+}
+
+#xt742 :is(.booking-card .booking-actions,.fr-booking-dialog,.booking-page) .primary-button:disabled {
+  background-color: var(--ds-action-disabled-bg);
+  border-color: var(--ds-action-disabled-bg);
+  color: var(--ds-action-disabled-fg);
+  text-shadow: none;
+  opacity: 1;
+}
+#xt742 .booking-card .booking-actions .outline-button {
+  border-color: var(--ds-border);
+  background-color: var(--ds-surface);
+  color: var(--ds-fg);
+}
+#xt742 .booking-card .booking-actions .outline-button:hover { background-color: var(--ds-surface-subtle); }
+#xt742 :is(.booking-card .booking-actions,.fr-booking-dialog) .danger-button {
+  background-color: var(--ds-danger);
+  border-color: var(--ds-danger);
+  color: var(--ds-on-danger);
+}
+#xt742 :is(.booking-card .booking-actions,.fr-booking-dialog) .danger-button:enabled:hover {
+  background-color: color-mix(in srgb,var(--ds-danger) 88%,var(--ds-fg));
+  border-color: color-mix(in srgb,var(--ds-danger) 88%,var(--ds-fg));
+}
+#xt742 .booking-tabs button {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+}
+#xt742 .booking-tabs button[aria-selected=true] {
+  background: var(--ds-fg);
+  border-color: var(--ds-fg);
+  color: var(--ds-surface);
+}
+#xt742 .booking-tabs button[aria-selected=true] span { color: inherit; }
+
+#xt742 .xm-field-control {
+  border-color: var(--ds-field-border);
+  background: var(--ds-field-bg);
+}
+/* Match the profile editor’s stacked field spacing across the plan editor. */
+#xt742 .fr-plan-form {
+  & .xm-plan-basics,
+  & .fr-form-row { row-gap: var(--ds-field-group-gap); }
+
+  & label > :is(textarea,input[type=number],.xm-field-control),
+  & .fr-counter-field > input,
+  & .fr-question > .fr-section-heading + input {
+    margin-block-start: var(--ds-field-label-gap);
+  }
+  & .fr-question > input + .fr-form-row { margin-block-start: var(--ds-field-group-gap); }
+}
+#xt742 .fr-questionnaire-field > .fr-questionnaire-trigger {
+  margin-block-start: var(--ds-field-label-gap);
+}
+#xt742 .xm-plans .fr-question > .fr-section-heading { margin-block-end: 0; }
+
+#xt742 .mentor-editor p[id$="-form-item-message"] {
+  margin-block-start: var(--ds-space-2);
+}
+/* Full-page forms and the wide booking questionnaire use the same field groups. */
+#xt742 .mentor-editor :is(.mp-name-editor-label,.editor-basics .xt-field-heading) {
+  margin-block-end: var(--ds-field-label-gap);
+}
+#xt742 .mentor-editor .xt-social-fields { row-gap: var(--ds-field-group-gap); }
+#xt742 .xc-field {
+  row-gap: var(--ds-space-2);
+  & > label { margin-block-end: calc(var(--ds-field-label-gap) - var(--ds-space-2)); }
+}
+#xt742 .xc-questionnaire .xc-field-meta {
+  margin-block-start: 0;
+  &:not(:has(> :not(:empty))) { display: none; }
+}
+#xt742 :is(.xc-bank-settings form,.xc-field-pair,.xc-questionnaire,.xm-date-fields) {
+  row-gap: var(--ds-field-group-gap);
+}
+#xt742 :is(.xc-bank-settings form,.xc-field-pair,.xc-questionnaire) > .xc-field {
+  margin-block-end: 0;
+}
+#xt742 .xm-date-fields > label { row-gap: var(--ds-field-label-gap); }
+
+/* These compact dialogs keep the label and textarea together above their helper. */
+#xt742 .p2-filter-dialog {
+  --ds-field-label-gap: var(--ds-field-dialog-label-gap);
+  & legend { margin-block-end: var(--ds-field-dialog-label-gap); }
+}
+#xt742 .fr-booking-dialog .booking-reply > .field-label {
+  margin-block-end: calc(var(--ds-field-dialog-label-gap) - var(--ds-space-2));
+}
+#xt742 .p2-message-field > textarea { margin-block-start: var(--ds-field-dialog-label-gap); }
+#xt742 .p2-tip-fields { row-gap: var(--ds-field-dialog-label-gap); }
+
+#xt742 .xm-field-control:focus-visible { outline-color: var(--ds-focus); }
+#xt742 .xm-field-control[aria-invalid=true] { border-color: var(--ds-danger); }
+.xm-field-menu, .xm-date-popover {
+  box-shadow: var(--ds-shadow-popover);
+  border-radius: var(--ds-radius-card);
+}
+#xt742 .xt-toast { background: var(--ds-surface); box-shadow: var(--ds-shadow-toast); }
+#xt742 .xt-toast-error { background: var(--ds-danger); border-color: var(--ds-danger); color: var(--ds-on-danger); }
+
+.identity-header,.identity-banner,.identity-options {
+  --identity-ink: var(--ds-role-mentee-ink);
+  --identity-tint: var(--ds-role-mentee-tint);
+  --identity-ring: var(--ds-role-mentee-ring);
+}
+.identity-header[data-role=mentor],.identity-banner[data-role=mentor],.identity-options[data-active=mentor] {
+  --identity-ink: var(--ds-role-mentor-ink);
+  --identity-tint: var(--ds-role-mentor-tint);
+  --identity-ring: var(--ds-role-mentor-ring);
+}
+#xt742 .xm-period-column > span:not([data-negative=true]):not([data-empty=true]) { background: var(--ds-chart-primary); }
+#xt742 .xm-source-track i { background: var(--ds-chart-primary); }
+#xt742 .xm-source-track i[data-kind="1"] { background: var(--ds-chart-secondary); }
+
+#xt742 .fr-chat-fab {
+  background-color: var(--ds-action-primary-bg);
+  color: var(--ds-action-primary-fg);
+  @media (hover: hover) {
+    &:hover { background-color: var(--ds-action-primary-hover); }
+  }
+  &:active { background-color: var(--ds-action-primary-active); }
+}
+
+/* Keep white lettering opaque. The disabled tint is applied to the fill alone. */
+#xt742 button.xm-action[data-xm-action="default"]:is(:disabled,[aria-disabled="true"]) {
+  background-color: var(--ds-action-disabled-bg);
+  color: var(--ds-action-disabled-fg);
+  opacity: 1;
+  text-shadow: none;
 }

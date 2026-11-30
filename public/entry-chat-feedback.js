@@ -61,12 +61,28 @@
     'reservation-existing': '.thread-header'
   };
 
-  window.hubChatFeedbackEntry = ({ screen, scenario, doc }) => {
+  window.hubChatFeedbackEntry = ({ screen, scenario, doc, component }) => {
     if (screen === 'history') {
       const selectors = { default: '.xt730-history-item', form: '.xt730-dialog', rating: '.xt730-rating-heading', failure: '.xt730-toast:not([hidden])' };
       return selectors[scenario] ? at(selectors[scenario]) : null;
     }
     if (screen === 'login-feedback') {
+      if (component === 'toast') {
+        const target='.xt-toast[role=alert]';
+        return {...at(target),prepare(doc) {
+          if (visible(doc,target)) return true;
+          const delivery=doc.defaultView.HUB_BOOT?.controls.delivery;
+          if (!delivery) return false;
+          if (delivery.model.delivery !== 'fail') {
+            delivery.model.delivery='fail';
+            delivery.change();
+          }
+          const submit=visible(doc,'[data-action=submit]:not(:disabled)');
+          const next=visible(doc,'[data-action=next]:not(:disabled)');
+          (submit || next || visible(doc,'input[data-field=answer][value=yes]'))?.click();
+          return false;
+        }};
+      }
       if (scenario === 'signin') return at('[data-action=login]');
       if (scenario === 'answered' || scenario === 'empty') return at('.xt-home-hero', 'start');
       return at('.xt-card[role=dialog]', 'start');

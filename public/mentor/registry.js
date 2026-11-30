@@ -18,10 +18,10 @@
  const sameKeys = obj => Object.fromEntries(Object.keys(obj).map(key=>[key,key]));
  const entries = {
   favorites:{role:'mentee',ticket:'#753',nativePage:'favorites',marker:'main.p2-favorites',
-   scenes:{default:'mentor-search',one:'mentor-search','empty-favorites':'mentor-search'}},
+   scenes:{default:'mentor-search',one:'mentor-search','empty-favorites':'mentor-search','favorite-removed':'mentor-search'}},
   'mentor-search':{role:'mentee',ticket:'#839',nativePage:'mentor-search',marker:'main.p2-search',scenes:{
    default:'mentor-search',guest:'mentor-search',menu:'mentor-search',empty:'mentor-search-empty',
-   'no-ratings':'mentor-search','favorite-login':'mentor-search',...sameKeys(searchStates)
+   'no-ratings':'mentor-search','favorite-login':'mentor-search','favorite-saved':'mentor-search',...sameKeys(searchStates)
   }},
   'mentor-form': {
    role:'mentor', ticket:'#830',
@@ -136,12 +136,6 @@
     'period-bars','member','avatar-chooser','question-type','mentor-header','identity-trigger','identity-switch'
    ]}
  };
- const reviewPages = [
-  {id:'mentor-audit',name:'導師規格對照',scene:'audit',marker:'.fr-audit',icon:'clipboard-check',note:'導師站 v72 的 FR 規格對照與驗收入口。來源備註依原型交付版本保留。'}
- ];
- for(const {id,scene,marker} of reviewPages){
-  entries[id]={role:'reviewer',ticket:'#742',nativePage:scene,marker,scenes:{[scene]:scene}};
- }
  // Legacy completion shortcuts are outcomes, so show the corresponding current
  // page and select its matching sidebar item when an old deep link is opened.
  const welcomeDestinations={
@@ -150,6 +144,13 @@
  };
  window.hubScenarioDestination=(screen,scenario)=>screen==='mentor-welcome'?welcomeDestinations[scenario]:undefined;
  window.MENTOR_SCREENS = entries;
+ window.HUB_DIRECTORY_SELECTORS = {
+  'pool-card':'.p2-mentor-card,.f753-card',
+  'favorite-card':'[data-hub-component="favorite-card"],.p2-mentor-card,.f753-card',
+  'mentor-card-tag':'.p2-card-tags > span,.f753-tags > span',
+  'favorite-toggle':'[data-hub-component="favorite-toggle"],.mp-actions button[aria-pressed],.p2-card-save,.f753-bookmark',
+  toast:'[data-hub-component="toast"],.xt-toast:not([hidden]),.xt730-toast:not([hidden]),.f753-toast:not([hidden]),.app-toast:not([hidden])'
+ };
  window.mentorEntryPath = (screen, scenario) => {
   if(screen==='mentee-profile')return 'mentor/profile/100/';
   if(screen==='mentee-edit')return 'mentor/profile/100/edit/';
@@ -173,23 +174,18 @@
   if(data.screens.some(s=>s.id===flow.id))throw Error('Duplicate screen: '+flow.id);
   data.screens.push({id:flow.id,name:flow.name,module:'mentor',group:flow.role==='mentor'?'導師管理後台':'付款與贊助',icon:flow.icon,tickets:[flow.ticket.slice(1)],date:release.date,version:versionLabel,sourceKind:'design',source:release.url+'?scene='+flow.scenarios[0][0],scenarios:flow.scenarios,components:['header','button'],note:flow.name});
  }
- for(const {id,name,scene,icon,note} of reviewPages){
-  data.screens.push({id,name,module:'mentor',group:'設計對照',tickets:['742'],icon,date:release.date,
-   version:versionLabel,sourceKind:'design',source:release.url+'?scene='+scene,
-   scenarios:[[scene,name]],components:['button'],note});
- }
  const ticketLinks={
   'mentor-search':['839','890'],
   favorites:['753','839','890'],
   'public-profile':['830','840','736','758','654','862','962'], 'mentor-calendar':['830','837','962'],
   'mentor-form':['830','961','959','750'], 'mentor-welcome':['830','961','747'],
   'mentor-growth':['746','744','745','749','748'],
-  'mentor-audit':['742','830','837','829','834','839','750','747','745','736','746','832','744','749','752','748','751','840','872','841','842','843'],
   'mentee-edit':['828','959','862'], 'mentee-profile':['828','960','862'],
   'mentor-bookings':['842','746'], 'booking-payment':['841','872']
  };
  const extraScenarios={
   ...formStates,...searchStates,public:'學員看導師 · 等級公開／時數隱藏',
+  'favorite-saved':'收藏導師成功提示','favorite-removed':'取消收藏提示',
   'owner-edit':'D-5 · 編輯導師資料','owner-return':'D-4 · 從導師編輯返回','owner-empty':'本人頁 · 無方案／無評價',
   'owner-reviews':'本人頁 · 評價','owner-reviews-expanded':'本人頁 · 展開長評價',
   empty:'尚未補齊選填資料',avatar:'編輯學員頭像','public-mentor':'導師身分瀏覽',
@@ -207,8 +203,7 @@
  }
  const earlierTickets = {
   744:'L1–L5 成長狀態、進度與前台文案',745:'有效服務時數與 L1–L5 等級機制',747:'Mentor 啟用清單',
-  748:'Mentor 註冊、啟用與 L1–L5 驗收',749:'狀態、響應式與無障礙規格',750:'單頁表單補齊欄位引導文案',
-  751:'規劃 Mentor 品質治理制度',752:'Mentor 成長體驗 API、權限與資料模型'
+  748:'Mentor 註冊、啟用與 L1–L5 驗收',749:'狀態、響應式與無障礙規格',750:'單頁表單補齊欄位引導文案'
  };
  for(const [id,name] of Object.entries(earlierTickets)){
   if(!data.tickets.some(t=>t.id===id))data.tickets.push({id,name});

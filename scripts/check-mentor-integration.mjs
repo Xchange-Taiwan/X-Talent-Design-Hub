@@ -4,7 +4,13 @@ import {readFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
 
 const root = new URL('../public/',import.meta.url);
-const read = path => readFileSync(new URL(path,root));
+// The imported release and cache fingerprints are committed with LF.
+const read = path => {
+  const data=readFileSync(new URL(path,root));
+  return /\.(?:js|css|html|json|svg|txt)$/.test(path)
+    ? Buffer.from(data.toString().replace(/\r\n/g,'\n'))
+    : data;
+};
 const context = vm.createContext({window:{}});
 for (const file of ['registry.js','frontend-registry.js','component-map.js','chat-registry.js']) {
   vm.runInContext(read(file).toString(),context);
@@ -14,8 +20,11 @@ const original = structuredClone(data.screens);
 vm.runInContext(read('mentor/registry.js').toString(),context);
 const routes = context.window.MENTOR_SCREENS;
 const flows={'mentor-growth':'#746','mentor-bookings':'#842','mentor-plans':'#837','mentor-income':'#843','booking-payment':'#841','team-support':'#829','feedback-tip':'#834'};
-assert.deepEqual(data.screens.map(s=>s.id).join(),[...original.map(s=>s.id),...Object.keys(flows),'mentor-audit'].join());
+assert.deepEqual(data.screens.map(s=>s.id).join(),[...original.map(s=>s.id),...Object.keys(flows)].join());
 assert.equal(new Set(data.screens.map(s=>s.id)).size,data.screens.length);
+// v25 retires the non-product FR audit screen while preserving old bookmarks.
+assert.equal(routes['mentor-audit'],undefined);
+assert.match(read('hub.js').toString(),/if\(S\.screen==='mentor-audit'\)\{S\.screen='mentor-form';S\.scenario='fresh';S\.ticket='all';\}/);
 const gallery = context.window.MENTOR_REFERENCES['mentor-components'];
 assert.equal(gallery.scene,'components');
 assert.equal(gallery.ticket,'#742');
@@ -32,9 +41,10 @@ const directory=routes['mentor-search'];
 for (const [legacy,source] of Object.entries({default:'mentor-search',guest:'mentor-search',menu:'mentor-search',empty:'mentor-search-empty','no-ratings':'mentor-search'})) {
   assert.equal(directory.scenes[legacy],source,'Stale directory entry: '+legacy);
 }
-for(const scenario of ['default','one','empty-favorites'])assert.equal(routes.favorites.scenes[scenario],'mentor-search');
+for(const scenario of ['default','one','empty-favorites','favorite-removed'])assert.equal(routes.favorites.scenes[scenario],'mentor-search');
+assert.equal(directory.scenes['favorite-saved'],'mentor-search');
 assert.equal(routes.favorites.marker,'main.p2-favorites');
-const nativeTickets={favorites:'#753',history:'#834','mentor-reservations':'#842','mentee-reservations':'#834','mentor-search':'#839','mentor-audit':'#742'};
+const nativeTickets={favorites:'#753',history:'#834','mentor-reservations':'#842','mentee-reservations':'#834','mentor-search':'#839'};
 const mentorEntries=new Set(['mentor/index.html']);
 for(const [id,entry] of Object.entries(routes)){
   const screen=data.screens.find(s=>s.id===id);

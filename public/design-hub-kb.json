@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-23T23:46:36.563Z",
+  "syncedAt": "2026-11-30T07:04:03.922Z",
   "revision": "github-alignment-2026-11-18",
   "designHubProductionUrl": "https://x-talent-design-hub.x-talent.workers.dev",
   "designHubPreviewUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev",
@@ -10,18 +10,18 @@
     "date": "2026-11-23",
     "url": "https://xtalent-mentor-742.bonny80.chatgpt.site/"
   },
-  "storybookSyncedAt": "2026-11-23T15:34:08.247Z",
+  "storybookSyncedAt": "2026-11-30T06:52:38.408Z",
   "repository": "Xchange-Taiwan/X-Talent-Design-Hub",
   "frontendRepo": "https://github.com/Xchange-Taiwan/X-Talent-Frontend",
   "frontendBaselineCommit": "c6c3660ae6c89263b15135e36060f43f162c01db",
   "summary": {
-    "totalScreens": 40,
-    "totalComponents": 193,
+    "totalScreens": 39,
+    "totalComponents": 201,
     "totalDesignReferences": 1,
-    "existingStorybookMappedCount": 44,
-    "newCompositeDesignsCount": 149,
-    "totalStorybookStories": 593,
-    "trackedTicketsCount": 58
+    "existingStorybookMappedCount": 46,
+    "newCompositeDesignsCount": 155,
+    "totalStorybookStories": 580,
+    "trackedTicketsCount": 56
   },
   "tickets": [
     {
@@ -161,14 +161,6 @@
     {
       "id": "750",
       "name": "單頁表單補齊欄位引導文案"
-    },
-    {
-      "id": "751",
-      "name": "規劃 Mentor 品質治理制度"
-    },
-    {
-      "id": "752",
-      "name": "Mentor 成長體驗 API、權限與資料模型"
     },
     {
       "id": "746",
@@ -331,7 +323,7 @@
             "758"
           ],
           "version": "v72 · dbc28b1",
-          "scenariosCount": 9,
+          "scenariosCount": 10,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search"
         },
         {
@@ -531,7 +523,7 @@
             "756"
           ],
           "version": "#753 · 共用 v72 導師卡",
-          "scenariosCount": 3,
+          "scenariosCount": 4,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=favorites"
         }
       ]
@@ -785,44 +777,6 @@
       ]
     },
     {
-      "group": "設計對照",
-      "count": 1,
-      "screens": [
-        {
-          "id": "mentor-audit",
-          "name": "導師規格對照",
-          "tickets": [
-            "742",
-            "830",
-            "837",
-            "829",
-            "834",
-            "839",
-            "750",
-            "747",
-            "745",
-            "736",
-            "746",
-            "832",
-            "744",
-            "749",
-            "752",
-            "748",
-            "751",
-            "840",
-            "872",
-            "841",
-            "842",
-            "843",
-            "890"
-          ],
-          "version": "v72 · dbc28b1",
-          "scenariosCount": 1,
-          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-audit"
-        }
-      ]
-    },
-    {
       "group": "帳號與身分",
       "count": 1,
       "screens": [
@@ -939,9 +893,11 @@
         "quote",
         "avatar",
         "dual-track-section",
+        "guest-header",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "首頁依身分呈現 CTA。推薦語輪播使用六款專屬插畫，雙軌說明提供註冊入口。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home"
@@ -1003,6 +959,11 @@
         "textarea",
         "toast",
         "button",
+        "booking-actions",
+        "booking-contact",
+        "booking-history-status",
+        "reviewed-badge",
+        "mentor-recommendations",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -1083,6 +1044,7 @@
         "textarea",
         "toast",
         "button",
+        "guest-header",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -1300,6 +1262,8 @@
         "chip",
         "button",
         "toast",
+        "checkbox",
+        "remove-action",
         "editor-nav",
         "editor-save-bar",
         "mentor-guidelines",
@@ -1386,7 +1350,9 @@
         "member",
         "booking",
         "button",
+        "status-row",
         "booking-setup-action",
+        "context-action",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -1493,6 +1459,15 @@
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search-empty",
           "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
           "hubUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev/?screen=mentor-search&scenario=mentor-search-empty"
+        },
+        {
+          "key": "favorite-saved",
+          "label": "收藏導師成功提示",
+          "mentorScene": "mentor-search",
+          "sourceVersion": "v72 · dbc28b1",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search",
+          "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+          "hubUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev/?screen=mentor-search&scenario=favorite-saved"
         }
       ],
       "components": [
@@ -1507,13 +1482,18 @@
         "pool-search",
         "pool-popular-jobs",
         "pool-filters",
+        "mentor-card-tag",
         "pool-card",
         "pool-empty",
         "header",
+        "checkbox",
+        "guest-header",
         "level-badge",
         "mentor-header",
         "identity-switch",
-        "identity-trigger"
+        "identity-trigger",
+        "input",
+        "button"
       ],
       "note": "G-1 導師搜尋、等級與篩選沿用 #839。登入頁首與帳號選單共用 #890，導師卡沿用 #737 評分及 #753 收藏規則。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search",
@@ -1564,6 +1544,7 @@
       "components": [
         "header",
         "button",
+        "guest-header",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -1602,6 +1583,7 @@
         "header",
         "input",
         "button",
+        "guest-header",
         "frontend-signin"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -1631,6 +1613,8 @@
         "header",
         "input",
         "button",
+        "checkbox",
+        "guest-header",
         "frontend-signup"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -1691,7 +1675,9 @@
         "avatar",
         "input",
         "chip",
-        "button"
+        "button",
+        "checkbox",
+        "guest-header"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
       "reviewDecision": {
@@ -1724,6 +1710,7 @@
       "components": [
         "header",
         "button",
+        "guest-header",
         "frontend-verify"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -1759,6 +1746,7 @@
       "components": [
         "header",
         "button",
+        "guest-header",
         "frontend-verified"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -1788,6 +1776,7 @@
         "header",
         "input",
         "button",
+        "guest-header",
         "frontend-forgot"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -1816,6 +1805,7 @@
       "components": [
         "header",
         "button",
+        "guest-header",
         "frontend-forgot-sent"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -1845,6 +1835,7 @@
         "header",
         "input",
         "button",
+        "guest-header",
         "frontend-reset"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -1873,6 +1864,7 @@
       "components": [
         "header",
         "button",
+        "guest-header",
         "frontend-reset-done"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
@@ -2045,6 +2037,7 @@
         "role-booking-notice",
         "level-popover",
         "expandable-review",
+        "profile-tags",
         "plan-availability",
         "question-select",
         "social-links",
@@ -2055,9 +2048,15 @@
         "level-badge",
         "mentor-header",
         "header",
+        "guest-header",
+        "pool-card",
+        "favorite-card",
+        "mentor-card-tag",
         "status-pill",
+        "context-action",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "還原 #274 導師頁與 #753 收藏交付：Zahra 示範資料、簡介／評價／空評價、三裝置排列、收藏與登入攔截。收藏狀態與導師池、我的收藏共用。 11/08：移除學員留言／導師回覆板及預約問題欄位；對話改走獨立聊聊 prototype，舊留言不自動當成聊天紀錄。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile"
@@ -2148,13 +2147,17 @@
         "mentor-booking",
         "avatar",
         "button",
+        "owner-plan-manage",
         "social-links",
         "level-popover",
         "expandable-review",
+        "booking-plan-card",
+        "profile-tags",
         "profile-industries",
         "profile-experience",
         "mentor-summary",
         "level-badge",
+        "context-action",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -2207,8 +2210,10 @@
         "mentee-summary",
         "social-links",
         "profile-empty",
+        "profile-tags",
         "profile-industries",
         "profile-experience",
+        "context-action",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -2271,6 +2276,9 @@
         "compact-picker",
         "direction-tabs",
         "experience-rows",
+        "chip",
+        "checkbox",
+        "remove-action",
         "edit-header",
         "edit-name",
         "editable-avatar",
@@ -2281,7 +2289,9 @@
         "inline-validation",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "input",
+        "textarea"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-edit"
@@ -2388,6 +2398,8 @@
         "booking-actions",
         "reservation",
         "feedback",
+        "booking-contact",
+        "booking-history-status",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -2457,6 +2469,10 @@
         "booking-actions",
         "reservation",
         "feedback",
+        "booking-contact",
+        "booking-history-status",
+        "reviewed-badge",
+        "mentor-recommendations",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -2502,9 +2518,11 @@
       ],
       "components": [
         "header",
+        "guest-header",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=privacy"
@@ -2547,9 +2565,11 @@
       ],
       "components": [
         "header",
+        "guest-header",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=terms"
@@ -2576,7 +2596,8 @@
       ],
       "components": [
         "header",
-        "button"
+        "button",
+        "guest-header"
       ],
       "note": "沿用前端原始畫面及元件，使用模擬資料；不連接真實帳號或 API。與交付設計重疊的首頁、導師建立、建立完成與學員歷史回饋，優先顯示設計版本。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=maintenance"
@@ -2627,6 +2648,15 @@
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search",
           "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
           "hubUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev/?screen=favorites&scenario=empty-favorites"
+        },
+        {
+          "key": "favorite-removed",
+          "label": "取消收藏提示",
+          "mentorScene": "mentor-search",
+          "sourceVersion": "v72 · dbc28b1",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search",
+          "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+          "hubUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev/?screen=favorites&scenario=favorite-removed"
         }
       ],
       "components": [
@@ -2639,9 +2669,11 @@
         "header",
         "level-badge",
         "pool-card",
+        "mentor-card-tag",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "沿用 #753 的收藏清單與空狀態。卡片、導師等級和資料與尋找導師共用，收藏也同步到導師個人頁。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=favorites"
@@ -3114,10 +3146,19 @@
         "booking-actions",
         "reservation",
         "feedback",
+        "profile-tags",
         "header",
+        "booking-contact",
+        "booking-history-status",
+        "reviewed-badge",
+        "guest-header",
+        "profile-industries",
+        "favorite-toggle",
+        "toast",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "依 Julie 2026-11-17 #847 決議更新；保留 #729／#771／#772／#775 已核准修正。操作與檢視模式分離，所有資料為原型模擬。",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat",
@@ -3361,6 +3402,7 @@
         "reservation-details",
         "booking-contact",
         "booking-history-status",
+        "context-action",
         "booking-tabs",
         "booking-reason-input",
         "booking-refund",
@@ -3493,6 +3535,8 @@
         "mentor-select",
         "mentor-date-picker",
         "shared-availability-editor",
+        "remove-action",
+        "context-action",
         "mentor-header",
         "identity-trigger",
         "identity-switch"
@@ -3768,9 +3812,12 @@
         "rule-hint",
         "commerce-art",
         "payment-fields",
+        "checkbox",
+        "status-row",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "input"
       ],
       "note": "方案付款與預約結果",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment"
@@ -3866,12 +3913,15 @@
         "contribution-summary",
         "support-message",
         "support-amount-dialog",
+        "checkbox",
+        "guest-header",
         "payment-fields",
         "rule-hint",
         "commerce-art",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "input"
       ],
       "note": "支持開發團隊",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support"
@@ -3979,74 +4029,27 @@
         "auto-cancel-notice",
         "rating-privacy",
         "reviewed-badge",
+        "sponsored-badge",
+        "checkbox",
+        "payment-consent",
+        "reservation",
+        "booking-actions",
+        "booking-contact",
+        "booking-history-status",
         "payment-fields",
         "contribution-summary",
         "rule-hint",
         "commerce-art",
-        "booking-contact",
+        "context-action",
         "reservation-details",
         "booking-tabs",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "input"
       ],
       "note": "回饋贊助與同職能推薦",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip"
-    },
-    {
-      "id": "mentor-audit",
-      "name": "導師規格對照",
-      "group": "設計對照",
-      "module": "mentor",
-      "tickets": [
-        "742",
-        "830",
-        "837",
-        "829",
-        "834",
-        "839",
-        "750",
-        "747",
-        "745",
-        "736",
-        "746",
-        "832",
-        "744",
-        "749",
-        "752",
-        "748",
-        "751",
-        "840",
-        "872",
-        "841",
-        "842",
-        "843",
-        "890"
-      ],
-      "date": "2026-11-23",
-      "version": "v72 · dbc28b1",
-      "sourceKind": "design",
-      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=audit",
-      "scenarios": [
-        {
-          "key": "audit",
-          "label": "導師規格對照",
-          "mentorScene": "audit",
-          "sourceVersion": "v72 · dbc28b1",
-          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=audit",
-          "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
-          "hubUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev/?screen=mentor-audit&scenario=audit"
-        }
-      ],
-      "components": [
-        "button",
-        "mentor-audit",
-        "mentor-header",
-        "identity-trigger",
-        "identity-switch"
-      ],
-      "note": "導師站 v72 的 FR 規格對照與驗收入口。來源備註依原型交付版本保留。",
-      "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-audit"
     },
     {
       "id": "role-switch",
@@ -4185,7 +4188,13 @@
         "identity-banner",
         "identity-confirmation",
         "header",
-        "mentor-header"
+        "mentor-header",
+        "pool-card",
+        "favorite-card",
+        "favorite-toggle",
+        "level-badge",
+        "mentor-card-tag",
+        "button"
       ],
       "note": "身分切換",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch"
@@ -4237,9 +4246,12 @@
         "report-teaser",
         "milestone-actions",
         "header",
+        "checkbox",
+        "remove-action",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "學員成長紀錄",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-growth"
@@ -4279,9 +4291,12 @@
         "milestone-actions",
         "journey-timeline",
         "header",
+        "checkbox",
+        "remove-action",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "學員里程碑",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=milestones"
@@ -4335,7 +4350,8 @@
         "report-login",
         "mentor-header",
         "identity-trigger",
-        "identity-switch"
+        "identity-switch",
+        "button"
       ],
       "note": "學員成長報告",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=growth-report"
@@ -4453,25 +4469,44 @@
         "milestones"
       ],
       "rules": [
-        "訪客與登入狀態依各交付畫面呈現。",
-        "桌面與行動版沿用各原型的既有導覽。"
+        "訪客可從頁首註冊或登入。登入後從帳號選單使用目前身分的導覽。",
+        "導覽隨畫面寬度收合。"
       ],
       "changes": [],
-      "mapping": "分類位置已找到；各版本狀態尚未逐一核對。",
+      "mapping": "前端 Header 與 Storybook 提供共用頁首框架。",
       "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-header--unresolved-state"
     },
     {
-      "id": "button",
-      "name": "Button",
-      "label": "按鈕",
-      "kind": "基礎元件",
-      "code": "src/components/ui/button.tsx",
-      "commit": "c6c3660ae6c89263b15135e36060f43f162c01db",
+      "id": "guest-header",
+      "name": "GuestHeader",
+      "label": "訪客頁首",
+      "kind": "共用區塊",
+      "examples": {
+        "home": "default",
+        "about": "default",
+        "terms": "default",
+        "privacy": "default",
+        "maintenance": "default",
+        "signin": "default",
+        "signup": "default",
+        "onboarding": "step1",
+        "verify": "default",
+        "verified": "default",
+        "forgot": "default",
+        "forgot-sent": "default",
+        "reset": "default",
+        "reset-done": "default",
+        "login-feedback": "signin",
+        "mentor-search": "guest",
+        "public-profile": "guest",
+        "chat": "guest",
+        "team-support": "support-guest"
+      },
+      "code": null,
       "screens": [
-        "history",
+        "home",
         "login-feedback",
-        "mentor-form",
-        "mentor-welcome",
+        "mentor-search",
         "about",
         "signin",
         "signup",
@@ -4482,13 +4517,85 @@
         "forgot-sent",
         "reset",
         "reset-done",
+        "public-profile",
+        "privacy",
+        "terms",
+        "maintenance",
+        "chat",
+        "team-support"
+      ],
+      "rules": [
+        "標誌連回首頁。桌機導覽依序為尋找導師、成為導師、關於 X-Talent、提供回饋。",
+        "右側依序為「註冊」品牌外框按鈕與「登入」品牌實心按鈕。",
+        "寬度不足時，導覽連結收進選單，註冊與登入留在頁首右側。"
+      ],
+      "changes": [],
+      "mapping": "Design Hub · public/shared/guest-header.js · 首頁訪客版",
+      "storybookUrl": null,
+      "composition": {
+        "level": "共用區塊",
+        "scope": "首頁的公開導覽與兩個帳號入口沿用相同的響應式排列。",
+        "reuse": [
+          {
+            "name": "Header",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-header--guest-state"
+          },
+          {
+            "name": "GuestActionButtons",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-guestactionbuttons--confirmed-guest"
+          },
+          {
+            "name": "HamburgerMenu",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-hamburgermenu--guest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "label": "按鈕",
+      "kind": "基礎元件",
+      "examples": {
+        "home": "default",
+        "chat": "favorite-login",
+        "favorites": "empty-favorites",
+        "role-switch": "role-notice-mentor",
+        "mentee-growth": "growth-empty",
+        "milestones": "milestone",
+        "growth-report": "report-login"
+      },
+      "code": "src/components/ui/button.tsx",
+      "commit": "c6c3660ae6c89263b15135e36060f43f162c01db",
+      "screens": [
+        "home",
+        "history",
+        "login-feedback",
+        "mentor-form",
+        "mentor-welcome",
+        "mentor-search",
+        "about",
+        "signin",
+        "signup",
+        "onboarding",
+        "verify",
+        "verified",
+        "forgot",
+        "forgot-sent",
+        "reset",
+        "reset-done",
+        "public-profile",
         "mentor-calendar",
         "mentee-profile",
         "mentee-edit",
         "mentee-card",
         "mentor-reservations",
         "mentee-reservations",
+        "privacy",
+        "terms",
         "maintenance",
+        "favorites",
+        "chat",
         "mentor-growth",
         "mentor-bookings",
         "mentor-plans",
@@ -4496,11 +4603,15 @@
         "booking-payment",
         "team-support",
         "feedback-tip",
-        "mentor-audit"
+        "role-switch",
+        "mentee-growth",
+        "milestones",
+        "growth-report"
       ],
       "rules": [
-        "保留既有 primary、outline、ghost 樣式。",
-        "Hover、focus 與 disabled 由各來源元件呈現。"
+        "一般主按鈕採品牌青綠底與 14px Regular 白字。大型款字級為 15px，兩種尺寸共用 16px 外圓角。",
+        "白字陰影的不透明度為 7%，向下偏移 0.5px。品牌外框款使用白底、綠字及細框。",
+        "停用的實心主按鈕以淡色底及白字顯示。滑入、按下及鍵盤焦點維持相同尺寸。"
       ],
       "changes": [
         {
@@ -4627,33 +4738,60 @@
       "label": "歷史紀錄卡片",
       "kind": "業務元件",
       "examples": {
-        "chat": "booking-mentor",
-        "mentor-reservations": "default",
-        "mentee-reservations": "default",
-        "mentor-bookings": "bookings-upcoming"
+        "chat": "booking-mentor-history",
+        "mentor-reservations": "history",
+        "mentee-reservations": "history",
+        "mentor-bookings": "bookings-history",
+        "history": "default",
+        "feedback-tip": "mentee-history"
       },
       "code": "src/components/reservation/ReservationCard.tsx",
       "commit": "c6c3660ae6c89263b15135e36060f43f162c01db",
+      "verifiedAt": "2026-11-25",
       "screens": [
         "history",
         "mentor-reservations",
         "mentee-reservations",
         "chat",
-        "mentor-bookings"
+        "mentor-bookings",
+        "feedback-tip"
       ],
       "rules": [
-        "展開內容維持原卡片寬度。",
-        "狀態保留右上，內部不重複顯示。"
+        "桌機、平板與手機共用白卡和近白冷灰畫布。每張卡顯示一筆預約，展開內容維持同一寬度。",
+        "歷史卡的狀態位於姓名列右端。桌機在卡片底部左側聯絡對方，右側查看紀錄或回饋。清單寬度在 640px 以內時，聯絡圖示與日期時間同列靠右，會談操作留在底部。"
       ],
       "changes": [
+        {
+          "ticket": "842",
+          "date": "2026-11-25",
+          "text": "桌機、平板與手機共用白卡和近白冷灰畫布。每張卡顯示一筆預約，展開內容維持同一寬度。"
+        },
         {
           "ticket": "730",
           "date": "2026-10-26",
           "text": "保留回饋入口、移除重複狀態並對齊內部內容。"
         }
       ],
-      "mapping": "前端有同名元件；本畫面來自交付 site，尚未宣稱實作一致。",
-      "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--pending"
+      "mapping": "Design Hub · scripts/mentor-hub.patch（Bookings.tsx）、public/shared/context-actions.css、public/shared/booking-layout.js（聊聊預約）",
+      "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--pending",
+      "composition": {
+        "level": "組合元件",
+        "scope": "桌機、平板與手機共用白卡和近白冷灰畫布。每張卡顯示一筆預約，展開內容維持同一寬度。",
+        "reuse": [
+          {
+            "name": "導師已確認會談",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--history-mentor-confirmed-with-public-rating"
+          },
+          {
+            "name": "學員已評價",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--history-mentee-rated-public"
+          },
+          {
+            "name": "學員待回饋",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--history-mentee-needs-feedback"
+          }
+        ]
+      }
     },
     {
       "id": "feedback",
@@ -4681,7 +4819,7 @@
       "rules": [
         "先確認會談是否進行，再填評分或未進行原因。",
         "#730 單場表單；#740 共用設計並加上登入與佇列規則。",
-        "Mentee 送出即公開；不顯示冷凍期／尚未公開狀態。未進行原因統一使用「未出席」。"
+        "Mentee 送出即公開；不顯示冷凍期／尚未公開狀態。未進行原因選項使用「對方未出席」。"
       ],
       "changes": [
         {
@@ -4700,7 +4838,7 @@
           "text": "單場表單移除稍後再填。"
         }
       ],
-      "mapping": "共用設計關係已確認；未找到一對一的前端元件對照。",
+      "mapping": "Storybook 的 MeetingFeedbackDialog 提供會談狀況、評分與未進行原因的案例。",
       "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-meetingfeedbackdialog--closed-trigger",
       "composition": {
         "level": "組合元件",
@@ -4811,20 +4949,35 @@
       "name": "Input",
       "label": "文字輸入框",
       "kind": "基礎元件",
+      "examples": {
+        "mentor-search": "mentor-search",
+        "mentee-edit": "default",
+        "booking-payment": "checkout",
+        "team-support": "support-checkout",
+        "feedback-tip": "tip-checkout"
+      },
       "code": "src/components/ui/input.tsx",
       "commit": "c6c3660ae6c89263b15135e36060f43f162c01db",
       "screens": [
         "mentor-form",
+        "mentor-search",
         "signin",
         "signup",
         "onboarding",
         "forgot",
-        "reset"
+        "reset",
+        "mentee-edit",
+        "booking-payment",
+        "team-support",
+        "feedback-tip"
       ],
       "scenario": "name-edit",
       "rules": [
         "沿用 #742 既有字級、字重及焦點樣式。",
-        "姓名上限與字數顯示依原 v7。"
+        "姓名上限與字數顯示依原 v7。",
+        "直排表單的標籤與欄位間距為手機 12px、平板與桌機 16px。相鄰欄位組間距為 24px。",
+        "精簡彈窗的標籤與欄位間距為 12px。",
+        "獨立欄位的外圓角為 16px，組合欄位的相接邊平齊。"
       ],
       "changes": [
         {
@@ -4846,12 +4999,16 @@
       "screens": [
         "history",
         "login-feedback",
-        "mentor-form"
+        "mentor-form",
+        "mentee-edit"
       ],
       "scenario": "partial",
       "rules": [
         "保留原型的內容字級與正常字重。",
-        "檢視模式切換不清除已輸入文字。"
+        "檢視模式切換不清除已輸入文字。",
+        "直排表單的標籤與欄位間距為手機 12px、平板與桌機 16px。相鄰欄位組間距為 24px。",
+        "精簡彈窗的標籤與欄位間距為 12px。",
+        "獨立欄位的外圓角為 16px，組合欄位的相接邊平齊。"
       ],
       "changes": [
         {
@@ -4873,10 +5030,15 @@
       "name": "Chip",
       "label": "已選項目標籤",
       "kind": "基礎元件",
+      "examples": {
+        "mentor-form": "owner-edit",
+        "mentee-edit": "default"
+      },
       "code": null,
       "screens": [
         "mentor-form",
-        "onboarding"
+        "onboarding",
+        "mentee-edit"
       ],
       "scenario": "partial",
       "rules": [
@@ -5001,22 +5163,38 @@
       "name": "Toast",
       "label": "提示通知",
       "kind": "基礎元件",
+      "examples": {
+        "public-profile": "saved",
+        "mentor-search": "favorite-saved",
+        "favorites": "favorite-removed",
+        "history": "failure",
+        "login-feedback": "single",
+        "mentor-form": "save-error",
+        "chat": "reservation-failure"
+      },
       "code": "src/components/ui/toast.tsx",
       "commit": "c6c3660ae6c89263b15135e36060f43f162c01db",
+      "verifiedAt": "2026-11-25",
       "screens": [
         "history",
         "login-feedback",
         "mentor-form",
         "mentor-search",
         "public-profile",
-        "favorites"
+        "favorites",
+        "chat"
       ],
       "scenario": "failure",
       "rules": [
-        "原交付：top bar 下方覆蓋顯示，不推動表單。",
-        "關閉叉叉保持清楚可見。"
+        "通知浮在頁首下方，外框圓角 16px 並帶陰影。可使用關閉鈕收起。",
+        "收藏導師、登入後收藏與取消收藏的成功提示採白底，文字和關閉叉號共用品牌青綠色。失敗採錯誤提示，可關閉後重試。"
       ],
       "changes": [
+        {
+          "ticket": "758",
+          "date": "2026-11-25",
+          "text": "收藏與取消收藏成功提示統一採白底、品牌色文字及關閉叉號。"
+        },
         {
           "ticket": "742",
           "date": "2026-10-29",
@@ -5028,8 +5206,22 @@
           "text": "通知改為 top bar 下方的浮層，不改變表單位置。"
         }
       ],
-      "mapping": "待同步差異：查核的前端預設定位／關閉樣式與此交付不同。",
-      "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-toast--default"
+      "mapping": "Storybook · Toast 提供一般與錯誤狀態。收藏成功提示的文字、關閉鈕與陰影沿用 Design Hub 通知樣式。",
+      "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-toast--default",
+      "composition": {
+        "level": "基礎元件",
+        "scope": "通知浮在頁首下方，外框圓角 16px 並帶陰影。可使用關閉鈕收起。",
+        "reuse": [
+          {
+            "name": "一般提示",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-toast--default"
+          },
+          {
+            "name": "錯誤提示",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-toast--destructive"
+          }
+        ]
+      }
     },
     {
       "id": "mentor-profile",
@@ -5137,18 +5329,27 @@
     {
       "id": "mentor-booking",
       "name": "ResponsiveBookingPanel",
-      "label": "導師頁預約區",
+      "label": "導師方案欄",
       "kind": "組合元件",
+      "examples": {
+        "mentor-calendar": "owner",
+        "public-profile": "default"
+      },
       "code": null,
       "screens": [
         "public-profile",
         "mentor-calendar"
       ],
       "rules": [
-        "Desktop、Tablet 固定在右欄，切換左欄簡介／評價分頁時永遠固定不動，且卡片頂緣與左欄 Tabs 頂緣水平齊平；Mobile 接在內容下方。",
-        "訪客預約與導師設定時段的操作分開。"
+        "雙欄時方案與個人資料並列，單欄時方案接在內容下方。",
+        "公開頁從已上架的方案選擇時段。本人頁共用相同方案卡，並提供「設定時段與管理方案」。"
       ],
       "changes": [
+        {
+          "ticket": "830",
+          "date": "2026-11-25",
+          "text": "公開頁與本人頁共用方案卡；本人頁在有方案與空狀態都可前往時段設定。"
+        },
         {
           "ticket": "736",
           "date": "2026-11-10",
@@ -5160,11 +5361,11 @@
           "text": "沿用交付稿的日曆與時段區排列。"
         }
       ],
-      "mapping": "日曆側欄依交付設計；設定時段彈窗沿用現行前端功能。",
+      "mapping": "Design Hub · 公開頁與我的導師頁面 · 共用方案欄",
       "storybookUrl": null,
       "composition": {
         "level": "組合元件",
-        "scope": "日曆與時段區的三裝置排列一起維護。",
+        "scope": "公開頁與本人頁共用會談方案卡。公開頁標示最快可約方案，本人頁提供方案管理入口。",
         "reuse": [
           {
             "name": "Button",
@@ -5183,36 +5384,65 @@
       "label": "收藏按鈕",
       "kind": "基礎元素",
       "examples": {
+        "role-switch": "role-shared",
         "mentor-search": "default",
-        "favorites": "default"
+        "favorites": "default",
+        "public-profile": "saved",
+        "chat": "favorite-login"
       },
-      "code": null,
+      "code": "src/components/favorites/MentorBookmarkButton.tsx",
+      "commit": "11b02711eac24dc20e359a9d654d69ed4ace0b8f",
+      "verifiedAt": "2026-11-25",
       "screens": [
         "mentor-search",
         "public-profile",
-        "favorites"
+        "favorites",
+        "chat",
+        "role-switch"
       ],
       "rules": [
         "只保留一個獨立書籤按鈕；與卡片導覽分開。",
         "未收藏外框、已收藏品牌色實心；hover、focus 與 aria-pressed 共用。",
-        "導師池、個人頁、收藏清單同步；失敗維持原狀態。"
+        "導師池、個人頁、收藏清單同步；失敗維持原狀態。",
+        "照片右上角的白底書籤為 44 × 44px、圓角 16px，距卡片上緣與右緣各 16px。未收藏時顯示深灰輪廓，已收藏時顯示品牌色實心書籤。"
       ],
       "changes": [
+        {
+          "ticket": "753",
+          "date": "2026-11-25",
+          "text": "補齊卡片與導師公開頁的收藏狀態、按鈕尺寸及對應 Storybook 案例。"
+        },
         {
           "ticket": "753",
           "date": "2026-10-13",
           "text": "已交付收藏流程；補入平台並保留原設計。"
         }
       ],
-      "mapping": "Figma 已有交付元件；未找到 Storybook 一對一實作，不將同名基礎元素視為整組已實作。",
+      "mapping": "Storybook · Favorites / MentorBookmarkButton。卡片使用浮在照片上的按鈕，個人頁使用頁首書籤。",
       "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--unfavorited-overlay",
       "composition": {
         "level": "基礎元素",
-        "scope": "只保留一個獨立書籤按鈕；與卡片導覽分開。 / 未收藏外框、已收藏品牌色實心；hover、focus 與 aria-pressed 共用。",
+        "scope": "只保留一個獨立書籤按鈕；與卡片導覽分開。",
         "reuse": [
           {
-            "name": "Button",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/基礎-原子元件-button--default"
+            "name": "卡片 · 未收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--unfavorited-overlay"
+          },
+          {
+            "name": "卡片 · 已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--favorited-overlay"
+          },
+          {
+            "name": "個人頁 · 未收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--profile-header-outline"
+          },
+          {
+            "name": "個人頁 · 已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--profile-header-outline-favorited"
+          },
+          {
+            "name": "訪客收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--guest-unauthenticated"
           }
         ]
       }
@@ -5223,22 +5453,34 @@
       "label": "可收藏導師卡片",
       "kind": "組合元件",
       "examples": {
+        "role-switch": "role-shared",
+        "public-profile": "public-mentor",
         "mentor-search": "default",
         "favorites": "default"
       },
       "code": null,
+      "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+      "sourceFile": "MentorSearch.tsx",
+      "verifiedAt": "2026-11-25",
       "screens": [
         "mentor-search",
-        "favorites"
+        "public-profile",
+        "favorites",
+        "role-switch"
       ],
       "rules": [
-        "Desktop 卡片上限 414px、照片 412:292；Mobile 卡片上限 334px、照片 332:292（扣除邊框）。照片隨寬度等比縮放。",
-        "Desktop／Tablet 欄距 20px；Mobile 列距 24px。內容左右 16px、底部 24px；高度隨內容。",
-        "Tablet 沿用桌機比例做雙欄；剩一、兩位時不拉寬卡片。",
-        "點卡片進入對應導師個人頁；點書籤只改收藏。",
-        "#737 B：姓名左、平均分右；純數字，無星星／評價則數。尚無評價不顯示評分；職稱公司滿寬一列，完成場次下一列靠左。"
+        "白色卡面使用 16px 圓角。照片內縮 8px，使用 8px 內圓角。內文左右 16px，底部 24px。",
+        "桌機與平板照片比例 412:292，手機 332:292。桌機卡片上限 414px，手機上限 334px；少量結果維持相同卡寬。",
+        "同一清單的卡片等寬等高，底部主題列對齊。桌機與平板欄距 20px，手機列距 24px。",
+        "姓名使用深色標題字與等級並列，右側以品牌色顯示平均分數。姓名、職稱與公司、完成場次依序排列，相鄰兩列各留 8px。後兩列同為 12px，職稱與公司用較深的灰字，場次用較淺的灰字，顯示「已完成 N 場配對課程」。無評分與場次時收起對應資訊。",
+        "工作經驗位於照片內。簡介上方的分隔線與內文相隔 20px，簡介到下方標籤至少留 20px。主題使用淺灰底、深色字膠囊，並隨內容換行。點卡面開啟該位導師個人頁，右上書籤可獨立切換收藏。"
       ],
       "changes": [
+        {
+          "ticket": "753",
+          "date": "2026-11-25",
+          "text": "導師搜尋與收藏清單採等高卡片，姓名、職稱與場次的列距為 8px，職稱與場次同為 12px 並以深淺區分，底部主題採用無框的淺灰底標籤。"
+        },
         {
           "ticket": "737",
           "date": "2026-11-07",
@@ -5250,19 +5492,27 @@
           "text": "已交付收藏流程；補入平台並保留原設計。"
         }
       ],
-      "mapping": "依 #737 issuecomment-6648566371 批准 B 版整合至 #753 共用卡片；尚未找到對應程式 PR，不標示為已上線。",
+      "mapping": "MentorSearch.tsx · public/shared/mentor-cards.css",
       "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--default",
       "composition": {
         "level": "組合元件",
-        "scope": "沿用 #753 已交付三欄／單欄卡片、原始照片與資訊層級。 / 點卡片進入對應導師個人頁；點書籤只改收藏。",
+        "scope": "白色卡面使用 16px 圓角。照片內縮 8px，使用 8px 內圓角。內文左右 16px，底部 24px。",
         "reuse": [
           {
-            "name": "Button",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/基礎-原子元件-button--default"
+            "name": "平均分與完成場次",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--default"
           },
           {
-            "name": "Avatar",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/基礎-原子元件-avatar--with-image"
+            "name": "無評分與場次",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--no-ratings-or-sessions"
+          },
+          {
+            "name": "長姓名",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--long-name-with-rating"
+          },
+          {
+            "name": "已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--bookmarked"
           }
         ]
       }
@@ -5332,7 +5582,8 @@
       ],
       "rules": [
         "帳號選單底部分隔線下方顯示目前身分與切換操作。",
-        "共用頁可原地切換，選單持續顯示。我的收藏顯示筆數並連至收藏清單。"
+        "共用頁可原地切換，選單持續顯示。我的收藏顯示筆數並連至收藏清單。",
+        "獨立浮層的外框使用 16px 圓角。"
       ],
       "changes": [
         {
@@ -5419,7 +5670,7 @@
           "text": "已交付收藏流程；補入平台並保留原設計。"
         }
       ],
-      "mapping": "Figma 已有交付元件；未找到 Storybook 一對一實作，不將同名基礎元素視為整組已實作。",
+      "mapping": "Storybook 的 FavoritesPageUI 提供收藏清單的空狀態案例。",
       "storybookUrl": null,
       "composition": {
         "level": "組合元件",
@@ -5689,7 +5940,7 @@
         "feedback-tip"
       ],
       "rules": [
-        "選取信用卡後，前往藍新完成付款。"
+        "信用卡支援 Visa、Mastercard、JCB，選取後顯示勾選狀態。"
       ],
       "changes": [
         {
@@ -5702,7 +5953,7 @@
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "選取信用卡後，前往藍新完成付款。",
+        "scope": "信用卡支援 Visa、Mastercard、JCB，選取後顯示勾選狀態。",
         "reuse": []
       }
     },
@@ -5804,7 +6055,8 @@
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
       "examples": {
         "booking-payment": "checkout",
-        "team-support": "support-checkout"
+        "team-support": "support-checkout",
+        "feedback-tip": "tip-checkout"
       },
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
@@ -5812,7 +6064,8 @@
       "verifiedAt": "2026-11-23",
       "screens": [
         "booking-payment",
-        "team-support"
+        "team-support",
+        "feedback-tip"
       ],
       "rules": [
         "同意條款後可繼續付款，條款可以獨立開啟。"
@@ -5971,34 +6224,41 @@
     {
       "id": "booking-plan-card",
       "name": "BookingPlanCard",
-      "label": "方案卡與最快可約標記",
+      "label": "會談方案卡",
       "kind": "業務元件",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
       "examples": {
-        "public-profile": "default"
+        "public-profile": "default",
+        "mentor-calendar": "owner"
       },
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "CommerceUI.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
-        "public-profile"
+        "public-profile",
+        "mentor-calendar"
       ],
       "rules": [
-        "方案名稱與單次費用並列，接續說明、最近可約時段與選擇按鈕。方案清單隨整頁捲動。"
+        "公開頁與本人頁共用時長、名稱、費用和說明。公開頁可選擇方案。本人頁採一致的中性卡面，從方案欄管理時段。"
       ],
       "changes": [
+        {
+          "ticket": "840",
+          "date": "2026-11-25",
+          "text": "公開頁與本人頁共用時長、名稱、費用和說明。公開頁可選擇方案。本人頁採一致的中性卡面，從方案欄管理時段。"
+        },
         {
           "ticket": "840",
           "date": "2026-11-23",
           "text": "已核對原型情境與使用畫面。"
         }
       ],
-      "mapping": "導師站 v72 · app/CommerceUI.tsx",
+      "mapping": "Design Hub · scripts/mentor-hub.patch · app/CommerceUI.tsx",
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "方案名稱與單次費用並列，接續說明、最近可約時段與選擇按鈕。方案清單隨整頁捲動。",
+        "scope": "公開頁與本人頁共用時長、名稱、費用和說明。公開頁可選擇方案。本人頁採一致的中性卡面，從方案欄管理時段。",
         "reuse": []
       }
     },
@@ -6126,7 +6386,8 @@
         "public-profile"
       ],
       "rules": [
-        "導師嘗試預約時停留原頁，以可關閉浮動通知提醒切換身分。"
+        "導師嘗試預約時停留原頁，以可關閉浮動通知提醒切換身分。",
+        "獨立浮層的外框使用 16px 圓角。"
       ],
       "changes": [
         {
@@ -6229,6 +6490,147 @@
       "composition": {
         "level": "業務元件",
         "scope": "長評價可展開並收回。",
+        "reuse": []
+      }
+    },
+    {
+      "id": "profile-tags",
+      "name": "ProfileTags",
+      "label": "個人頁技能與主題標籤",
+      "kind": "業務元件",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
+      "examples": {
+        "public-profile": "default",
+        "mentee-profile": "default",
+        "mentor-calendar": "owner",
+        "chat": "profile-v2"
+      },
+      "code": null,
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "public-profile",
+        "mentor-calendar",
+        "mentee-profile",
+        "chat"
+      ],
+      "rules": [
+        "導師服務與學員想加強的技能使用淡品牌色。導師專業能力與學員想了解的主題使用白底、中性細框。兩款皆為唯讀，隨內容換行。",
+        "字級 12px、行高 18px、最小高度 30px。左右各留 12px，相鄰標籤間距 8px。"
+      ],
+      "changes": [
+        {
+          "ticket": "830",
+          "date": "2026-11-25",
+          "text": "導師服務與學員想加強的技能使用淡品牌色。導師專業能力與學員想了解的主題使用白底、中性細框。兩款皆為唯讀，隨內容換行。"
+        }
+      ],
+      "mapping": "Design Hub · public/shared/design-system.css · MentorReadView / MenteeReadView",
+      "storybookUrl": null,
+      "composition": {
+        "level": "共用區塊",
+        "scope": "導師和學員個人頁共用同一組唯讀標籤尺寸。",
+        "reuse": [
+          {
+            "name": "導師服務",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentor-services"
+          },
+          {
+            "name": "導師專業能力",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentor-expertise"
+          },
+          {
+            "name": "學員想加強的技能",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentee-skill-enhancement"
+          },
+          {
+            "name": "學員想了解的主題",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentee-talk-topics"
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "label": "勾選框",
+      "kind": "業務元件",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=fresh",
+      "examples": {
+        "mentor-form": "fresh",
+        "mentee-edit": "default",
+        "signup": "default",
+        "onboarding": "step3",
+        "milestones": "growth",
+        "mentee-growth": "growth",
+        "mentor-search": "mentor-search-filters",
+        "booking-payment": "checkout",
+        "team-support": "support-checkout",
+        "feedback-tip": "tip-checkout"
+      },
+      "code": null,
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "mentor-form",
+        "mentor-search",
+        "signup",
+        "onboarding",
+        "mentee-edit",
+        "booking-payment",
+        "team-support",
+        "feedback-tip",
+        "mentee-growth",
+        "milestones"
+      ],
+      "rules": [
+        "選取時顯示品牌青綠底與白色勾號。"
+      ],
+      "changes": [
+        {
+          "ticket": "830",
+          "date": "2026-11-25",
+          "text": "選取時顯示品牌青綠底與白色勾號。"
+        }
+      ],
+      "mapping": "Design Hub · public/shared/design-system.css · 勾選框的底色、勾號與鍵盤焦點",
+      "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-checkbox--default"
+    },
+    {
+      "id": "remove-action",
+      "name": "RemoveAction",
+      "label": "項目刪除按鈕",
+      "kind": "業務元件",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
+      "examples": {
+        "mentor-form": "owner-edit",
+        "mentee-edit": "default",
+        "mentor-plans": "plan-paid",
+        "milestones": "growth",
+        "mentee-growth": "growth"
+      },
+      "code": null,
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "mentor-form",
+        "mentee-edit",
+        "mentor-plans",
+        "mentee-growth",
+        "milestones"
+      ],
+      "rules": [
+        "刪除項目使用淡紅底與深紅字或圖示，保留既有確認流程。純圖示款的按鈕為 44 × 44px。"
+      ],
+      "changes": [
+        {
+          "ticket": "830",
+          "date": "2026-11-25",
+          "text": "刪除項目使用淡紅底與深紅字或圖示，保留既有確認流程。純圖示款的按鈕為 44 × 44px。"
+        }
+      ],
+      "mapping": "Design Hub · public/shared/context-actions.css · 經歷、方案問卷與里程碑刪除入口",
+      "storybookUrl": null,
+      "composition": {
+        "level": "業務元件",
+        "scope": "刪除項目使用淡紅底與深紅字或圖示，保留既有確認流程。純圖示款的按鈕為 44 × 44px。",
         "reuse": []
       }
     },
@@ -7209,7 +7611,7 @@
         "mentor-bookings"
       ],
       "rules": [
-        "顯示方案與當次費用。"
+        "顯示方案與當次費用。窄版的金額靠右，與問卷列右緣對齊。"
       ],
       "changes": [
         {
@@ -7222,7 +7624,7 @@
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "顯示方案與當次費用。",
+        "scope": "顯示方案與當次費用。窄版的金額靠右，與問卷列右緣對齊。",
         "reuse": []
       }
     },
@@ -7243,7 +7645,7 @@
         "mentor-bookings"
       ],
       "rules": [
-        "有問卷回答時顯示。題數與箭頭並列，點整列展開題目和回答。"
+        "有問卷回答時顯示。窄版收合列與展開內容皆從頭像左緣延伸至金額右緣。題數與箭頭靠右，點整列可展開或收合。答案使用灰階 600 與一般字重。"
       ],
       "changes": [
         {
@@ -7256,7 +7658,7 @@
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "有問卷回答時顯示。題數與箭頭並列，點整列展開題目和回答。",
+        "scope": "有問卷回答時顯示。窄版收合列與展開內容皆從頭像左緣延伸至金額右緣。題數與箭頭靠右，點整列可展開或收合。答案使用灰階 600 與一般字重。",
         "reuse": []
       }
     },
@@ -7308,35 +7710,44 @@
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-history",
       "examples": {
         "mentor-bookings": "bookings-history",
-        "chat": "booking-mentor",
-        "mentor-reservations": "default",
-        "mentee-reservations": "default"
+        "chat": "booking-mentor-history",
+        "mentor-reservations": "history",
+        "mentee-reservations": "history",
+        "history": "default",
+        "feedback-tip": "mentee-history"
       },
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "Bookings.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
+        "history",
         "mentor-reservations",
         "mentee-reservations",
         "chat",
-        "mentor-bookings"
+        "mentor-bookings",
+        "feedback-tip"
       ],
       "rules": [
-        "聯絡入口與會談操作分列左右，依角色和狀態呈現。"
+        "寬版在左側聯絡，會談操作靠右。窄版採獨立白卡，滿寬主按鈕在上，次操作置中在下。卡片與主按鈕共用圓角。"
       ],
       "changes": [
+        {
+          "ticket": "842",
+          "date": "2026-11-25",
+          "text": "寬版在左側聯絡，會談操作靠右。窄版採獨立白卡，滿寬主按鈕在上，次操作置中在下。卡片與主按鈕共用圓角。"
+        },
         {
           "ticket": "842",
           "date": "2026-11-23",
           "text": "已核對原型情境與使用畫面。"
         }
       ],
-      "mapping": "導師站 v72 · app/Bookings.tsx",
+      "mapping": "Design Hub · scripts/mentor-hub.patch（Bookings.tsx）、public/shared/context-actions.css、public/shared/booking-layout.js（聊聊預約）",
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "聯絡入口與會談操作分列左右，依角色和狀態呈現。",
+        "scope": "寬版在左側聯絡，會談操作靠右。窄版採獨立白卡，滿寬主按鈕在上，次操作置中在下。卡片與主按鈕共用圓角。",
         "reuse": []
       }
     },
@@ -7557,19 +7968,28 @@
       "kind": "業務元件",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history",
       "examples": {
-        "feedback-tip": "mentee-history"
+        "feedback-tip": "mentee-history",
+        "history": "default",
+        "mentee-reservations": "history"
       },
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "MentorSearch.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
+        "history",
+        "mentee-reservations",
         "feedback-tip"
       ],
       "rules": [
-        "從歷史紀錄開啟推薦導師的公開頁。"
+        "同組推薦卡等高並沿用相片圓角。姓名採 16px 標題字，職稱 14px，公司使用 12px 輔助字。「查看導師」按鈕位於卡片底部，開啟該位導師的公開頁。"
       ],
       "changes": [
+        {
+          "ticket": "834",
+          "date": "2026-11-25",
+          "text": "同組推薦卡等高並沿用相片圓角。姓名採 16px 標題字，職稱 14px，公司使用 12px 輔助字。「查看導師」按鈕位於卡片底部，開啟該位導師的公開頁。"
+        },
         {
           "ticket": "834",
           "date": "2026-11-23",
@@ -7580,7 +8000,7 @@
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "從歷史紀錄開啟推薦導師的公開頁。",
+        "scope": "同組推薦卡等高並沿用相片圓角。姓名採 16px 標題字，職稱 14px，公司使用 12px 輔助字。「查看導師」按鈕位於卡片底部，開啟該位導師的公開頁。",
         "reuse": []
       }
     },
@@ -7970,7 +8390,6 @@
         "booking-payment": "checkout",
         "team-support": "support",
         "feedback-tip": "mentee-history",
-        "mentor-audit": "audit",
         "mentee-growth": "growth",
         "milestones": "growth",
         "growth-report": "report-owner"
@@ -8005,7 +8424,6 @@
         "booking-payment",
         "team-support",
         "feedback-tip",
-        "mentor-audit",
         "role-switch",
         "mentee-growth",
         "milestones",
@@ -8067,7 +8485,6 @@
         "booking-payment": "checkout",
         "team-support": "support",
         "feedback-tip": "mentee-history",
-        "mentor-audit": "audit",
         "mentee-growth": "growth",
         "milestones": "growth",
         "growth-report": "report-owner"
@@ -8102,7 +8519,6 @@
         "booking-payment",
         "team-support",
         "feedback-tip",
-        "mentor-audit",
         "role-switch",
         "mentee-growth",
         "milestones",
@@ -9040,7 +9456,7 @@
     {
       "id": "plan-availability",
       "name": "PlanAvailability",
-      "label": "最快可約時段",
+      "label": "最快可約標籤",
       "kind": "業務元件",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
       "examples": {
@@ -9049,25 +9465,30 @@
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "CommerceUI.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
         "public-profile"
       ],
       "rules": [
-        "顯示方案最近可預約的日期與時間。"
+        "導師公開頁以品牌淡底及標籤標出最早有空位的方案。無可用時段時隱藏標籤。白色膠囊為 80 × 28px，使用 12px 一般字重與 0.08em 字距。"
       ],
       "changes": [
+        {
+          "ticket": "840",
+          "date": "2026-11-25",
+          "text": "導師公開頁以品牌淡底及標籤標出最早有空位的方案。無可用時段時隱藏標籤。白色膠囊為 80 × 28px，使用 12px 一般字重與 0.08em 字距。"
+        },
         {
           "ticket": "840",
           "date": "2026-11-23",
           "text": "已核對原型情境與使用畫面。"
         }
       ],
-      "mapping": "導師站 v72 · app/CommerceUI.tsx",
+      "mapping": "Design Hub · scripts/mentor-hub.patch · app/CommerceUI.tsx",
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "顯示方案最近可預約的日期與時間。",
+        "scope": "導師公開頁以品牌淡底及標籤標出最早有空位的方案。無可用時段時隱藏標籤。白色膠囊為 80 × 28px，使用 12px 一般字重與 0.08em 字距。",
         "reuse": []
       }
     },
@@ -9102,6 +9523,45 @@
       "composition": {
         "level": "業務元件",
         "scope": "開啟選單作答，回到題目可看到先前選項。",
+        "reuse": []
+      }
+    },
+    {
+      "id": "owner-plan-manage",
+      "name": "OwnerPlanManage",
+      "label": "設定時段與管理方案",
+      "kind": "業務元件",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-empty",
+      "examples": {
+        "mentor-calendar": "owner-empty"
+      },
+      "code": null,
+      "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+      "sourceFile": "MentorReadView.tsx",
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "mentor-calendar"
+      ],
+      "rules": [
+        "導師可從方案欄進入後台的時段設定。尚無上架方案時也保留此入口。"
+      ],
+      "changes": [
+        {
+          "ticket": "837",
+          "date": "2026-11-25",
+          "text": "導師可從方案欄進入後台的時段設定。尚無上架方案時也保留此入口。"
+        },
+        {
+          "ticket": "837",
+          "date": "2026-11-23",
+          "text": "已核對原型情境與使用畫面。"
+        }
+      ],
+      "mapping": "Design Hub · scripts/mentor-hub.patch · app/MentorReadView.tsx",
+      "storybookUrl": null,
+      "composition": {
+        "level": "業務元件",
+        "scope": "導師可從方案欄進入後台的時段設定。尚無上架方案時也保留此入口。",
         "reuse": []
       }
     },
@@ -9788,6 +10248,7 @@
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
       "examples": {
         "public-profile": "default",
+        "chat": "profile-v2",
         "mentee-profile": "default",
         "mentor-calendar": "owner"
       },
@@ -9798,7 +10259,8 @@
       "screens": [
         "public-profile",
         "mentor-calendar",
-        "mentee-profile"
+        "mentee-profile",
+        "chat"
       ],
       "rules": [
         "依填寫產業顯示標籤。"
@@ -9900,6 +10362,7 @@
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
       "examples": {
         "public-profile": "default",
+        "role-switch": "role-shared",
         "mentor-calendar": "owner",
         "mentor-search": "default",
         "favorites": "default"
@@ -9912,7 +10375,8 @@
         "mentor-search",
         "public-profile",
         "mentor-calendar",
-        "favorites"
+        "favorites",
+        "role-switch"
       ],
       "rules": [
         "L1 至 L5 各具對應標記，可搭配等級說明。"
@@ -9944,7 +10408,6 @@
         "mentor-form": "owner-edit",
         "mentor-welcome": "welcome",
         "mentor-search": "menu",
-        "mentor-audit": "audit",
         "home": "mentee-cta",
         "about": "member-mentee",
         "privacy": "member-mentee",
@@ -10013,7 +10476,6 @@
         "booking-payment",
         "team-support",
         "feedback-tip",
-        "mentor-audit",
         "role-switch",
         "mentee-growth",
         "milestones",
@@ -10061,7 +10523,7 @@
         "feedback-tip"
       ],
       "rules": [
-        "呈現方案、款項與自訂問卷答案；取消或婉拒原因只提供給填寫者。"
+        "窄版日期與會談時間同列，從頭像左緣起排。方案金額靠右，自訂問卷收合與展開時皆對齊同一組邊界。取消或婉拒原因由填寫者查看。"
       ],
       "changes": [
         {
@@ -10074,7 +10536,7 @@
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "呈現方案、款項與自訂問卷答案；取消或婉拒原因只提供給填寫者。",
+        "scope": "窄版日期與會談時間同列，從頭像左緣起排。方案金額靠右，自訂問卷收合與展開時皆對齊同一組邊界。取消或婉拒原因由填寫者查看。",
         "reuse": []
       }
     },
@@ -10085,32 +10547,45 @@
       "kind": "業務元件",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming",
       "examples": {
-        "mentor-bookings": "bookings-upcoming",
+        "mentor-bookings": "bookings-history",
+        "mentor-reservations": "history",
+        "mentee-reservations": "history",
+        "history": "default",
+        "chat": "booking-mentor-history",
         "feedback-tip": "mentee-history"
       },
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "Bookings.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
+        "history",
+        "mentor-reservations",
+        "mentee-reservations",
+        "chat",
         "mentor-bookings",
         "feedback-tip"
       ],
       "rules": [
-        "由預約卡開啟與該對象的聊聊，包含首次聯絡。"
+        "寬版於卡片底部左側顯示聯絡圖示與文字。窄版即將到來與待回覆卡的聯絡圖示在姓名列右端，歷史卡的聯絡圖示在日期時間右端。"
       ],
       "changes": [
+        {
+          "ticket": "842",
+          "date": "2026-11-25",
+          "text": "寬版於卡片底部左側顯示聯絡圖示與文字。窄版即將到來與待回覆卡的聯絡圖示在姓名列右端，歷史卡的聯絡圖示在日期時間右端。"
+        },
         {
           "ticket": "842",
           "date": "2026-11-23",
           "text": "已核對原型情境與使用畫面。"
         }
       ],
-      "mapping": "導師站 v72 · app/Bookings.tsx",
+      "mapping": "Design Hub · scripts/mentor-hub.patch（Bookings.tsx）、public/shared/context-actions.css、public/shared/booking-layout.js（聊聊預約）",
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "由預約卡開啟與該對象的聊聊，包含首次聯絡。",
+        "scope": "寬版於卡片底部左側顯示聯絡圖示與文字。窄版即將到來與待回覆卡的聯絡圖示在姓名列右端，歷史卡的聯絡圖示在日期時間右端。",
         "reuse": []
       }
     },
@@ -10121,30 +10596,45 @@
       "kind": "業務元件",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-history",
       "examples": {
-        "mentor-bookings": "bookings-history"
+        "mentor-bookings": "bookings-history",
+        "mentor-reservations": "history",
+        "mentee-reservations": "history",
+        "history": "default",
+        "chat": "booking-mentor-history",
+        "feedback-tip": "mentee-history"
       },
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "Bookings.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
-        "mentor-bookings"
+        "history",
+        "mentor-reservations",
+        "mentee-reservations",
+        "chat",
+        "mentor-bookings",
+        "feedback-tip"
       ],
       "rules": [
-        "終止或異常狀態顯示在卡片右上，會談操作位於右下。"
+        "已取消、已婉拒或未進行的狀態標示位於卡片右上。手機的聯絡圖示位於下一列的日期與時間旁。"
       ],
       "changes": [
+        {
+          "ticket": "842",
+          "date": "2026-11-25",
+          "text": "已取消、已婉拒或未進行的狀態標示位於卡片右上。手機的聯絡圖示位於下一列的日期與時間旁。"
+        },
         {
           "ticket": "842",
           "date": "2026-11-23",
           "text": "已核對原型情境與使用畫面。"
         }
       ],
-      "mapping": "導師站 v72 · app/Bookings.tsx",
+      "mapping": "Design Hub · scripts/mentor-hub.patch（Bookings.tsx）、public/shared/context-actions.css、public/shared/booking-layout.js（聊聊預約）",
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "終止或異常狀態顯示在卡片右上，會談操作位於右下。",
+        "scope": "已取消、已婉拒或未進行的狀態標示位於卡片右上。手機的聯絡圖示位於下一列的日期與時間旁。",
         "reuse": []
       }
     },
@@ -10472,6 +10962,59 @@
       }
     },
     {
+      "id": "mentor-card-tag",
+      "name": "MentorCardTag",
+      "label": "導師卡主題標籤",
+      "kind": "基礎元素",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search",
+      "examples": {
+        "mentor-search": "default",
+        "role-switch": "role-shared",
+        "public-profile": "public-mentor",
+        "favorites": "default"
+      },
+      "code": "src/components/mentor-pool/mentor-card/Tag.tsx",
+      "commit": "c6c3660ae6c89263b15135e36060f43f162c01db",
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "mentor-search",
+        "public-profile",
+        "favorites",
+        "role-switch"
+      ],
+      "rules": [
+        "主題名稱以淺灰底、深色字的無框膠囊呈現。標籤依空間換行，剩餘數量以 +N 顯示。",
+        "文字 12px、行高 18px，膠囊最小高度 26px。上下各留 4px、左右各留 8px，標籤間距 8px。卡片列出前兩個主題，超過時以獨立的 +N 膠囊顯示其餘數量。"
+      ],
+      "changes": [
+        {
+          "ticket": "839",
+          "date": "2026-11-25",
+          "text": "導師卡的主題沿用前端 Tag 並採用淺灰實底、深色文字、膠囊圓角。"
+        }
+      ],
+      "mapping": "Storybook · MentorPool / Tag · public/shared/mentor-cards.css",
+      "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--default",
+      "composition": {
+        "level": "基礎元素",
+        "scope": "主題名稱以淺灰底、深色字的無框膠囊呈現。標籤依空間換行，剩餘數量以 +N 顯示。",
+        "reuse": [
+          {
+            "name": "一般標籤",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--default"
+          },
+          {
+            "name": "短標籤",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--short-label"
+          },
+          {
+            "name": "長標籤",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--long-label"
+          }
+        ]
+      }
+    },
+    {
       "id": "pool-card",
       "name": "PoolCard",
       "label": "搜尋結果導師卡",
@@ -10479,35 +11022,60 @@
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search",
       "examples": {
         "mentor-search": "mentor-search",
+        "role-switch": "role-shared",
+        "public-profile": "public-mentor",
         "favorites": "default"
       },
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "MentorSearch.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
         "mentor-search",
-        "favorites"
+        "public-profile",
+        "favorites",
+        "role-switch"
       ],
       "rules": [
-        "顯示職稱、公司、擅長方向與收藏狀態，可開啟同一位導師的公開頁。"
+        "白色卡面使用 16px 圓角。照片內縮 8px，使用 8px 內圓角。內文左右 16px，底部 24px。",
+        "桌機與平板照片比例 412:292，手機 332:292。桌機卡片上限 414px，手機上限 334px；少量結果維持相同卡寬。",
+        "同一清單的卡片等寬等高，底部主題列對齊。桌機與平板欄距 20px，手機列距 24px。",
+        "姓名使用深色標題字與等級並列，右側以品牌色顯示平均分數。姓名、職稱與公司、完成場次依序排列，相鄰兩列各留 8px。後兩列同為 12px，職稱與公司用較深的灰字，場次用較淺的灰字，顯示「已完成 N 場配對課程」。無評分與場次時收起對應資訊。",
+        "工作經驗位於照片內。簡介上方的分隔線與內文相隔 20px，簡介到下方標籤至少留 20px。主題使用淺灰底、深色字膠囊，並隨內容換行。點卡面開啟該位導師個人頁，右上書籤可獨立切換收藏。"
       ],
       "changes": [
+        {
+          "ticket": "839",
+          "date": "2026-11-25",
+          "text": "導師搜尋與收藏清單採等高卡片，姓名、職稱與場次的列距為 8px，職稱與場次同為 12px 並以深淺區分，底部主題採用無框的淺灰底標籤。"
+        },
         {
           "ticket": "839",
           "date": "2026-11-23",
           "text": "已核對原型情境與使用畫面。"
         }
       ],
-      "mapping": "導師站 v72 · app/MentorSearch.tsx",
+      "mapping": "MentorSearch.tsx · public/shared/mentor-cards.css",
       "storybookUrl": null,
       "composition": {
-        "level": "業務元件",
-        "scope": "顯示職稱、公司、擅長方向與收藏狀態，可開啟同一位導師的公開頁。",
+        "level": "組合元件",
+        "scope": "白色卡面使用 16px 圓角。照片內縮 8px，使用 8px 內圓角。內文左右 16px，底部 24px。",
         "reuse": [
           {
-            "name": "MentorCard",
+            "name": "平均分與完成場次",
             "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--default"
+          },
+          {
+            "name": "無評分與場次",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--no-ratings-or-sessions"
+          },
+          {
+            "name": "長姓名",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--long-name-with-rating"
+          },
+          {
+            "name": "已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--bookmarked"
           }
         ]
       }
@@ -10609,40 +11177,6 @@
       }
     },
     {
-      "id": "mentor-audit",
-      "name": "MentorAudit",
-      "label": "PRD 對照與情境入口",
-      "kind": "業務元件",
-      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=audit",
-      "examples": {
-        "mentor-audit": "audit"
-      },
-      "code": null,
-      "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
-      "sourceFile": "App.tsx",
-      "verifiedAt": "2026-11-23",
-      "screens": [
-        "mentor-audit"
-      ],
-      "rules": [
-        "依需求查看核對紀錄，由 ticket 與情境連結前往驗收。"
-      ],
-      "changes": [
-        {
-          "ticket": "830",
-          "date": "2026-11-23",
-          "text": "已核對原型情境與使用畫面。"
-        }
-      ],
-      "mapping": "導師站 v72 · app/App.tsx",
-      "storybookUrl": null,
-      "composition": {
-        "level": "業務元件",
-        "scope": "依需求查看核對紀錄，由 ticket 與情境連結前往驗收。",
-        "reuse": []
-      }
-    },
-    {
       "id": "leave-editor-dialog",
       "name": "LeaveEditorDialog",
       "label": "離開編輯確認",
@@ -10661,7 +11195,8 @@
         "mentee-edit"
       ],
       "rules": [
-        "有未儲存資料時可繼續編輯，或捨棄本次變更離開。"
+        "有未儲存資料時可繼續編輯，或捨棄本次變更離開。",
+        "獨立浮層的外框使用 16px 圓角。"
       ],
       "changes": [
         {
@@ -10711,6 +11246,57 @@
       "composition": {
         "level": "業務元件",
         "scope": "儲存前定位未通過驗證的欄位；保留已輸入資料。",
+        "reuse": []
+      }
+    },
+    {
+      "id": "context-action",
+      "name": "ContextAction",
+      "label": "圖示文字按鈕",
+      "kind": "業務元件",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming",
+      "examples": {
+        "mentor-bookings": "bookings-upcoming",
+        "mentor-calendar": "owner",
+        "mentee-profile": "default",
+        "mentor-plans": "plans-filled",
+        "public-profile": "default",
+        "mentor-welcome": "welcome",
+        "feedback-tip": "mentee-history"
+      },
+      "code": null,
+      "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+      "sourceFile": "ContextAction.tsx",
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "mentor-welcome",
+        "public-profile",
+        "mentor-calendar",
+        "mentee-profile",
+        "mentor-bookings",
+        "mentor-plans",
+        "feedback-tip"
+      ],
+      "rules": [
+        "圖示在前，使用中性膠囊底色，滑入時加深。"
+      ],
+      "changes": [
+        {
+          "ticket": "842",
+          "date": "2026-11-25",
+          "text": "圖示在前，使用中性膠囊底色，滑入時加深。"
+        },
+        {
+          "ticket": "842",
+          "date": "2026-11-23",
+          "text": "已核對原型情境與使用畫面。"
+        }
+      ],
+      "mapping": "Design Hub · scripts/mentor-hub.patch · app/ContextAction.tsx",
+      "storybookUrl": null,
+      "composition": {
+        "level": "業務元件",
+        "scope": "圖示在前，使用中性膠囊底色，滑入時加深。",
         "reuse": []
       }
     },
@@ -10889,7 +11475,52 @@
     {
       "id": "reviewed-badge",
       "name": "ReviewedBadge",
-      "label": "已評價與已贊助標示",
+      "label": "已評價標示",
+      "kind": "業務元件",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history",
+      "examples": {
+        "feedback-tip": "mentee-history",
+        "mentee-reservations": "history",
+        "history": "default",
+        "chat": "booking-mentee-history"
+      },
+      "code": null,
+      "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+      "sourceFile": "Bookings.tsx",
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "history",
+        "mentee-reservations",
+        "chat",
+        "feedback-tip"
+      ],
+      "rules": [
+        "有評分的學員歷史卡在右上顯示「已評價」，可從卡片底部的「查看回饋」展開紀錄。"
+      ],
+      "changes": [
+        {
+          "ticket": "834",
+          "date": "2026-11-25",
+          "text": "有評分的學員歷史卡在右上顯示「已評價」，可從卡片底部的「查看回饋」展開紀錄。"
+        },
+        {
+          "ticket": "834",
+          "date": "2026-11-23",
+          "text": "已核對原型情境與使用畫面。"
+        }
+      ],
+      "mapping": "Design Hub · scripts/mentor-hub.patch（Bookings.tsx）、public/shared/context-actions.css、public/shared/booking-layout.js（聊聊預約）",
+      "storybookUrl": null,
+      "composition": {
+        "level": "業務元件",
+        "scope": "有評分的學員歷史卡在右上顯示「已評價」，可從卡片底部的「查看回饋」展開紀錄。",
+        "reuse": []
+      }
+    },
+    {
+      "id": "sponsored-badge",
+      "name": "SponsoredBadge",
+      "label": "已贊助標示",
       "kind": "業務元件",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-success",
       "examples": {
@@ -10898,25 +11529,71 @@
       "code": null,
       "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
       "sourceFile": "Bookings.tsx",
-      "verifiedAt": "2026-11-23",
+      "verifiedAt": "2026-11-25",
       "screens": [
         "feedback-tip"
       ],
       "rules": [
-        "學員歷史卡分別標示回饋與贊助完成狀態。"
+        "免費場次完成贊助後，在學員歷史卡右上顯示「已贊助」及金額，與「已評價」並列。"
       ],
       "changes": [
+        {
+          "ticket": "834",
+          "date": "2026-11-25",
+          "text": "免費場次完成贊助後，在學員歷史卡右上顯示「已贊助」及金額，與「已評價」並列。"
+        },
         {
           "ticket": "834",
           "date": "2026-11-23",
           "text": "已核對原型情境與使用畫面。"
         }
       ],
-      "mapping": "導師站 v72 · app/Bookings.tsx",
+      "mapping": "Design Hub · scripts/mentor-hub.patch（Bookings.tsx）、public/shared/context-actions.css",
       "storybookUrl": null,
       "composition": {
         "level": "業務元件",
-        "scope": "學員歷史卡分別標示回饋與贊助完成狀態。",
+        "scope": "免費場次完成贊助後，在學員歷史卡右上顯示「已贊助」及金額，與「已評價」並列。",
+        "reuse": []
+      }
+    },
+    {
+      "id": "status-row",
+      "name": "StatusRow",
+      "label": "圖示狀態列",
+      "kind": "業務元件",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=welcome",
+      "examples": {
+        "mentor-welcome": "welcome",
+        "booking-payment": "checkout"
+      },
+      "code": null,
+      "commit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+      "sourceFile": "StatusRow.tsx",
+      "verifiedAt": "2026-11-25",
+      "screens": [
+        "mentor-welcome",
+        "booking-payment"
+      ],
+      "rules": [
+        "淺灰底搭配品牌色圖示，末端放置操作按鈕或倒數。"
+      ],
+      "changes": [
+        {
+          "ticket": "841",
+          "date": "2026-11-25",
+          "text": "淺灰底搭配品牌色圖示，末端放置操作按鈕或倒數。"
+        },
+        {
+          "ticket": "830",
+          "date": "2026-11-23",
+          "text": "已核對原型情境與使用畫面。"
+        }
+      ],
+      "mapping": "Design Hub · scripts/mentor-hub.patch · app/StatusRow.tsx",
+      "storybookUrl": null,
+      "composition": {
+        "level": "業務元件",
+        "scope": "淺灰底搭配品牌色圖示，末端放置操作按鈕或倒數。",
         "reuse": []
       }
     },
@@ -11614,6 +12291,10 @@
         "name": "UserDropdown",
         "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-userdropdown--mentor-session"
       },
+      "checkbox": {
+        "name": "Checkbox",
+        "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-checkbox--default"
+      },
       "watched-positions": {
         "name": "MenteeWatchedPositionsCard",
         "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewatchedpositionscard--with-directions"
@@ -11665,6 +12346,10 @@
       "mentor-summary": {
         "name": "MentorSummaryBar",
         "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-feedback-mentorsummarybar--four-columns-with-ratings"
+      },
+      "mentor-card-tag": {
+        "name": "Tag",
+        "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--default"
       },
       "frontend-signin": {
         "name": "SignInForm",
@@ -11807,7 +12492,7 @@
       },
       "mentor-booking": {
         "level": "組合元件",
-        "scope": "日曆與時段區的三裝置排列一起維護。",
+        "scope": "公開頁與本人頁共用會談方案卡。公開頁標示最快可約方案，本人頁提供方案管理入口。",
         "reuse": [
           {
             "name": "Button",
@@ -11821,25 +12506,49 @@
       },
       "favorite-toggle": {
         "level": "基礎元素",
-        "scope": "只保留一個獨立書籤按鈕；與卡片導覽分開。 / 未收藏外框、已收藏品牌色實心；hover、focus 與 aria-pressed 共用。",
+        "scope": "只保留一個獨立書籤按鈕；與卡片導覽分開。",
         "reuse": [
           {
-            "name": "Button",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/基礎-原子元件-button--default"
+            "name": "卡片 · 未收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--unfavorited-overlay"
+          },
+          {
+            "name": "卡片 · 已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--favorited-overlay"
+          },
+          {
+            "name": "個人頁 · 未收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--profile-header-outline"
+          },
+          {
+            "name": "個人頁 · 已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--profile-header-outline-favorited"
+          },
+          {
+            "name": "訪客收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--guest-unauthenticated"
           }
         ]
       },
       "favorite-card": {
         "level": "組合元件",
-        "scope": "沿用 #753 已交付三欄／單欄卡片、原始照片與資訊層級。 / 點卡片進入對應導師個人頁；點書籤只改收藏。",
+        "scope": "白色卡面使用 16px 圓角。照片內縮 8px，使用 8px 內圓角。內文左右 16px，底部 24px。",
         "reuse": [
           {
-            "name": "Button",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/基礎-原子元件-button--default"
+            "name": "平均分與完成場次",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--default"
           },
           {
-            "name": "Avatar",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/基礎-原子元件-avatar--with-image"
+            "name": "無評分與場次",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--no-ratings-or-sessions"
+          },
+          {
+            "name": "長姓名",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--long-name-with-rating"
+          },
+          {
+            "name": "已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--bookmarked"
           }
         ]
       },
@@ -11907,6 +12616,118 @@
         "scope": "各格式共用黑色檔案條、類型圖示與下載",
         "reuse": []
       },
+      "reservation": {
+        "level": "組合元件",
+        "scope": "桌機、平板與手機共用白卡和近白冷灰畫布。每張卡顯示一筆預約，展開內容維持同一寬度。",
+        "reuse": [
+          {
+            "name": "導師已確認會談",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--history-mentor-confirmed-with-public-rating"
+          },
+          {
+            "name": "學員已評價",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--history-mentee-rated-public"
+          },
+          {
+            "name": "學員待回饋",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationcard--history-mentee-needs-feedback"
+          }
+        ]
+      },
+      "mentor-card-tag": {
+        "level": "基礎元素",
+        "scope": "主題名稱以淺灰底、深色字的無框膠囊呈現。標籤依空間換行，剩餘數量以 +N 顯示。",
+        "reuse": [
+          {
+            "name": "一般標籤",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--default"
+          },
+          {
+            "name": "短標籤",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--short-label"
+          },
+          {
+            "name": "長標籤",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-tag--long-label"
+          }
+        ]
+      },
+      "pool-card": {
+        "level": "組合元件",
+        "scope": "白色卡面使用 16px 圓角。照片內縮 8px，使用 8px 內圓角。內文左右 16px，底部 24px。",
+        "reuse": [
+          {
+            "name": "平均分與完成場次",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--default"
+          },
+          {
+            "name": "無評分與場次",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--no-ratings-or-sessions"
+          },
+          {
+            "name": "長姓名",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--long-name-with-rating"
+          },
+          {
+            "name": "已收藏",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--bookmarked"
+          }
+        ]
+      },
+      "toast": {
+        "level": "基礎元件",
+        "scope": "通知浮在頁首下方，外框圓角 16px 並帶陰影。可使用關閉鈕收起。",
+        "reuse": [
+          {
+            "name": "一般提示",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-toast--default"
+          },
+          {
+            "name": "錯誤提示",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-toast--destructive"
+          }
+        ]
+      },
+      "profile-tags": {
+        "level": "共用區塊",
+        "scope": "導師和學員個人頁共用同一組唯讀標籤尺寸。",
+        "reuse": [
+          {
+            "name": "導師服務",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentor-services"
+          },
+          {
+            "name": "導師專業能力",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentor-expertise"
+          },
+          {
+            "name": "學員想加強的技能",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentee-skill-enhancement"
+          },
+          {
+            "name": "學員想了解的主題",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentee-talk-topics"
+          }
+        ]
+      },
+      "guest-header": {
+        "level": "共用區塊",
+        "scope": "首頁的公開導覽與兩個帳號入口沿用相同的響應式排列。",
+        "reuse": [
+          {
+            "name": "Header",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-header--guest-state"
+          },
+          {
+            "name": "GuestActionButtons",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-guestactionbuttons--confirmed-guest"
+          },
+          {
+            "name": "HamburgerMenu",
+            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-hamburgermenu--guest"
+          }
+        ]
+      },
       "direction-tabs": {
         "level": "業務元件",
         "scope": "切換職位方向並保留各方向的技能與主題。",
@@ -11914,16 +12735,6 @@
           {
             "name": "MenteeDirectionPreferenceSection",
             "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteedirectionpreferencesection--single-direction-filled"
-          }
-        ]
-      },
-      "pool-card": {
-        "level": "業務元件",
-        "scope": "顯示職稱、公司、擅長方向與收藏狀態，可開啟同一位導師的公開頁。",
-        "reuse": [
-          {
-            "name": "MentorCard",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--default"
           }
         ]
       },
@@ -12044,7 +12855,7 @@
       },
       "payment-method": {
         "level": "業務元件",
-        "scope": "選取信用卡後，前往藍新完成付款。",
+        "scope": "信用卡支援 Visa、Mastercard、JCB，選取後顯示勾選狀態。",
         "reuse": []
       },
       "receipt-email": {
@@ -12084,7 +12895,7 @@
       },
       "booking-plan-card": {
         "level": "業務元件",
-        "scope": "方案名稱與單次費用並列，接續說明、最近可約時段與選擇按鈕。方案清單隨整頁捲動。",
+        "scope": "公開頁與本人頁共用時長、名稱、費用和說明。公開頁可選擇方案。本人頁採一致的中性卡面，從方案欄管理時段。",
         "reuse": []
       },
       "questionnaire-fields": {
@@ -12110,6 +12921,11 @@
       "expandable-review": {
         "level": "業務元件",
         "scope": "長評價可展開並收回。",
+        "reuse": []
+      },
+      "remove-action": {
+        "level": "業務元件",
+        "scope": "刪除項目使用淡紅底與深紅字或圖示，保留既有確認流程。純圖示款的按鈕為 44 × 44px。",
         "reuse": []
       },
       "level-progress": {
@@ -12234,12 +13050,12 @@
       },
       "reservation-plan": {
         "level": "業務元件",
-        "scope": "顯示方案與當次費用。",
+        "scope": "顯示方案與當次費用。窄版的金額靠右，與問卷列右緣對齊。",
         "reuse": []
       },
       "reservation-answers": {
         "level": "業務元件",
-        "scope": "有問卷回答時顯示。題數與箭頭並列，點整列展開題目和回答。",
+        "scope": "有問卷回答時顯示。窄版收合列與展開內容皆從頭像左緣延伸至金額右緣。題數與箭頭靠右，點整列可展開或收合。答案使用灰階 600 與一般字重。",
         "reuse": []
       },
       "private-reason": {
@@ -12249,7 +13065,7 @@
       },
       "booking-actions": {
         "level": "業務元件",
-        "scope": "聯絡入口與會談操作分列左右，依角色和狀態呈現。",
+        "scope": "寬版在左側聯絡，會談操作靠右。窄版採獨立白卡，滿寬主按鈕在上，次操作置中在下。卡片與主按鈕共用圓角。",
         "reuse": []
       },
       "contribution-amount": {
@@ -12284,7 +13100,7 @@
       },
       "mentor-recommendations": {
         "level": "業務元件",
-        "scope": "從歷史紀錄開啟推薦導師的公開頁。",
+        "scope": "同組推薦卡等高並沿用相片圓角。姓名採 16px 標題字，職稱 14px，公司使用 12px 輔助字。「查看導師」按鈕位於卡片底部，開啟該位導師的公開頁。",
         "reuse": []
       },
       "profile-empty": {
@@ -12439,12 +13255,17 @@
       },
       "plan-availability": {
         "level": "業務元件",
-        "scope": "顯示方案最近可預約的日期與時間。",
+        "scope": "導師公開頁以品牌淡底及標籤標出最早有空位的方案。無可用時段時隱藏標籤。白色膠囊為 80 × 28px，使用 12px 一般字重與 0.08em 字距。",
         "reuse": []
       },
       "question-select": {
         "level": "業務元件",
         "scope": "開啟選單作答，回到題目可看到先前選項。",
+        "reuse": []
+      },
+      "owner-plan-manage": {
+        "level": "業務元件",
+        "scope": "導師可從方案欄進入後台的時段設定。尚無上架方案時也保留此入口。",
         "reuse": []
       },
       "journey-tasks": {
@@ -12524,17 +13345,17 @@
       },
       "reservation-details": {
         "level": "業務元件",
-        "scope": "呈現方案、款項與自訂問卷答案；取消或婉拒原因只提供給填寫者。",
+        "scope": "窄版日期與會談時間同列，從頭像左緣起排。方案金額靠右，自訂問卷收合與展開時皆對齊同一組邊界。取消或婉拒原因由填寫者查看。",
         "reuse": []
       },
       "booking-contact": {
         "level": "業務元件",
-        "scope": "由預約卡開啟與該對象的聊聊，包含首次聯絡。",
+        "scope": "寬版於卡片底部左側顯示聯絡圖示與文字。窄版即將到來與待回覆卡的聯絡圖示在姓名列右端，歷史卡的聯絡圖示在日期時間右端。",
         "reuse": []
       },
       "booking-history-status": {
         "level": "業務元件",
-        "scope": "終止或異常狀態顯示在卡片右上，會談操作位於右下。",
+        "scope": "已取消、已婉拒或未進行的狀態標示位於卡片右上。手機的聯絡圖示位於下一列的日期與時間旁。",
         "reuse": []
       },
       "plan-preview": {
@@ -12582,11 +13403,6 @@
         "scope": "選擇回答類型後即時顯示當前選項。",
         "reuse": []
       },
-      "mentor-audit": {
-        "level": "業務元件",
-        "scope": "依需求查看核對紀錄，由 ticket 與情境連結前往驗收。",
-        "reuse": []
-      },
       "leave-editor-dialog": {
         "level": "業務元件",
         "scope": "有未儲存資料時可繼續編輯，或捨棄本次變更離開。",
@@ -12595,6 +13411,11 @@
       "inline-validation": {
         "level": "業務元件",
         "scope": "儲存前定位未通過驗證的欄位；保留已輸入資料。",
+        "reuse": []
+      },
+      "context-action": {
+        "level": "業務元件",
+        "scope": "圖示在前，使用中性膠囊底色，滑入時加深。",
         "reuse": []
       },
       "booking-tabs": {
@@ -12624,7 +13445,17 @@
       },
       "reviewed-badge": {
         "level": "業務元件",
-        "scope": "學員歷史卡分別標示回饋與贊助完成狀態。",
+        "scope": "有評分的學員歷史卡在右上顯示「已評價」，可從卡片底部的「查看回饋」展開紀錄。",
+        "reuse": []
+      },
+      "sponsored-badge": {
+        "level": "業務元件",
+        "scope": "免費場次完成贊助後，在學員歷史卡右上顯示「已贊助」及金額，與「已評價」並列。",
+        "reuse": []
+      },
+      "status-row": {
+        "level": "業務元件",
+        "scope": "淺灰底搭配品牌色圖示，末端放置操作按鈕或倒數。",
         "reuse": []
       },
       "booking-setup-action": {
