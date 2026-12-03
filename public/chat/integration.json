@@ -27,6 +27,10 @@
   },
   "approval": "Single-session reservation feedback follows #730 / #740, synchronized after chat verification.",
   "adaptations": [
-    "preview.html retains the Design Hub inspection bridge."
+    "preview.html retains the Design Hub inspection bridge.",
+    "Chat, the standalone review shell and the audit sheet inherit the Hub design system through external stylesheets. Removing the Hub stylesheet links restores the exact signed source of each review document.",
+    "Hub-only account adapter displays the shared #890 header using the live chat role, unread count and notification state. The canonical chat bundle hash excludes its marked adapter hooks.",
+    "The reservation list uses the shared responsive Hub layout. Four marked render hooks preserve the original handlers, place history actions in the footer and group review status in the card header.",
+    "The full directory card uses the shared completed-session label. Its original text is restored for the upstream checksum."
   ]
 }

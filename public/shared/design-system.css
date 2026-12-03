@@ -1,0 +1,483 @@
+/* X-Talent product foundations. Channel values are sourced from the frontend
+   palette so existing hsl(var(--color-*) / alpha) expressions keep working. */
+:root {
+  --ds-text-primary-hsl: 225 12% 13%;
+  --ds-text-secondary-hsl: 218 10% 31%;
+  --ds-text-tertiary-hsl: 216 10% 51%;
+  --ds-text-disable-hsl: 214 9% 71%;
+  --ds-text-white-hsl: 0 0% 100%;
+  --ds-background-bottom-hsl: 0 0% 96%;
+  --ds-background-bottom-secondary-hsl: 0 0% 98%;
+  --ds-background-white-hsl: 0 0% 100%;
+  --ds-background-border-hsl: 210 9% 91%;
+  --ds-background-hover-hsl: 206 31% 96%;
+  --ds-brand-50-hsl: 180 62% 95%;
+  --ds-brand-100-hsl: 180 62% 90%;
+  --ds-brand-200-hsl: 180 60% 79%;
+  --ds-brand-300-hsl: 180 61% 69%;
+  --ds-brand-400-hsl: 180 60% 59%;
+  --ds-brand-500-hsl: 180 64% 48%;
+  --ds-brand-600-hsl: 180 64% 39%;
+  --ds-brand-700-hsl: 180 65% 29%;
+  --ds-brand-800-hsl: 180 64% 19%;
+  --ds-brand-900-hsl: 180 64% 10%;
+  --ds-gray-100-hsl: 0 0% 91%;
+  --ds-gray-200-hsl: 0 0% 82%;
+  --ds-gray-300-hsl: 0 0% 74%;
+  --ds-gray-400-hsl: 0 0% 65%;
+  --ds-gray-500-hsl: 0 0% 56%;
+  --ds-gray-600-hsl: 0 0% 45%;
+  --ds-gray-700-hsl: 0 0% 34%;
+  --ds-gray-800-hsl: 0 0% 22%;
+  --ds-gray-900-hsl: 0 0% 11%;
+  --ds-status-success-default-hsl: 137 100% 36%;
+  --ds-status-success-active-hsl: 137 62% 48%;
+  --ds-status-error-default-hsl: 11 87% 50%;
+  --ds-status-error-active-hsl: 11 87% 59%;
+  --ds-status-warning-default-hsl: 47 87% 50%;
+  --ds-status-warning-active-hsl: 47 87% 59%;
+  --ds-status-info-default-hsl: 29 87% 50%;
+  --ds-status-info-active-hsl: 29 87% 59%;
+  --ds-blue-default-hsl: 190 100% 68%;
+  --ds-blue-active-hsl: 190 100% 80%;
+  --ds-pink-default-hsl: 340 100% 69%;
+  --ds-pink-active-hsl: 340 100% 80%;
+  --ds-jade-default-hsl: 162 84% 62%;
+  --ds-jade-active-hsl: 162 84% 75%;
+  --ds-lime-default-hsl: 49 100% 65%;
+  --ds-lime-active-hsl: 49 100% 78%;
+  --ds-orange-default-hsl: 29 100% 67%;
+  --ds-orange-active-hsl: 29 100% 79%;
+  --ds-purple-default-hsl: 274 96% 67%;
+  --ds-purple-active-hsl: 274 96% 79%;
+  --ds-light-hsl: 0 0% 100%;
+  --ds-dark-hsl: 0 0% 16%;
+  --ds-avatar-background-hsl: 180 57% 97%;
+  --ds-avatar-border-hsl: 180 16% 76%;
+  --ds-avatar-overlay-hsl: 0 0% 44%;
+  --ds-auth-gradient-1-hsl: 180 63% 95%;
+  --ds-auth-gradient-2-hsl: 200 100% 91%;
+  --ds-auth-gradient-3-hsl: 253 100% 95%;
+  --ds-mentor-hero-gradient-1-hsl: 60 100% 97%;
+  --ds-mentor-hero-gradient-2-hsl: 300 100% 98%;
+  --ds-mentor-hero-gradient-3-hsl: 273 53% 97%;
+  --ds-mentor-hero-gradient-4-hsl: 180 100% 95%;
+  --ds-navy-hsl: 219 59% 22%;
+  --ds-logo-blue-hsl: 200 100% 18%;
+  --ds-bd-blue-hsl: 212 100% 74%;
+  --ds-marketing-orange-hsl: 29 100% 75%;
+  --ds-landing-purple-light-hsl: 270 33% 96%;
+
+  /* Product semantics. Change the action family independently of brand charts or badges. */
+  --ds-fg: hsl(var(--ds-text-primary-hsl));
+  --ds-fg-secondary: hsl(var(--ds-text-secondary-hsl));
+  --ds-fg-muted: hsl(var(--ds-text-tertiary-hsl));
+  --ds-fg-disabled: hsl(var(--ds-text-disable-hsl));
+  --ds-surface: hsl(var(--ds-background-white-hsl));
+  --ds-page-canvas: #f8fafb;
+  --ds-surface-subtle: hsl(var(--ds-background-bottom-secondary-hsl));
+  --ds-surface-muted: hsl(var(--ds-background-bottom-hsl));
+  --ds-surface-hover: hsl(var(--ds-background-hover-hsl));
+  --ds-border: hsl(var(--ds-background-border-hsl));
+  --ds-brand-ink: hsl(var(--ds-brand-700-hsl));
+  --ds-brand-subtle: hsl(var(--ds-brand-50-hsl));
+  --ds-brand-tint: var(--ds-brand-subtle);
+  --ds-brand-weak: hsl(var(--ds-brand-100-hsl));
+
+  --ds-header-font: "Noto Sans TC", -apple-system, system-ui, sans-serif;
+  --ds-header-height: 76px;
+  --ds-header-height-compact: 64px;
+  --ds-header-inset: var(--ds-space-8);
+  --ds-header-inset-compact: 20px;
+  --ds-header-gap: 36px;
+  --ds-header-nav-gap: var(--ds-space-6);
+  --ds-header-nav-font-size: 14px;
+  --ds-header-logo-width: 151px;
+  --ds-header-logo-width-compact: 124px;
+  --ds-header-logo-width-small: 112px;
+
+  --ds-brand-fill: hsl(var(--ds-brand-500-hsl));
+  --ds-action-primary-bg: #2dc4bf;
+  --ds-action-primary-fg: hsl(var(--ds-text-white-hsl));
+  --ds-action-primary-text-shadow: 0 .5px 1px rgba(0, 68, 64, .07);
+  --ds-action-outline-fg: #167b78;
+  --ds-action-outline-border: #259f9b;
+  --ds-action-neutral-bg: var(--ds-surface-subtle);
+  --ds-action-neutral-fg: var(--ds-fg-secondary);
+  --ds-action-neutral-hover: var(--ds-surface-hover);
+  --ds-action-neutral-active: var(--ds-border);
+  --ds-action-cancel-bg: var(--ds-surface-muted);
+  --ds-action-cancel-hover: color-mix(in srgb, var(--ds-surface-muted) 50%, var(--ds-border));
+  --ds-action-danger-subtle-bg: color-mix(in srgb, var(--ds-danger) 8%, var(--ds-surface));
+  --ds-action-danger-subtle-fg: color-mix(in srgb, var(--ds-danger) 64%, var(--ds-fg));
+  --ds-action-danger-subtle-hover: color-mix(in srgb, var(--ds-danger) 14%, var(--ds-surface));
+  --ds-action-danger-subtle-active: color-mix(in srgb, var(--ds-danger) 20%, var(--ds-surface));
+  --ds-action-radius: var(--ds-radius-control);
+  --ds-action-radius-lg: var(--ds-action-radius);
+  --ds-action-height: var(--ds-control-height-lg);
+  --ds-action-height-lg: 48px;
+  --ds-action-min-width: 76px;
+  --ds-action-font-weight: 400;
+  --ds-action-font-size: 14px;
+  --ds-action-font-size-lg: 15px;
+  --ds-action-line-height: 20px;
+  --ds-action-line-height-lg: 22px;
+  --ds-action-padding-x: 20px;
+  --ds-action-padding-x-sm: 18px;
+  --ds-action-primary-hover: hsl(var(--ds-brand-600-hsl));
+  --ds-action-primary-active: color-mix(in srgb, var(--ds-action-primary-hover) 92%, var(--ds-fg));
+  --ds-action-disabled-bg: color-mix(in srgb, var(--ds-brand-fill) 32%, var(--ds-surface-muted));
+  --ds-action-disabled-fg: var(--ds-action-primary-fg);
+  --ds-status-row-bg: var(--ds-surface-muted);
+  --ds-status-row-icon: var(--ds-brand-ink);
+  --ds-status-row-fg: var(--ds-fg-secondary);
+  --ds-booking-page-gutter: clamp(var(--ds-space-4), calc(12.5vw - 24px), var(--ds-space-6));
+  --ds-booking-card-gap: var(--ds-space-4);
+  --ds-booking-card-padding: clamp(16px, 5cqi, 20px);
+  --ds-booking-card-shadow: 0 2px 8px hsl(var(--ds-text-primary-hsl) / .06);
+  --ds-feature-badge-bg: var(--ds-surface);
+  --ds-feature-badge-fg: var(--ds-brand-ink);
+  --ds-feature-badge-shadow: 0 -1px 4px rgb(22 74 72 / .08), 0 2px 6px rgb(22 74 72 / .10);
+  --ds-feature-badge-font-size: .75rem;
+  --ds-feature-badge-weight: 400;
+  --ds-feature-badge-height: 28px;
+  --ds-feature-badge-min-width: 80px;
+  --ds-feature-badge-letter-spacing: .08em;
+  --ds-mentor-card-body-ink: color-mix(in srgb, var(--ds-fg-secondary) 70%, var(--ds-fg-muted));
+  --ds-mentor-card-meta-ink: color-mix(in srgb, var(--ds-fg-secondary) 25%, var(--ds-fg-muted));
+  --ds-mentor-card-photo-inset: var(--ds-space-2);
+  --ds-mentor-card-copy-gap: calc(var(--ds-space-4) + var(--ds-space-1));
+  --ds-mentor-card-shadow: var(--ds-booking-card-shadow);
+  --ds-profile-tag-font-size: 12px;
+  --ds-profile-tag-line-height: 18px;
+  --ds-profile-tag-min-height: 30px;
+  --ds-field-label-gap: var(--ds-space-4);
+  --ds-field-dialog-label-gap: var(--ds-space-3);
+  --ds-field-group-gap: var(--ds-space-6);
+  --ds-field-bg: var(--ds-surface);
+  --ds-field-border: var(--ds-border);
+  --ds-field-border-strong: hsl(var(--ds-text-disable-hsl));
+  --ds-focus: var(--ds-brand-ink);
+  --ds-danger: hsl(var(--ds-status-error-default-hsl));
+  --ds-on-danger: hsl(var(--ds-text-white-hsl));
+  --ds-success: hsl(var(--ds-status-success-default-hsl));
+  --ds-info: hsl(var(--ds-status-info-default-hsl));
+  --ds-warning: hsl(var(--ds-status-warning-default-hsl));
+
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-font-control: .875rem;
+  --ds-line-control: 1.25rem;
+  --ds-control-height-sm: 36px;
+  --ds-control-height: 40px;
+  --ds-control-height-lg: 44px;
+  --ds-radius-control-sm: var(--ds-radius-control);
+  --ds-radius-control: 16px;
+  --ds-radius-card: var(--ds-radius-control);
+  --ds-radius-dialog: var(--ds-radius-control);
+  --ds-radius-feature: var(--ds-radius-control);
+  --ds-radius-inset: 8px;
+  --ds-radius-pill: 999px;
+  --ds-shadow-popover: 0 8px 24px hsl(var(--ds-text-primary-hsl) / .12), 0 2px 6px hsl(var(--ds-text-primary-hsl) / .06);
+  --ds-shadow-toast: 0 4px 16px hsl(var(--ds-text-primary-hsl) / .12);
+  --ds-shadow-dialog: 0 12px 40px hsl(var(--ds-text-primary-hsl) / .16);
+  --ds-shadow-overlay: var(--ds-shadow-dialog);
+  --ds-overlay: hsl(var(--ds-text-primary-hsl) / .48);
+
+  /* Domain patterns share foundations but keep their own meaning and states. */
+  --ds-role-mentee-ink: var(--ds-brand-ink);
+  --ds-role-mentee-tint: var(--ds-brand-weak);
+  --ds-role-mentee-ring: hsl(var(--ds-brand-600-hsl));
+  --ds-role-mentor-ink: color-mix(in srgb, hsl(var(--ds-purple-default-hsl)) 54%, var(--ds-fg));
+  --ds-role-mentor-tint: hsl(var(--ds-auth-gradient-3-hsl));
+  --ds-role-mentor-ring: hsl(var(--ds-purple-default-hsl));
+  --ds-mentor-ink: var(--ds-role-mentor-ink);
+  --ds-mentor-subtle: var(--ds-role-mentor-tint);
+  --ds-unread: var(--ds-danger);
+  --ds-chat-bubble-own: var(--ds-brand-weak);
+  --ds-rating-on: var(--ds-brand-ink);
+  --ds-rating-off: var(--ds-fg-muted);
+  --ds-scrim-feedback: hsl(var(--ds-text-primary-hsl) / .22);
+  --ds-blur-feedback: 3px;
+  --ds-feedback-radius: var(--ds-radius-control);
+  --ds-shadow-feedback: 0 12px 28px hsl(var(--ds-text-primary-hsl) / .08);
+  --ds-feedback-overlay: var(--ds-scrim-feedback);
+  --ds-feedback-blur: var(--ds-blur-feedback);
+  --ds-chart-primary: hsl(var(--ds-brand-600-hsl));
+  --ds-chart-secondary: hsl(var(--ds-purple-active-hsl));
+
+  /* The design review tools have their own blue accent. */
+  --ds-hub-accent: #007aff;
+  --ds-hub-accent-ink: #0066d6;
+  --ds-hub-accent-subtle: #e9f2ff;
+  --ds-hub-fg: #1c1c1e;
+  --ds-hub-fg-secondary: #48484a;
+  --ds-hub-fg-muted: #6d6d72;
+  --ds-hub-fg-caption: #8e8e93;
+  --ds-hub-border: #dcdce0;
+  --ds-hub-canvas: #f2f2f7;
+  --ds-hub-surface: #fafafc;
+  --ds-hub-surface-hover: #e8e8ed;
+  --ds-hub-surface-pressed: #dedee6;
+  --ds-hub-divider: #e5e5ea;
+  --ds-hub-ready: #34c759;
+  --ds-hub-accent-selected: color-mix(in srgb, var(--ds-hub-accent) 15%, var(--ds-surface));
+  --ds-hub-on-accent: hsl(var(--ds-text-white-hsl));
+}
+
+/* Bookmark feedback shares its foreground with the dismiss icon. */
+#xt742 .xt-toast[data-notice="favorite"][role="status"],
+.f753-toast[role="status"]:not(.is-error) {
+  color: var(--ds-brand-ink);
+  & > :is(strong, p, button) { color: inherit; }
+}
+
+/* Both read-only profile tag tones use the compact topic tag dimensions. */
+#xt-mentor-profile :is(.mp-services > .xt-compact-chips, .mp-skills > :is(.mp-skill-tags, .xt-member-card__skills)) {
+  gap: var(--ds-space-2);
+}
+#xt-mentor-profile :is(.mp-services > .xt-compact-chips, .mp-skills > :is(.mp-skill-tags, .xt-member-card__skills)) > li {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ds-profile-tag-min-height);
+  max-inline-size: 100%;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-surface);
+  color: var(--ds-fg-secondary);
+  font-size: var(--ds-profile-tag-font-size);
+  line-height: var(--ds-profile-tag-line-height);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+#xt-mentor-profile .mp-services > .xt-compact-chips > li {
+  border-color: transparent;
+  background: hsl(var(--ds-brand-100-hsl));
+  color: var(--ds-brand-ink);
+}
+
+/* Stacked field headings follow the profile editor at the phone breakpoint. */
+@media (max-width: 639.98px) {
+  :root { --ds-field-label-gap: var(--ds-space-3); }
+}
+
+/* Native frontend builds consume HSL channels, while chat consumes complete colors.
+   Limit the bridge to the matching documents and take precedence over imported :root rules. */
+html:root[data-ds-native] {
+  --color-text-primary: var(--ds-text-primary-hsl);
+  --color-text-secondary: var(--ds-text-secondary-hsl);
+  --color-text-tertiary: var(--ds-text-tertiary-hsl);
+  --color-text-disable: var(--ds-text-disable-hsl);
+  --color-text-white: var(--ds-text-white-hsl);
+  --color-background-bottom: var(--ds-background-bottom-hsl);
+  --color-background-bottom-secondary: var(--ds-background-bottom-secondary-hsl);
+  --color-background-white: var(--ds-background-white-hsl);
+  --color-background-border: var(--ds-background-border-hsl);
+  --color-background-hover: var(--ds-background-hover-hsl);
+  --color-brand-50: var(--ds-brand-50-hsl);
+  --color-brand-100: var(--ds-brand-100-hsl);
+  --color-brand-200: var(--ds-brand-200-hsl);
+  --color-brand-300: var(--ds-brand-300-hsl);
+  --color-brand-400: var(--ds-brand-400-hsl);
+  --color-brand-500: var(--ds-brand-500-hsl);
+  --color-brand-600: var(--ds-brand-600-hsl);
+  --color-brand-700: var(--ds-brand-700-hsl);
+  --color-brand-800: var(--ds-brand-800-hsl);
+  --color-brand-900: var(--ds-brand-900-hsl);
+  --color-gray-100: var(--ds-gray-100-hsl);
+  --color-gray-200: var(--ds-gray-200-hsl);
+  --color-gray-300: var(--ds-gray-300-hsl);
+  --color-gray-400: var(--ds-gray-400-hsl);
+  --color-gray-500: var(--ds-gray-500-hsl);
+  --color-gray-600: var(--ds-gray-600-hsl);
+  --color-gray-700: var(--ds-gray-700-hsl);
+  --color-gray-800: var(--ds-gray-800-hsl);
+  --color-gray-900: var(--ds-gray-900-hsl);
+  --color-status-success-default: var(--ds-status-success-default-hsl);
+  --color-status-success-active: var(--ds-status-success-active-hsl);
+  --color-status-error-default: var(--ds-status-error-default-hsl);
+  --color-status-error-active: var(--ds-status-error-active-hsl);
+  --color-status-warning-default: var(--ds-status-warning-default-hsl);
+  --color-status-warning-active: var(--ds-status-warning-active-hsl);
+  --color-status-info-default: var(--ds-status-info-default-hsl);
+  --color-status-info-active: var(--ds-status-info-active-hsl);
+  --color-blue-default: var(--ds-blue-default-hsl);
+  --color-blue-active: var(--ds-blue-active-hsl);
+  --color-pink-default: var(--ds-pink-default-hsl);
+  --color-pink-active: var(--ds-pink-active-hsl);
+  --color-jade-default: var(--ds-jade-default-hsl);
+  --color-jade-active: var(--ds-jade-active-hsl);
+  --color-lime-default: var(--ds-lime-default-hsl);
+  --color-lime-active: var(--ds-lime-active-hsl);
+  --color-orange-default: var(--ds-orange-default-hsl);
+  --color-orange-active: var(--ds-orange-active-hsl);
+  --color-purple-default: var(--ds-purple-default-hsl);
+  --color-purple-active: var(--ds-purple-active-hsl);
+  --color-light: var(--ds-light-hsl);
+  --color-dark: var(--ds-dark-hsl);
+  --color-avatar-background: var(--ds-avatar-background-hsl);
+  --color-avatar-border: var(--ds-avatar-border-hsl);
+  --color-avatar-overlay: var(--ds-avatar-overlay-hsl);
+  --color-auth-gradient-1: var(--ds-auth-gradient-1-hsl);
+  --color-auth-gradient-2: var(--ds-auth-gradient-2-hsl);
+  --color-auth-gradient-3: var(--ds-auth-gradient-3-hsl);
+  --color-mentor-hero-gradient-1: var(--ds-mentor-hero-gradient-1-hsl);
+  --color-mentor-hero-gradient-2: var(--ds-mentor-hero-gradient-2-hsl);
+  --color-mentor-hero-gradient-3: var(--ds-mentor-hero-gradient-3-hsl);
+  --color-mentor-hero-gradient-4: var(--ds-mentor-hero-gradient-4-hsl);
+  --color-navy: var(--ds-navy-hsl);
+  --color-logo-blue: var(--ds-logo-blue-hsl);
+  --color-bd-blue: var(--ds-bd-blue-hsl);
+  --color-marketing-orange: var(--ds-marketing-orange-hsl);
+  --color-landing-purple-light: var(--ds-landing-purple-light-hsl);
+}
+
+[data-ds-native] :where(button,a[role=button],a.inline-flex).rounded-md { border-radius: var(--ds-radius-control-sm); }
+[data-ds-native] :where(button,a[role=button],a.inline-flex).rounded-full { border-radius: var(--ds-radius-pill); }
+[data-ds-native] :where(button,a[role=button],a.inline-flex).h-9 { height: var(--ds-control-height-sm); }
+[data-ds-native] :where(button,a[role=button],a.inline-flex).h-10 { height: var(--ds-control-height); }
+[data-ds-native] :where(button,a[role=button],a.inline-flex).h-11 { height: var(--ds-control-height-lg); }
+[data-ds-native] :where(button,a[role=button],a.inline-flex).text-sm { font-size: var(--ds-font-control); line-height: var(--ds-line-control); }
+[data-ds-native] :where(button,a[role=button],a.inline-flex).px-4 { padding-inline: var(--ds-space-4); }
+
+/* Native Button and asChild links. Only product actions take the CTA geometry;
+   selection controls (including the calendar's outlined "today") retain their own shape. */
+[data-ds-native] :is(button,a,[role=button]):is(
+  .bg-brand-500.text-text-primary, .bg-brand-500.text-text-white,
+  .inline-flex.border-brand-500.text-brand-500
+):not([role=checkbox],[role=radio],[role=switch],[role=tab],[aria-selected],[data-day],.rdp-root *,[role=grid] *) {
+  box-sizing: border-box;
+  min-height: var(--ds-action-height);
+  min-width: var(--ds-action-min-width);
+  height: auto;
+  padding-block: 0;
+  padding-inline: var(--ds-action-padding-x);
+  border-radius: var(--ds-action-radius);
+  font-size: var(--ds-action-font-size);
+  line-height: var(--ds-action-line-height);
+  font-weight: var(--ds-action-font-weight);
+
+  &:is(.h-11,.h-12) {
+    min-height: var(--ds-action-height-lg);
+    border-radius: var(--ds-action-radius-lg);
+    font-size: var(--ds-action-font-size-lg);
+    line-height: var(--ds-action-line-height-lg);
+  }
+  &.h-9 { padding-inline: var(--ds-action-padding-x-sm); }
+  &:is(.size-10,.size-9) {
+    width: var(--ds-action-height);
+    min-width: 0;
+    padding: 0;
+  }
+  &.bg-brand-500 {
+    background-color: var(--ds-action-primary-bg);
+    color: var(--ds-action-primary-fg);
+    text-shadow: var(--ds-action-primary-text-shadow);
+  }
+  &.border-brand-500 {
+    border-color: var(--ds-action-outline-border);
+    background-color: var(--ds-surface);
+    color: var(--ds-action-outline-fg);
+    text-shadow: none;
+  }
+  @media (hover: hover) {
+    &.bg-brand-500:hover:not(:disabled,[aria-disabled=true]) { background-color: var(--ds-action-primary-hover); }
+    &.border-brand-500:hover:not(:disabled,[aria-disabled=true]) { background-color: var(--ds-brand-subtle); }
+  }
+  &.bg-brand-500:active:not(:disabled,[aria-disabled=true]) { background-color: var(--ds-action-primary-active); }
+  &.border-brand-500:active:not(:disabled,[aria-disabled=true]) { background-color: var(--ds-brand-weak); }
+  &:is(:disabled,[aria-disabled=true]) {
+    color: var(--ds-action-disabled-fg);
+    text-shadow: none;
+    opacity: 1;
+  }
+  &.bg-brand-500:is(:disabled,[aria-disabled=true]) { background-color: var(--ds-action-disabled-bg); }
+  &.border-brand-500:is(:disabled,[aria-disabled=true]) { color: var(--ds-fg-disabled); border-color: var(--ds-border); }
+}
+
+/* Practical fallback for users who request higher contrast. */
+@media (prefers-contrast: more) {
+  :root {
+    --ds-action-primary-bg: var(--ds-brand-ink);
+    --ds-action-primary-hover: hsl(var(--ds-brand-800-hsl));
+    --ds-action-primary-text-shadow: none;
+  }
+}
+
+/* Field spacing is applied to the preceding child in the imported forms.
+   Inline labels discard that vertical margin, including alongside a password wrapper. */
+[data-ds-native] form .space-y-2 > label[for]:first-child {
+  display: block;
+  margin-block-end: var(--ds-field-label-gap);
+  &.leading-none { line-height: var(--ds-line-control); }
+}
+
+/* The recovery form already supplies an 8px grid gap for its label and error.
+   Add the difference to the label so validation still stays next to the input. */
+[data-ds-native] form .grid.gap-2 > label[for]:first-child {
+  margin-block-end: calc(var(--ds-field-label-gap) - var(--ds-space-2));
+}
+[data-ds-native] form.grid.gap-4:has(> .space-y-2 > label[for]) {
+  row-gap: var(--ds-field-group-gap);
+}
+
+[data-ds-native] :where(input,textarea).rounded-md.border-background-border {
+  border-radius: var(--ds-radius-control-sm);
+  border-color: var(--ds-field-border);
+}
+[data-ds-native] :where(input,textarea).bg-background-white { background-color: var(--ds-field-bg); }
+[data-ds-native] :where(input,textarea).h-10 { height: var(--ds-control-height); }
+[data-ds-native] :where(input,textarea)[aria-invalid=true].border-background-border { border-color: var(--ds-danger); }
+
+/* Native checkbox ticks otherwise switch ink automatically with the OS accent. */
+:root {
+  --ds-checkbox-fill: hsl(var(--ds-brand-500-hsl, var(--color-brand-500, 180 64% 48%)));
+  --ds-checkbox-mark: hsl(var(--ds-text-white-hsl, var(--color-text-white, 0 0% 100%)));
+}
+
+/* The check icon inherits its stroke from the Radix indicator. */
+@media not (forced-colors: active) {
+  button[role=checkbox][aria-checked=true][data-state=checked] {
+    background-color: var(--ds-checkbox-fill);
+    color: var(--ds-checkbox-mark);
+  }
+  button[role=checkbox][aria-checked=true] > [data-state=checked] {
+    color: var(--ds-checkbox-mark);
+  }
+}
+
+/* Hide the browser glyph only in the active checked state. Mixed, disabled and
+   forced-color native checkboxes keep the platform's distinct indicators. */
+@media not (forced-colors: active) {
+  :where(input[type=checkbox]:not([aria-hidden=true], [role=switch], .fr-switch *)) {
+    width: 1em;
+    height: 1em;
+  }
+  input[type=checkbox]:checked:enabled:not(:indeterminate, [aria-hidden=true], [role=switch], .fr-switch *) {
+    appearance: none;
+    box-sizing: border-box;
+    border: 1px solid var(--ds-checkbox-fill);
+    border-radius: 3px;
+    padding: 0;
+    background-color: var(--ds-checkbox-fill);
+    color: var(--ds-checkbox-mark);
+  }
+  input[type=checkbox]:checked:enabled:not(:indeterminate, [aria-hidden=true], [role=switch], .fr-switch *)::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--ds-checkbox-mark);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3.2 3.2L13 4.7' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  input[type=checkbox]:checked:focus-visible:not([aria-hidden=true], [role=switch], .fr-switch *) {
+    outline: 2px solid var(--ds-focus, hsl(var(--color-brand-700, 180 65% 29%)));
+    outline-offset: 2px;
+  }
+}

@@ -2,44 +2,37 @@
 <html lang="zh-Hant">
 <head><meta name="darkreader-lock" />
   <meta charset="utf-8" />
+  <link rel="stylesheet" href="/shared/design-system.css?v=8e877c3b9548">
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>X-Talent · #737 & #753 導師卡片定案規格 (Option B)</title>
+  <title>X-Talent · 導師卡片規格與預覽</title>
   <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background: #f4f6f9; color: #18181b; padding: 32px; }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #ede9fe; color: #5b21b6; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 20px; }
-    .mentor-card { background: #fff; border-radius: 16px; border: 1px solid #e4e4e7; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); position: relative; }
-    .bookmark { position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e4e4e7; display: flex; align-items: center; justify-content: center; color: #6d28d9; background: #faf5ff; }
-    .row1 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
-    .rating { font-size: 14px; font-weight: 600; color: #6d28d9; background: #f3e8ff; padding: 2px 8px; border-radius: 6px; }
-    .row2 { color: #52525b; font-size: 14px; margin-top: 4px; }
-    .row3 { color: #71717a; font-size: 13px; margin-top: 4px; font-weight: 500; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .tag { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #f4f4f5; color: #3f3f46; }
+    body { margin: 0; background: var(--ds-surface); color: var(--ds-fg); font-family: var(--ds-header-font); line-height: 1.6; }
+    main { max-width: 42rem; margin: 0 auto; padding: clamp(24px, 6vw, 64px) var(--ds-space-6); }
+    h1 { margin: 0; font-size: 1.5rem; }
+    h2 { margin: var(--ds-space-8) 0 var(--ds-space-2); font-size: 1.125rem; }
+    ul { margin: 0; padding-inline-start: 1.5em; }
+    nav { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-6); }
+    a { display: inline-flex; align-items: center; min-height: var(--ds-action-height); color: var(--ds-brand-ink); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">定案規格 · Issue #737 & #753 (Option B 三行垂直結構)</span>
-    <h2 style="margin:0 0 8px">搜尋頁 Mentor 卡片定案畫面</h2>
-    <p style="margin:0;color:#52525b;font-size:14px">1. 名字（右側顯示 9.8 / 10，不放星星與則數） · 2. 職稱 · 3. 已完成 N 場 1-on-1（靠左對齊職稱正下方）</p>
-    <div class="grid">
-      <div class="mentor-card">
-        <div class="bookmark" title="#753 收藏導師">★</div>
-        <div class="row1"><span>陳宥廷 Austin</span><span class="rating">9.8 / 10</span></div>
-        <div class="row2">Senior Product Manager @ Google</div>
-        <div class="row3">已完成 18 場 1-on-1</div>
-        <div class="tags"><span class="tag">產品策略</span><span class="tag">跨國職涯</span><span class="tag">履歷健檢</span></div>
-      </div>
-      <div class="mentor-card">
-        <div class="bookmark" title="#753 收藏導師">★</div>
-        <div class="row1"><span>林佳穎 Claire</span><span class="rating">9.6 / 10</span></div>
-        <div class="row2">Staff UX Designer @ Appier</div>
-        <div class="row3">已完成 12 場 1-on-1</div>
-        <div class="tags"><span class="tag">作品集檢視</span><span class="tag">Design System</span><span class="tag">面試演練</span></div>
-      </div>
-    </div>
-  </div>
-</body>
+  <main>
+    <h1>導師卡片</h1>
+    <nav aria-label="互動預覽">
+      <a href="../?view=screens&amp;screen=mentor-search&amp;scenario=default&amp;mode=play">尋找導師</a>
+      <a href="../?view=screens&amp;screen=mentor-search&amp;scenario=no-ratings&amp;mode=play">尚無評價與完成場次</a>
+      <a href="../?view=screens&amp;screen=favorites&amp;scenario=one&amp;mode=play">我的收藏</a>
+    </nav>
+    <h2>評分與完成場次 · #737</h2>
+    <ul>
+      <li>姓名右側顯示平均分數，以十分為滿分，例如 9.8 / 10。</li>
+      <li>姓名下方依序顯示職稱與公司、「已完成 N 場配對課程」。兩列同為 12px，三列之間各留 8px。</li>
+      <li>對應資料為空時收起該項，簡介與主題標籤接續排列。</li>
+    </ul>
+    <h2>收藏 · #753</h2>
+    <p>照片右上角的書籤切換收藏狀態。點選卡片可前往該位導師的個人頁。</p>
+  </main>
+<link rel="stylesheet" href="/shared/context-actions.css?v=935e8f2ead08">
+<link rel="stylesheet" href="/shared/control-shapes.css?v=1305edac9834"></body>
 </html>

@@ -1,0 +1,64 @@
+/* Shared UI foundations also apply to the standalone share/login/report routes. */
+:root {
+  --ink: var(--ds-fg);
+  --muted: var(--ds-fg-secondary);
+  --soft: var(--ds-fg-muted);
+  --line: var(--ds-border);
+  --brand: var(--ds-brand-fill);
+  --teal: var(--ds-brand-ink);
+  --pale: var(--ds-brand-subtle);
+  --paper: var(--ds-surface);
+  --wash: var(--ds-surface-subtle);
+  --error: var(--ds-danger);
+}
+
+@media screen {
+  .p3-standalone { background-color: var(--ds-page-canvas); }
+}
+
+.p3-card,.p3-getting-started,.p3-skill-map,.p3-timeline-item,.p3-stat-grid > div {
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface);
+}
+.p3-timeline-item.milestone {
+  background: linear-gradient(130deg,hsl(var(--color-brand-50) / .8),var(--ds-surface) 55%);
+}
+.p3-growth-hero { border-radius: var(--ds-radius-feature); }
+.p3-report-sheet,.p3-modal { border-radius: var(--ds-radius-dialog); }
+.p3-modal { box-shadow: var(--ds-shadow-dialog); }
+.p3-modal :is(.p3-select select,.p3-select-trigger),.p3-select :is(select,.p3-select-trigger) {
+  border-color: var(--ds-field-border);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-field-bg);
+}
+/* Profile preferences have their own side-by-side heading and control layout. */
+.p3-field:not(.p3-preferences .p3-field) > .p3-label {
+  margin-block-end: var(--ds-field-label-gap);
+}
+.p3-modal { --ds-field-label-gap: var(--ds-field-dialog-label-gap); }
+.p3-field-grid:not(.p3-modal .p3-field-grid) { row-gap: var(--ds-field-group-gap); }
+.p3-auth-card form > .p3-field + .p3-field { margin-block-start: var(--ds-field-group-gap); }
+.p3-modal [aria-invalid=true] { border-color: var(--ds-danger); }
+.p3-tag,.p3-choice-pills button,.p3-hero-directions > span,
+.p3-switch,.p3-switch span,.p3-progress,.p3-progress span { border-radius: var(--ds-radius-pill); }
+.p3-progress span { background: var(--ds-chart-primary); }
+.p3-switch[aria-checked=true] { background: var(--ds-brand-ink); }
+.p3-switch span { background: var(--ds-surface); }
+.p3-tabs button[aria-selected=true] { color: var(--ds-brand-ink); border-color: var(--ds-brand-ink); }
+.p3-toast {
+  background: var(--ds-surface);
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-control);
+  box-shadow: var(--ds-shadow-toast);
+}
+.p3-toast.error { background: var(--ds-danger); color: var(--ds-on-danger); }
+
+.p3-chat-fab {
+  background-color: var(--ds-action-primary-bg);
+  color: var(--ds-action-primary-fg);
+  @media (hover: hover) {
+    &:hover { background-color: var(--ds-action-primary-hover); }
+  }
+  &:active { background-color: var(--ds-action-primary-active); }
+}
+.p3-chat-fab > svg { fill: currentColor; stroke: currentColor; }

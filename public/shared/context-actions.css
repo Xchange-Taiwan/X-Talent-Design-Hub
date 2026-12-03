@@ -1,0 +1,319 @@
+/* Secondary product actions share the primary button height at rest, on hover and on focus. */
+:is([data-context-action="icon"],
+    .booking-card .contact-booking,
+    .xt730-history-item a.xt730-outline[href*="scene=new"],
+    .mp-actions .mp-action[aria-label="聯絡導師"],
+    .mp-owner-actions :is(.mp-action[aria-label="編輯資料"],.mp-backend-action),
+    a.inline-flex[href*="preview.html?scene=new&partner="]) {
+  --context-bg: var(--ds-action-neutral-bg);
+  --context-radius: var(--ds-radius-pill);
+}
+
+:is(.booking-actions .danger-button,
+    :is(.confirm-dialog,.fr-booking-dialog):has(textarea[aria-label="預約原因"]) .danger-button) {
+  --context-bg: var(--ds-action-cancel-bg);
+  --context-fg: var(--ds-action-neutral-fg);
+  --context-hover: var(--ds-action-cancel-hover);
+  --context-active: var(--ds-action-neutral-active);
+}
+
+/* In both archived booking clients only pending mentor requests offer a decline
+   button. Both clients mount the reason dialog outside its originating card. */
+.booking-pending .booking-actions > div > .outline-button,
+body:has(.booking-pending .booking-actions > div > .outline-button)
+  :is(.confirm-dialog,.fr-booking-dialog):has(textarea[aria-label="預約原因"]) .danger-button {
+  --context-bg: var(--ds-action-danger-subtle-bg);
+  --context-fg: var(--ds-action-danger-subtle-fg);
+  --context-hover: var(--ds-action-danger-subtle-hover);
+  --context-active: var(--ds-action-danger-subtle-active);
+}
+
+/* Native reservation fixtures use the same semantic colors on the Radix trigger
+   and its portaled confirmation. Other destructive native buttons remain independent. */
+[data-ds-native] button[data-booking-action="cancel"] {
+  color: var(--ds-action-neutral-fg);
+  background-color: var(--ds-action-cancel-bg);
+  @media (hover:hover) {
+    &:hover:not(:disabled) { background-color: var(--ds-action-cancel-hover); }
+  }
+  &:active:not(:disabled) { background-color: var(--ds-action-neutral-active); }
+  &:disabled { color: var(--ds-fg-disabled); }
+}
+
+/* The archived frames have ID-scoped component styles. Keep these same roles mapped
+   to the product tokens when a visitor enters from chat, history or a profile. */
+:is(#xt742,#root,#xt730-desktop,#xt730-mobile,#xt740-full,body) :is(
+    [data-context-action="icon"],
+    .booking-page .booking-card .contact-booking,
+    .xt730-history-item a.xt730-outline[href*="scene=new"],
+    #xt-mentor-profile .mp-actions .mp-action[aria-label="聯絡導師"],
+    .mp-owner-actions :is(.mp-action[aria-label="編輯資料"],.mp-backend-action),
+    a.inline-flex[href*="preview.html?scene=new&partner="],
+    .booking-card .booking-actions .danger-button,
+    .booking-pending .booking-actions > div > .outline-button,
+    :is(.confirm-dialog,.fr-booking-dialog):has(textarea[aria-label="預約原因"]) .danger-button,
+    .xm-action[data-xm-action="ghost"]:not([data-xm-size="icon"],[aria-selected],[aria-pressed]),
+    .feedback-actions .text-action,
+    .p3-actions > .inline-flex.border-background-border,
+    .p3-profile-actions > .inline-flex.border-background-border:not(:has(svg)),
+    :is(.confirm-dialog,.fr-booking-dialog) :is(.dialog-actions,.booking-dialog-actions) .outline-button,
+    .xt730-form-actions .xt730-text-button,#xt740-full .xt-actions .xt-back-btn,
+    [data-ds-native] .inline-flex.font-medium.hover\:bg-background-bottom.hover\:text-text-primary:is(.h-9,.h-10,.h-11):not(.border,[aria-selected],[aria-pressed],[data-day],[role=tab],[role=radio],.size-10,.rdp-root *)
+) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: var(--context-gap,var(--ds-space-2));
+  min-height: var(--ds-action-height);
+  height: var(--context-height,auto);
+  width: var(--context-width,auto);
+  min-width: var(--context-min-width,var(--ds-action-min-width));
+  padding: 0 var(--context-padding-x,var(--ds-space-4));
+  border: 0;
+  border-radius: var(--context-radius,var(--ds-action-radius));
+  background: var(--context-bg,transparent);
+  color: var(--context-fg,var(--ds-action-neutral-fg));
+  font-family: inherit;
+  font-size: var(--context-font-size,var(--ds-action-font-size));
+  font-weight: var(--ds-action-font-weight);
+  line-height: var(--context-line-height,var(--ds-action-line-height));
+  text-decoration: none;
+  text-shadow: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color .15s ease, color .15s ease;
+  &:is(.h-11,.h-12) { min-height: var(--ds-action-height-lg); }
+  & > svg { width: var(--context-icon-size,16px); height: var(--context-icon-size,16px); flex: none; color: currentColor; }
+  @media (hover:hover) {
+    &:hover:not(:disabled,[aria-disabled=true]) {
+      background: var(--context-hover,var(--ds-action-neutral-hover));
+      color: var(--context-fg,var(--ds-action-neutral-fg));
+    }
+  }
+  &:active:not(:disabled,[aria-disabled=true]) {
+    background: var(--context-active,var(--ds-action-neutral-active));
+  }
+  &:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+  &:is(:disabled,[aria-disabled=true]) {
+    background: var(--context-bg,transparent);
+    color: var(--ds-fg-disabled);
+    opacity: 1;
+    cursor: not-allowed;
+  }
+}
+
+/* Earlier review snapshots paint the back action on an oversized pseudo-element. */
+.xt730-form-actions .xt730-text-button::before { display: none; }
+
+/* The frozen public profile in chat ships an icon-only, explicitly named anchor. */
+.mp-actions .mp-action[aria-label="聯絡導師"]:not([data-context-action])::after,
+.mp-owner-actions .mp-action[aria-label="編輯資料"]::after {
+  content: attr(aria-label);
+}
+
+.mp-owner-actions .mp-backend-action > svg { order: -1; }
+
+@media (prefers-reduced-motion:reduce) {
+  [data-context-action="icon"],.contact-booking,.danger-button { transition: none; }
+}
+
+/* The same booking list is used in the dashboard, the member's history and chat. */
+:is(#xt742,#root) .booking-page { container: booking-page / inline-size; }
+:is(#xt742,#root) .booking-page .booking-list { container: booking-list / inline-size; }
+
+/* Align every content row to the same two edges, including history and feedback. */
+:is(#xt742,#root) .booking-page .booking-list > .booking-card {
+  --history-inset: 0px;
+  background-color: var(--ds-surface);
+  & > * { min-width: 0; margin-inline: 0; }
+  & > .booking-time {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px var(--ds-space-2);
+    margin-block: var(--ds-space-2) 0;
+    padding: 0;
+    border: 0;
+    color: var(--ds-fg-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    & > * { white-space: nowrap; }
+    & svg { display: none; }
+  }
+  & > .xc-booking-plan-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px var(--ds-space-2);
+    margin-top: var(--ds-space-8);
+    & > strong { overflow-wrap: anywhere; }
+    & > .xc-booking-amount { margin-inline-start: auto; white-space: nowrap; }
+  }
+  & > .booking-actions { justify-content: space-between; }
+  &.booking-history > .booking-identity {
+    grid-template-columns: auto minmax(0, 1fr) fit-content(45%);
+    & > .booking-status {
+      grid-area: 1 / 3;
+      align-self: start;
+      justify-self: end;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: var(--ds-space-1);
+    }
+    & > .booking-status:empty { display: none; }
+    & .status-badge {
+      padding: 2px var(--ds-space-2);
+      line-height: 20px;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (max-width:699px) {
+  :is(#xt742,#root) :is(main.booking-page,.p2-history-layout) {
+    padding-inline: var(--ds-booking-page-gutter);
+  }
+}
+@container booking-page (max-width:640px) {
+  :is(#xt742,#root) .booking-page .booking-list {
+    gap: var(--ds-booking-card-gap);
+    background: transparent;
+  }
+}
+@container booking-list (max-width:640px) {
+  :is(#xt742,#root) .booking-page .booking-list > .booking-card {
+    padding: var(--ds-booking-card-padding) var(--ds-booking-card-padding) var(--ds-space-3);
+    border: 0;
+    border-radius: var(--ds-action-radius-lg);
+    box-shadow: var(--ds-booking-card-shadow);
+
+    & > .booking-identity {
+      display: grid;
+      grid-template-columns: auto minmax(0,1fr) auto;
+      align-items: center;
+      gap: var(--ds-space-2) var(--ds-space-3);
+      & > .avatar { width: 36px; height: 36px; }
+      & strong { font-size: 16px; line-height: 22px; overflow-wrap: anywhere; }
+      & > .booking-status:empty { display: none; }
+      &:has(> .contact-booking) > .booking-status:not(:empty) { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+    & .contact-booking {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+      --context-height: var(--ds-action-height);
+      --context-width: var(--ds-action-height);
+      --context-min-width: var(--ds-action-height);
+      --context-padding-x: 0px;
+      --context-gap: 0px;
+      --context-icon-size: 18px;
+      --context-font-size: 0px;
+      --context-line-height: 0px;
+    }
+    & > .booking-time {
+      font-size: 13px;
+      line-height: 20px;
+      &:has(> .contact-booking) { align-items: center; }
+      & > .contact-booking {
+        flex: 0 0 var(--ds-action-height);
+        margin-inline-start: auto;
+        & > svg { display: block; }
+      }
+    }
+    & > .xc-booking-plan-line {
+      color: var(--ds-fg);
+      & > strong { font-size: 15px; font-weight: 500; line-height: 22px; }
+      & > .xc-booking-amount { font-size: 15px; }
+    }
+    & > .booking-actions {
+      display: block;
+      margin-top: var(--ds-space-4);
+      & > div {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--ds-space-1);
+        margin: 0;
+        & > .primary-button:not(.danger-button) {
+          width: 100%;
+          min-height: var(--ds-action-height-lg);
+          border-radius: var(--ds-action-radius-lg);
+          font-size: var(--ds-action-font-size-lg);
+          font-weight: var(--ds-action-font-weight);
+        }
+        & > :is(.danger-button,.booking-decline,.outline-button) {
+          --context-bg: transparent;
+          --context-hover: var(--ds-action-neutral-hover);
+          align-self: center;
+          min-height: var(--ds-action-height);
+          padding-inline: var(--ds-space-4);
+          border: 0;
+          background: var(--context-bg);
+          text-shadow: none;
+        }
+      }
+      &:has(> div:empty) { display: none; }
+    }
+  }
+}
+@container profileview (max-width:375px) {
+  #xt-mentor-profile .xt-profile-identity .mp-owner-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    padding-top: 0;
+  }
+}
+
+/* Repeated profile entries, plan tools and timeline entries use a secondary
+   destructive action. The final confirmation is a separate, primary action. */
+:is(#xt742, #xtmentee, body) :is(
+  form button.bg-status-error-default[aria-haspopup="dialog"]:has(> svg),
+  .fr-backend-content button.fr-danger[data-xm-size="icon"],
+  button.fr-danger[data-xm-size="icon"],
+  :is(.p3-entry-actions, .p3-inline-actions) button.p3-danger:has(> svg)
+) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2, 8px);
+  min-height: var(--ds-action-height, 44px);
+  min-width: var(--ds-action-min-width, 76px);
+  padding: 0 var(--ds-space-4, 16px);
+  border: 0;
+  border-radius: var(--ds-action-radius, 16px);
+  color: var(--ds-action-danger-subtle-fg);
+  --removal-surface: var(--ds-action-danger-subtle-bg);
+  background: var(--removal-surface);
+  font-size: var(--ds-action-font-size, 14px);
+  font-weight: var(--ds-action-font-weight, 400);
+  line-height: var(--ds-action-line-height, 20px);
+  text-shadow: none;
+  white-space: nowrap;
+  & > svg { width: 16px; height: 16px; margin: 0; flex: none; color: currentColor; }
+  &[data-xm-size="icon"] {
+    width: var(--ds-action-height, 44px); min-width: 0; padding: 0;
+    /* The archived plan editor sets its hovered icon surface with !important. */
+    background-color: var(--removal-surface) !important;
+  }
+  /* Older timeline action colors reference this local property. */
+  &.p3-danger { --error: var(--ds-action-danger-subtle-fg); }
+  @media (hover: hover) {
+    &:hover:not(:disabled,[aria-disabled="true"]) { --removal-surface: var(--ds-action-danger-subtle-hover); }
+  }
+  &:active:not(:disabled,[aria-disabled="true"]) { --removal-surface: var(--ds-action-danger-subtle-active); }
+  &:focus-visible { outline: 2px solid var(--ds-focus, hsl(var(--color-brand-700))); outline-offset: 2px; }
+}
+
+/* Message deletion is an item in a keyboard-operated action menu. */
+.message-menu [role="menuitem"].menu-item-danger { color: var(--ds-action-danger-subtle-fg); }
+.message-menu [role="menuitem"].menu-item-danger[data-highlighted] {
+  color: var(--ds-action-danger-subtle-fg);
+  background: var(--ds-action-danger-subtle-hover);
+}

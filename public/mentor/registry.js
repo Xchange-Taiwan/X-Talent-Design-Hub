@@ -1,17 +1,47 @@
 // Only these screen/scenario pairs may use the mentor prototype.
 // All other scenarios keep their original module and URL.
 (() => {
+ const release = window.MENTOR_RELEASE = {
+  version:72,commit:'dbc28b1984955a6f3f1b8686e7555c9b3cc01259',date:'2026-11-23',
+  url:'https://xtalent-mentor-742.bonny80.chatgpt.site/'
+ };
+ const versionLabel='v'+release.version+' · '+release.commit.slice(0,7);
+ const formStates = {
+  'work-new':'新增工作經驗','education-new':'新增教育經歷','links-empty':'尚無個人連結',
+  'required-error':'必填驗證','image-error':'照片上傳失敗','link-error':'連結格式錯誤',
+  'period-error':'年份錯誤',saving:'儲存中',leave:'未儲存離開'
+ };
+ const searchStates = {
+  'mentor-search':'G-1 · 導師搜尋與等級標章','mentor-search-filters':'G-1 · 技能與主題篩選',
+  'mentor-search-empty':'G-1 · 無符合結果'
+ };
+ const sameKeys = obj => Object.fromEntries(Object.keys(obj).map(key=>[key,key]));
  const entries = {
+  favorites:{role:'mentee',ticket:'#753',nativePage:'favorites',marker:'main.p2-favorites',
+   scenes:{default:'mentor-search',one:'mentor-search','empty-favorites':'mentor-search','favorite-removed':'mentor-search'}},
+  'mentor-search':{role:'mentee',ticket:'#839',nativePage:'mentor-search',marker:'main.p2-search',scenes:{
+   default:'mentor-search',guest:'mentor-search',menu:'mentor-search',empty:'mentor-search-empty',
+   'no-ratings':'mentor-search','favorite-login':'mentor-search','favorite-saved':'mentor-search',...sameKeys(searchStates)
+  }},
   'mentor-form': {
    role:'mentor', ticket:'#830',
-   scenes:{fresh:'fresh',partial:'partial',complete:'complete','work-empty':'work-empty','education-empty':'education-empty','save-error':'save-error','owner-edit':'owner-edit'}
+   scenes:{...sameKeys(formStates),fresh:'fresh',partial:'partial',complete:'complete','work-empty':'work-empty','education-empty':'education-empty','save-error':'save-error','owner-edit':'owner-edit','name-edit':'owner-edit','service-open':'complete','work-filled':'complete','education-filled':'complete'}
   },
   'mentor-calendar': {role:'mentor',ticket:'#830',sourceScreen:'public-profile',scenes:{owner:'owner-filled','owner-return':'owner-filled','owner-empty':'owner-empty','owner-reviews':'owner-reviews','owner-reviews-expanded':'owner-reviews-expanded'}},
-  'public-profile':{role:'mentor',ticket:'#840',scenes:{"default": "public-plans", "guest": "public-plans", "login": "public-plans", "saved": "public-plans", "failure": "public-plans", "reviews": "public-reviews", "no-reviews": "public-no-reviews", "public-mentor": "public-mentor", "public-no-plans": "public-no-plans", "public-unavailable": "public-unavailable", "booking-paid": "booking-paid", "booking-no-questions": "booking-no-questions", "booking-free": "booking-free"}},
+  'public-profile':{role:'mentor',ticket:'#840',scenes:{public:"public","default": "public-plans", "guest": "public-plans", "login": "public-plans", "saved": "public-plans", "failure": "public-plans", "reviews": "public-reviews", "no-reviews": "public-no-reviews", "public-mentor": "public-mentor", "public-no-plans": "public-no-plans", "public-unavailable": "public-unavailable", "booking-paid": "booking-paid", "booking-no-questions": "booking-no-questions", "booking-free": "booking-free"}},
   'mentor-welcome': {role:'mentor',ticket:'#830',scenes:{welcome:'welcome','card-back':'card-back'}},
   'mentee-profile': {role:'mentee',ticket:'#828',scenes:{default:'mentee-profile',empty:'mentee-profile-empty'}},
   'mentee-edit': {role:'mentee',ticket:'#828',scenes:{default:'mentee-edit',empty:'mentee-edit',avatar:'mentee-avatar'}}
  };
+ // The booking aliases use the same current cards (including feedback and private
+ // reasons) as the dashboard. The independent chat demos still exercise T01–T10.
+ entries.history={role:'mentee',ticket:'#834',bookingPage:'mentee-bookings',scenes:{default:'mentee-history','edit-feedback':'mentee-history'}};
+ entries['mentor-reservations']={role:'mentor',ticket:'#842',bookingPage:'bookings',scenes:{
+  default:'bookings-upcoming',pending:'bookings-pending',history:'bookings-history',empty:'bookings-empty'
+ }};
+ entries['mentee-reservations']={role:'mentee',ticket:'#834',bookingPage:'mentee-bookings',scenes:{
+  default:'mentee-history',pending:'mentee-history',history:'mentee-history',empty:'mentee-empty'
+ }};
  const flows=[
   {id:'mentor-growth',name:'成長總覽',role:'mentor',ticket:'#746',icon:'chart-no-axes-combined',scenarios:[
    ["growth-l2","L2 · 成長總覽"],
@@ -29,7 +59,8 @@
    ["growth-promoted","邊界 · 50 小時升為 L2"],
   ]},
   {id:'mentor-bookings',name:'預約管理',role:'mentor',ticket:'#842',icon:'calendar-check',scenarios:[
-   ['bookings-upcoming','即將到來'],['bookings-pending','待您回覆'],['bookings-history','歷史紀錄']
+   ['bookings-upcoming','即將到來'],['bookings-pending','待您回覆'],['bookings-history','歷史紀錄'],
+   ['bookings-empty','預約管理 · 空清單'],['bookings-auto-cancelled','免費預約 · 系統自動取消']
   ]},
   {id:'mentor-plans',name:'方案時段',role:'mentor',ticket:'#837',icon:'calendar-days',scenarios:[
    ["plans-filled","方案列表 · 有方案"],
@@ -81,7 +112,8 @@
    ["mentee-history","H-1 · 歷史紀錄／同職能推薦"],
    ["mentee-empty","H-1 · 尚無預約"],
    ["mentee-auto-cancelled","H-1 · 系統自動取消／不可評價"],
-   ["tip-feedback","H-2 · 填寫回饋與贊助"],
+   ["tip-feedback","H-2 · 免費場次回饋與贊助"],
+   ["tip-feedback-paid","H-2 · 收費場次回饋"],
    ["tip-checkout","H-3 · 確認贊助付款"],
    ["tip-failed","H-3 · 付款失敗／僅當下重試"],
    ["tip-success","H-1 · 已評價／已贊助"],
@@ -90,35 +122,76 @@
  for(const flow of flows){
   entries[flow.id]={role:flow.role,ticket:flow.ticket,flow:true,scenes:Object.fromEntries(flow.scenarios.map(([scene])=>[scene,scene]))};
  }
+ window.MENTOR_REFERENCES = {
+  'mentor-components':{id:'mentor-components',name:'導師元件展示',scene:'components',ticket:'#742',
+   source:release.url+'?scene=components',version:versionLabel,date:release.date,commit:release.commit,
+   componentIds:[
+    'button','avatar-policy','gallery-question-type','rule-hint','commerce-art','booking-plan-card','booking-selection',
+    'calendar-slots','questionnaire-fields','order-summary','money-breakdown','hold-countdown','revenue-metrics',
+    'revenue-trend','revenue-sources','threshold-card','threshold-marker','bank-account-row','transaction-list',
+    'status-pill','reservation-details','reservation-plan','reservation-answers','private-reason','ledger-empty',
+    'bank-verification','shared-availability-editor','mentor-date-picker','mentor-select','availability-grid',
+    'availability-overrides','schedule-legend','service-stats','growth-activity','level-progress','level-roadmap',
+    'level-badge','expandable-review','dashboard-stats','dashboard-metric-art','income-metric-art','period-control',
+    'period-bars','member','avatar-chooser','question-type','mentor-header','identity-trigger','identity-switch'
+   ]}
+ };
+ // Legacy completion shortcuts are outcomes, so show the corresponding current
+ // page and select its matching sidebar item when an old deep link is opened.
+ const welcomeDestinations={
+  'personal-profile':{screen:'mentor-calendar',scenario:'owner'},
+  'booking-settings':{screen:'mentor-plans',scenario:'plan-schedule'}
+ };
+ window.hubScenarioDestination=(screen,scenario)=>screen==='mentor-welcome'?welcomeDestinations[scenario]:undefined;
  window.MENTOR_SCREENS = entries;
+ window.HUB_DIRECTORY_SELECTORS = {
+  'pool-card':'.p2-mentor-card,.f753-card',
+  'favorite-card':'[data-hub-component="favorite-card"],.p2-mentor-card,.f753-card',
+  'mentor-card-tag':'.p2-card-tags > span,.f753-tags > span',
+  'favorite-toggle':'[data-hub-component="favorite-toggle"],.mp-actions button[aria-pressed],.p2-card-save,.f753-bookmark',
+  toast:'[data-hub-component="toast"],.xt-toast:not([hidden]),.xt730-toast:not([hidden]),.f753-toast:not([hidden]),.app-toast:not([hidden])'
+ };
  window.mentorEntryPath = (screen, scenario) => {
   if(screen==='mentee-profile')return 'mentor/profile/100/';
   if(screen==='mentee-edit')return 'mentor/profile/100/edit/';
-  if(screen==='mentor-form'&&scenario==='owner-edit')return 'mentor/profile/1/edit/';
+  if(screen==='mentor-form'&&entries[screen].scenes[scenario]==='owner-edit')return 'mentor/profile/1/edit/';
   if(screen==='public-profile')return 'mentor/public/';
   if(screen==='mentor-calendar')return 'mentor/profile/1/';
   return 'mentor/';
  };
  if (!window.HUB_DATA) return;
  const data=window.HUB_DATA;
+ const directory=data.screens.find(s=>s.id==='mentor-search');
+ directory.scenarios.push(['favorite-login','訪客收藏 · 登入後返回該導師']);
+ Object.assign(directory,{date:release.date,version:versionLabel,sourceKind:'design',source:release.url+'?scene=mentor-search'});
+ directory.note='G-1 導師搜尋、等級與篩選沿用 #839。登入頁首與帳號選單共用 #890，導師卡沿用 #737 評分及 #753 收藏規則。';
+ const favorites=data.screens.find(s=>s.id==='favorites');
+ Object.assign(favorites,{date:release.date,version:'#753 · 共用 v72 導師卡',
+   note:'沿用 #753 的收藏清單與空狀態。卡片、導師等級和資料與尋找導師共用，收藏也同步到導師個人頁。'});
  const calendar=data.screens.find(s=>s.id==='mentor-calendar');
  calendar.name='我的導師頁面';
  for(const flow of flows){
   if(data.screens.some(s=>s.id===flow.id))throw Error('Duplicate screen: '+flow.id);
-  data.screens.push({id:flow.id,name:flow.name,module:'mentor',group:flow.role==='mentor'?'導師管理後台':'付款與贊助',icon:flow.icon,tickets:[flow.ticket.slice(1)],date:'2026-11-19',version:'751c9d7',sourceKind:'design',source:'https://xtalent-mentor-742.bonny80.chatgpt.site/?scene='+flow.scenarios[0][0],scenarios:flow.scenarios,components:['header','button'],note:flow.name});
+  data.screens.push({id:flow.id,name:flow.name,module:'mentor',group:flow.role==='mentor'?'導師管理後台':'付款與贊助',icon:flow.icon,tickets:[flow.ticket.slice(1)],date:release.date,version:versionLabel,sourceKind:'design',source:release.url+'?scene='+flow.scenarios[0][0],scenarios:flow.scenarios,components:['header','button'],note:flow.name});
  }
  const ticketLinks={
+  'mentor-search':['839','890'],
+  favorites:['753','839','890'],
   'public-profile':['830','840','736','758','654','862','962'], 'mentor-calendar':['830','837','962'],
-  'mentor-form':['830','961','959'], 'mentor-welcome':['830','961'],
+  'mentor-form':['830','961','959','750'], 'mentor-welcome':['830','961','747'],
+  'mentor-growth':['746','744','745','749','748'],
   'mentee-edit':['828','959','862'], 'mentee-profile':['828','960','862'],
   'mentor-bookings':['842','746'], 'booking-payment':['841','872']
  };
  const extraScenarios={
+  ...formStates,...searchStates,public:'學員看導師 · 等級公開／時數隱藏',
+  'favorite-saved':'收藏導師成功提示','favorite-removed':'取消收藏提示',
   'owner-edit':'D-5 · 編輯導師資料','owner-return':'D-4 · 從導師編輯返回','owner-empty':'本人頁 · 無方案／無評價',
   'owner-reviews':'本人頁 · 評價','owner-reviews-expanded':'本人頁 · 展開長評價',
   empty:'尚未補齊選填資料',avatar:'編輯學員頭像','public-mentor':'導師身分瀏覽',
   'public-no-plans':'尚未開放預約','public-unavailable':'方案皆未上架','booking-paid':'收費方案與問卷',
-  'booking-free':'免費方案與問卷','booking-no-questions':'無事前問卷'
+  'booking-free':'免費方案與問卷','booking-no-questions':'無事前問卷',
+  'edit-feedback':'編輯已送出的回饋'
  };
  for(const [id,entry] of Object.entries(entries)){
   const matches=data.screens.filter(s=>s.id===id);
@@ -129,7 +202,14 @@
    if(entry.scenes[key]&&!screen.scenarios.some(([value])=>value===key))screen.scenarios.push([key,label]);
   }
  }
- for(const [id,name] of Object.entries({...Object.fromEntries(flows.map(f=>[f.ticket.slice(1),f.name])),840:'導師公開頁與方案預約',872:'付款結果確認',962:'導師本人頁與公開頁',828:'學員個人頁與整頁編輯',862:'個人連結新增 GitHub',959:'方案 A 共用編輯頁',960:'學員個人顯示頁',961:'導師申請與建立完成'})){
+ const earlierTickets = {
+  744:'L1–L5 成長狀態、進度與前台文案',745:'有效服務時數與 L1–L5 等級機制',747:'Mentor 啟用清單',
+  748:'Mentor 註冊、啟用與 L1–L5 驗收',749:'狀態、響應式與無障礙規格',750:'單頁表單補齊欄位引導文案'
+ };
+ for(const [id,name] of Object.entries(earlierTickets)){
+  if(!data.tickets.some(t=>t.id===id))data.tickets.push({id,name});
+ }
+ for(const [id,name] of Object.entries({...Object.fromEntries(flows.map(f=>[f.ticket.slice(1),f.name])),839:'尋找導師與篩選',840:'導師公開頁與方案預約',872:'付款結果確認',962:'導師本人頁與公開頁',828:'學員個人頁與整頁編輯',862:'個人連結新增 GitHub',959:'方案 A 共用編輯頁',960:'學員個人顯示頁',961:'導師申請與建立完成'})){
   if(!data.tickets.some(t=>t.id===id))data.tickets.push({id,name,date:'2026-11-19'});
  }
 })();

@@ -1,0 +1,37 @@
+/* Only the standalone prototype workbench and its original audit load this sheet. */
+body { background-color: var(--ds-surface-muted); color: var(--ds-fg); }
+a, .simulation-bar a, .ref-body a { color: var(--ds-brand-ink); }
+:where(a,button,select):focus-visible { outline-color: var(--ds-focus); }
+.review-bar, .simulation-bar button, .ref-card, .decisions, .stage iframe {
+  background-color: var(--ds-surface);
+  border-color: var(--ds-border);
+}
+.ref-card, .decisions { border-radius: var(--ds-radius-card); }
+.simulation-bar, .devices { background-color: var(--ds-surface-subtle); border-color: var(--ds-border); }
+select {
+  background-color: var(--ds-field-bg);
+  border-color: var(--ds-field-border);
+  color: var(--ds-fg-secondary);
+  border-radius: var(--ds-radius-control-sm);
+}
+.brand small, .lead, .ref-body .eyebrow, .note, .simulation-bar :is(span:first-child,#sim-status), .reset {
+  color: var(--ds-fg-muted);
+}
+.devices button, .review-tabs button, .ref-body p, .decisions p { color: var(--ds-fg-secondary); }
+.review-tabs button.active { color: var(--ds-brand-ink); border-color: var(--ds-brand-ink); }
+.devices button.active { background-color: var(--ds-surface); color: var(--ds-fg); }
+.reset:hover { background-color: var(--ds-surface-hover); }
+.simulation-bar button { border-radius: var(--ds-radius-control-sm); }
+.mini-room i:nth-child(2) { background-color: var(--ds-chat-bubble-own); }
+
+/* audit.html uses inline color declarations on its original review summary. */
+body:has(>main .table-wrap) > section {
+  background-color: var(--ds-surface) !important;
+  border-color: var(--ds-border) !important;
+  border-radius: var(--ds-radius-card) !important;
+}
+main:has(.table-wrap) { background-color: var(--ds-surface); border-color: var(--ds-border); }
+.table-wrap td { border-color: var(--ds-border); }
+.table-wrap tr:first-child { background-color: var(--ds-brand-subtle); }
+main:has(.table-wrap) header { color: var(--ds-fg-muted); border-color: var(--ds-border); }
+main:has(.table-wrap) code { background-color: var(--ds-surface-muted); }
