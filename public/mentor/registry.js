@@ -35,7 +35,7 @@
  };
  // The booking aliases use the same current cards (including feedback and private
  // reasons) as the dashboard. The independent chat demos still exercise T01–T10.
- entries.history={role:'mentee',ticket:'#834',bookingPage:'mentee-bookings',scenes:{default:'mentee-history'}};
+ entries.history={role:'mentee',ticket:'#834',bookingPage:'mentee-bookings',scenes:{default:'mentee-history','edit-feedback':'mentee-history'}};
  entries['mentor-reservations']={role:'mentor',ticket:'#842',bookingPage:'bookings',scenes:{
   default:'bookings-upcoming',pending:'bookings-pending',history:'bookings-history',empty:'bookings-empty'
  }};
@@ -190,7 +190,8 @@
   'owner-reviews':'本人頁 · 評價','owner-reviews-expanded':'本人頁 · 展開長評價',
   empty:'尚未補齊選填資料',avatar:'編輯學員頭像','public-mentor':'導師身分瀏覽',
   'public-no-plans':'尚未開放預約','public-unavailable':'方案皆未上架','booking-paid':'收費方案與問卷',
-  'booking-free':'免費方案與問卷','booking-no-questions':'無事前問卷'
+  'booking-free':'免費方案與問卷','booking-no-questions':'無事前問卷',
+  'edit-feedback':'編輯已送出的回饋'
  };
  for(const [id,entry] of Object.entries(entries)){
   const matches=data.screens.filter(s=>s.id===id);

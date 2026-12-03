@@ -127,7 +127,8 @@
     }
     const viewingHistoryAlias=screen==='history' && bookingTab==='history';
     const nextScreen=screen==='history' && !viewingHistoryAlias?'mentee-reservations':screen;
-    const key=viewingHistoryAlias?'default':bookingTab==='upcoming'?(currentScene===alias.scenes.empty?'empty':'default'):bookingTab;
+    const historyScenario=scenario==='edit-feedback'?'edit-feedback':'default';
+    const key=viewingHistoryAlias?historyScenario:bookingTab==='upcoming'?(currentScene===alias.scenes.empty?'empty':'default'):bookingTab;
     if(!verified||scenario!==key||screen!==nextScreen){
      screen=nextScreen;scenario=key;
      if(!verified){verified=true;document.documentElement.classList.add('verified');send('ready');}

@@ -80,6 +80,20 @@
         return true;
       }};
     }
+    if (screen === 'history' && scenario === 'edit-feedback') {
+      const target = '.feedback-dialog[data-state=open]';
+      const reviewCard = '.booking-history:has(.p2-reviewed)';
+      return {target, prepare(doc) {
+        if (doc.querySelector(target)) return true;
+        const edit = doc.querySelector(reviewCard + ' .booking-edit-review');
+        if (edit) {
+          edit.click();
+          return true;
+        }
+        doc.querySelector(reviewCard + ' .booking-actions .text-action')?.click();
+        return false;
+      }};
+    }
     if (component === 'feedback-edit') {
       return open('.booking-review-heading', '.booking-history:has(.p2-reviewed) .booking-actions .text-action', 'center');
     }

@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-30T07:04:03.922Z",
+  "syncedAt": "2026-12-03T09:03:32.460Z",
   "revision": "github-alignment-2026-11-18",
   "designHubProductionUrl": "https://x-talent-design-hub.x-talent.workers.dev",
   "designHubPreviewUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev",
@@ -353,7 +353,7 @@
             "890"
           ],
           "version": "4",
-          "scenariosCount": 4,
+          "scenariosCount": 5,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history"
         },
         {
@@ -949,6 +949,15 @@
           "sourceVersion": 4,
           "sourceUrl": "https://xtalent-feedback-730.bonny80.chatgpt.site/",
           "hubUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev/?screen=history&scenario=failure"
+        },
+        {
+          "key": "edit-feedback",
+          "label": "編輯已送出的回饋",
+          "mentorScene": "mentee-history",
+          "sourceVersion": "v72 · dbc28b1",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history",
+          "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
+          "hubUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev/?screen=history&scenario=edit-feedback"
         }
       ],
       "components": [

@@ -6,6 +6,8 @@
  const q=new URLSearchParams(location.search),validTicket=t=>t==='all'||D.tickets.some(x=>x.id===t);
  const S={view:q.get('view')==='library'?'library':'screens',ticket:validTicket(q.get('ticket'))?q.get('ticket'):'all',screen:q.get('screen')||'history',device:['desktop','tablet','mobile'].includes(q.get('device'))?q.get('device'):(innerWidth<620?'mobile':'desktop'),mode:q.get('mode')==='inspect'?'inspect':'play',scenario:q.get('scenario'),component:null,available:[],ready:false};
  if(S.screen==='mentor-audit'){S.screen='mentor-form';S.scenario='fresh';S.ticket='all';}
+ // The original #731 ticket URL used the #730 rating scenario.
+ if(S.ticket==='731'&&S.screen==='history'&&S.scenario==='rating')S.scenario='edit-feedback';
  const mentorReference=window.MENTOR_REFERENCES['mentor-components'];
  const legacyGallery=S.screen===mentorReference.id;
  S.catalog=(legacyGallery || (S.view==='library' && q.get('catalog')==='mentor'))?'mentor':'screen';
@@ -208,7 +210,12 @@
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('#product').contentWindow&&frameModule==='chat'&&e.data?.type==='chat-preview-view'){$('#page-title').textContent=({chat:'站內聊聊',profile:'導師公開頁 · 聊聊入口',bookings:'預約管理 · 聊聊聯絡',pool:'尋找導師 · 聊聊入口',login:'登入 · 聊聊入口'})[e.data.view]||'站內聊聊';return;}if(e.origin!==location.origin||e.source!==$('#product').contentWindow||e.data?.channel!=='xt-hub')return;const m=e.data;
  if(frameModule==='mentor'&&m.token!==String(frameToken))return;
  if(frameModule==='growth'&&m.type==='ready')connectChatLinks();
- if(m.type==='growth-view'&&frameModule==='growth'&&D.screens.some(x=>x.module==='growth'&&x.id===m.screen&&x.scenarios.some(([k])=>k===m.scenario))){S.screen=m.screen;S.scenario=m.scenario;S.component=pendingLocate;render();return;}
+ if(m.type==='growth-view'&&frameModule==='growth'){
+  const dest=D.screens.find(x=>x.module==='growth'&&x.id===m.screen&&x.scenarios.some(([key])=>key===m.scenario));
+  if(!dest)return;
+  if(S.ticket!=='all'&&!dest.tickets.includes(S.ticket))S.ticket='all';
+  S.screen=dest.id;S.scenario=m.scenario;S.component=pendingLocate;render();return;
+ }
  if(m.type==='reservation-view'&&frameModule==='mentor'){
   S.screen='mentee-reservations';S.scenario=m.scenario;S.component=null;S.available=[];
   if(!filtered().some(s=>s.id===S.screen))S.ticket='all';
