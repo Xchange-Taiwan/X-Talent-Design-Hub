@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-03T09:03:32.460Z",
+  "syncedAt": "2026-12-03T09:06:26.232Z",
   "revision": "github-alignment-2026-11-18",
   "designHubProductionUrl": "https://x-talent-design-hub.x-talent.workers.dev",
   "designHubPreviewUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev",
@@ -8046,12 +8046,7 @@
       "composition": {
         "level": "業務元件",
         "scope": "切換職位方向並保留各方向的技能與主題。",
-        "reuse": [
-          {
-            "name": "MenteeDirectionPreferenceSection",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteedirectionpreferencesection--single-direction-filled"
-          }
-        ]
+        "reuse": []
       }
     },
     {
@@ -12737,16 +12732,6 @@
           }
         ]
       },
-      "direction-tabs": {
-        "level": "業務元件",
-        "scope": "切換職位方向並保留各方向的技能與主題。",
-        "reuse": [
-          {
-            "name": "MenteeDirectionPreferenceSection",
-            "url": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteedirectionpreferencesection--single-direction-filled"
-          }
-        ]
-      },
       "pool-search": {
         "level": "業務元件",
         "scope": "搜尋職位、公司或領域，送出後更新導師清單。",
@@ -13110,6 +13095,11 @@
       "mentor-recommendations": {
         "level": "業務元件",
         "scope": "同組推薦卡等高並沿用相片圓角。姓名採 16px 標題字，職稱 14px，公司使用 12px 輔助字。「查看導師」按鈕位於卡片底部，開啟該位導師的公開頁。",
+        "reuse": []
+      },
+      "direction-tabs": {
+        "level": "業務元件",
+        "scope": "切換職位方向並保留各方向的技能與主題。",
         "reuse": []
       },
       "profile-empty": {

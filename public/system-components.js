@@ -108,7 +108,6 @@
     'pool-popular-jobs': ['PopularPositionChips','desktop-trimmed'],
     'pool-filters': ['MentorFilterDropdown'],
     'profile-experience': ['ExperienceSection','work-section-filled'],
-    'direction-tabs': ['MenteeDirectionPreferenceSection'],
     'editable-avatar': ['AvatarUpload'],
     'edit-header': ['EditPageHeader'],
     'role-booking-notice': ['Toast'],

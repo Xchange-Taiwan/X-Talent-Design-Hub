@@ -545,7 +545,7 @@
   }
   // A design composed of Storybook controls is still a Hub design unless its own case exists.
   const relatedStories={
-    'direction-tabs':'MenteeDirectionPreferenceSection','pool-search':'MentorPoolSearchBar',
+    'pool-search':'MentorPoolSearchBar',
     'pool-popular-jobs':'PopularPositionChips','pool-filters':'MentorFilterDropdown','mentor-header':'Header',
     'identity-switch':'UserDropdown','edit-header':'EditPageHeader','editable-avatar':'AvatarUpload',
     'rule-hint':'Popover','period-control':'Tabs','calendar-slots':'Calendar','profile-experience':'ExperienceSection'
