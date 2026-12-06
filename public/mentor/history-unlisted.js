@@ -28,7 +28,7 @@
       ]});
     },
     notice(jsx) {
-      return jsx.jsxs('div',{className:'rv731-notice',role:'note',children:[jsx.jsx('strong',{children:'評價未公開'}),jsx.jsx('p',{children:'這場會談已被標註沒有進行，因此評價不會公開。你仍可查看及編輯自己的回饋。'})]});
+      return jsx.jsxs('div',{className:'rv731-notice',role:'note',children:[jsx.jsx('strong',{children:'評價未公開'}),jsx.jsxs('p',{children:['這場會談已被標註沒有進行，因此評價不會公開；如有疑問可以透過',jsx.jsx('a',{href:'https://forms.gle/594hMVdTyoR3Pgtg9',target:'_blank',rel:'noopener noreferrer',children:'回饋表單'}),'聯繫我們。']})]});
     }
   };
 })();

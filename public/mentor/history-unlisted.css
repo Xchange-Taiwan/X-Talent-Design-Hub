@@ -1,2 +1,4 @@
 /* #731 mirrors the ReservationFeedbackBlock unpublicized state. */
 .rv731-status{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.rv731-badge{background:#fff4d6;color:#795210;border-radius:6px;padding:3px 8px;font-weight:500;font-size:12px}.rv731-notice{background:#fffaec;border:1px solid #f1dfae;border-radius:8px;padding:10px 14px;margin:0 0 12px;color:#474d57}.rv731-notice strong{color:#6c4a16;font-size:14px}.rv731-notice p{margin:4px 0 0;font-size:14px;line-height:1.5}#rv731-private-detail .booking-review-comment{overflow-wrap:anywhere}
+
+#rv731-private-detail>.rv731-notice{display:block;text-align:left}#rv731-private-detail>.rv731-notice>strong{display:block;white-space:nowrap}#rv731-private-detail>.rv731-notice>p{margin:4px 0 0;text-align:left}
