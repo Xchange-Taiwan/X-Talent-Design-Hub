@@ -127,7 +127,7 @@
     }
     const viewingHistoryAlias=screen==='history' && bookingTab==='history';
     const nextScreen=screen==='history' && !viewingHistoryAlias?'mentee-reservations':screen;
-    const historyScenario=scenario==='edit-feedback'?'edit-feedback':'default';
+    const historyScenario=['edit-feedback','unlisted-feedback'].includes(scenario)?scenario:'default';
     const key=viewingHistoryAlias?historyScenario:bookingTab==='upcoming'?(currentScene===alias.scenes.empty?'empty':'default'):bookingTab;
     if(!verified||scenario!==key||screen!==nextScreen){
      screen=nextScreen;scenario=key;

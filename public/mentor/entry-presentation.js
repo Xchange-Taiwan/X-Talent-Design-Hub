@@ -80,6 +80,7 @@
         return true;
       }};
     }
+    if (screen === 'history' && scenario === 'unlisted-feedback') return { target:'.booking-card:has(.rv731-status)' };
     if (screen === 'history' && scenario === 'edit-feedback') {
       const target = '.feedback-dialog[data-state=open]';
       const reviewCard = '.booking-history:has(.p2-reviewed)';
