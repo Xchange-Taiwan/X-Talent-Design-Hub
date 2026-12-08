@@ -364,3 +364,9 @@ body[data-xt-device] .identity-menu[role=dialog] {
   opacity: 1;
   text-shadow: none;
 }
+
+/* #1009: the two-line About on the front of the mentor completion card.
+   .fr-member-about belongs to MentorWelcome, not the mentee or public profile. */
+#xt742 .xt-member-card__front .fr-member-about {
+  text-align: center;
+}
