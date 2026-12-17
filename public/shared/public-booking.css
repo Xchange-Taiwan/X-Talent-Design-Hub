@@ -1,0 +1,257 @@
+/* Shared with the Design Hub public-profile embed. Product controls follow
+   the Button, Toast, ScheduleCalendar and ScheduleSlotList Storybook stories. */
+#xt742 .xc-plan-card > button.xm-action,
+#xt742 .xc-booking-submit > button.xm-action {
+  box-sizing: border-box;
+  min-width: var(--ds-action-min-width);
+  height: var(--ds-action-height);
+  min-height: var(--ds-action-height);
+  padding: var(--ds-space-2) var(--ds-action-padding-x);
+  border-radius: var(--ds-action-radius);
+  font-family: inherit;
+  font-size: var(--ds-action-font-size);
+  line-height: var(--ds-action-line-height);
+  font-weight: var(--ds-action-font-weight);
+  text-shadow: none;
+}
+#xt742 .xc-booking-submit > button.xm-action {
+  height: var(--ds-action-height-lg);
+  min-height: var(--ds-action-height-lg);
+  padding-inline: var(--ds-space-8);
+  font-size: var(--ds-action-font-size-lg);
+  line-height: var(--ds-action-line-height-lg);
+}
+
+/* In ScheduleSlotList the selected time uses the default Button, while an
+   unselected time uses outline. Only the plan/submit controls use CTA sizes. */
+#xt742 :is(.xc-plan-card, .xc-booking-submit) > button.xm-action[data-xm-action=default],
+#xt742 .xc-booking-form .xc-slot-list > button[aria-pressed=true]:enabled {
+  border: 0;
+  background: var(--ds-action-primary-bg);
+  color: var(--ds-action-primary-fg);
+  font-weight: var(--ds-action-font-weight);
+  text-shadow: none;
+
+  @media (hover: hover) {
+    &:hover:enabled { background: var(--ds-action-primary-hover); }
+  }
+  &:active:enabled { background: var(--ds-action-primary-active); }
+}
+#xt742 :is(.xc-plan-card, .xc-booking-submit) > button.xm-action[data-xm-action=default]:disabled {
+  border: 0;
+  background: var(--ds-action-disabled-bg);
+  color: var(--ds-action-disabled-fg);
+  opacity: 1;
+  &[aria-busy=true] { background: var(--ds-action-primary-bg); }
+}
+#xt742 .xc-plan-card > button.xm-action[data-xm-action=outline],
+#xt742 .xc-booking-form .xc-slot-list > button:not([aria-pressed=true]) {
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font-weight: 500;
+  text-shadow: none;
+
+  @media (hover: hover) {
+    &:hover:enabled { background: var(--ds-surface-muted); }
+  }
+}
+#xt742 .xc-plan-card > button.xm-action[data-xm-action=outline]:disabled {
+  pointer-events: none;
+  opacity: .5;
+}
+#xt742 .xc-plan-option > .xc-plan-card > .xc-plan-availability {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  margin: 0;
+  color: var(--ds-fg-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: var(--ds-line-control);
+}
+
+/* Keep the role-switch message anchored to the account control. The
+   notification itself uses the default Toast title, surface and dismiss icon. */
+#xt742 .xc-booking-notices .xc-booking-role-toast {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: var(--ds-space-6) var(--ds-space-8) var(--ds-space-6) var(--ds-space-6);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  background: var(--ds-surface);
+  color: var(--ds-fg);
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+
+  & > div {
+    color: inherit;
+    font-size: var(--ds-font-control);
+    font-weight: 600;
+    line-height: var(--ds-line-control);
+  }
+  & [toast-close] {
+    position: absolute;
+    inset: var(--ds-space-2) var(--ds-space-2) auto auto;
+    width: var(--ds-space-6);
+    height: var(--ds-space-6);
+    padding: var(--ds-space-1);
+    border-radius: 6px;
+    background: transparent;
+    color: color-mix(in oklab, var(--ds-fg) 70%, transparent);
+    opacity: .8;
+
+    & svg { width: var(--ds-space-4); height: var(--ds-space-4); }
+    &:hover { color: var(--ds-fg); }
+  }
+  &:hover [toast-close], & [toast-close]:focus { opacity: 1; }
+}
+
+#xt742 .xc-booking-dialog[role=dialog] {
+  border-radius: var(--ds-radius-dialog);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-dialog);
+
+  & > button:last-child {
+    inset-inline-end: var(--ds-space-3);
+    inset-block-start: var(--ds-space-3);
+    width: var(--ds-control-height);
+    height: var(--ds-control-height);
+    display: grid;
+    place-items: center;
+    padding: var(--ds-space-2);
+    color: var(--ds-fg-secondary);
+    border-radius: var(--ds-radius-control);
+    @media (hover: hover) {
+      &:hover { background: var(--ds-surface-hover); }
+    }
+  }
+}
+
+#xt742 .xc-booking-form .xc-calendar-heading button {
+  height: var(--ds-space-8);
+  min-height: var(--ds-space-8);
+  width: var(--ds-space-8);
+  padding: 0;
+  border-radius: var(--ds-radius-control);
+  color: var(--ds-fg);
+  &:disabled { opacity: .5; }
+}
+#xt742 .xc-booking-form .xc-calendar-grid > button {
+  inline-size: min(100%, var(--ds-space-8));
+  block-size: auto;
+  aspect-ratio: 1;
+  /* A fixed mobile minimum on the archived calendar otherwise stretches the day */
+  min-block-size: 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  font-size: var(--ds-font-control);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--ds-fg-disabled);
+  &.is-available {
+    color: var(--ds-fg);
+    background: color-mix(in oklab, var(--ds-brand-fill) 20%, transparent);
+    @media (hover: hover) {
+      &:hover { background: color-mix(in oklab, var(--ds-brand-fill) 30%, transparent); }
+    }
+  }
+  &[aria-pressed=true]:enabled {
+    border: 1px solid hsl(var(--ds-brand-300-hsl));
+    background: var(--ds-brand-weak);
+    color: var(--ds-fg);
+    box-shadow: none;
+  }
+}
+#xt742 .xc-booking-form .xc-calendar-legend > span {
+  background: color-mix(in oklab, var(--ds-brand-fill) 20%, transparent);
+}
+
+/* Leave sufficient room for two complete time ranges in the dialog. When
+   the panel itself becomes narrow the same options stack in reading order. */
+#xt742 .xc-booking-form .xc-slot-panel { container-type: inline-size; }
+#xt742 .xc-booking-form .xc-slot-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-2);
+  padding: 2px;
+}
+@container (max-width: 292px) {
+  #xt742 .xc-booking-form .xc-slot-list { grid-template-columns: minmax(0, 1fr); }
+}
+#xt742 .xc-booking-form .xc-slot-list > button {
+  position: relative;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--ds-control-height);
+  /* Older mobile snapshots hard-code 42px */
+  min-height: var(--ds-control-height) !important;
+  gap: 0;
+  flex-wrap: nowrap;
+  padding: var(--ds-space-2);
+  border-radius: var(--ds-radius-control);
+  font-size: var(--ds-font-control);
+  line-height: var(--ds-line-control);
+  white-space: nowrap;
+
+  & > span { width: auto; }
+  & > svg { display: none; }
+  /* Keep the existing booked label available to screen readers */
+  & > small { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  &:disabled {
+    border: 1px solid var(--ds-border);
+    background: var(--ds-surface-muted);
+    color: var(--ds-fg-disabled);
+    font-weight: 500;
+    opacity: 1;
+  }
+}
+
+#xt742 :is(.xc-plan-card, .xc-booking-role-toast, .xc-booking-dialog) button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px var(--ds-brand-fill);
+}
+#xt742 :is(.xc-plan-card, .xc-booking-submit) > button.xm-action[data-xm-action=default]:focus-visible,
+#xt742 .xc-booking-form :is(.xc-slot-list, .xc-calendar-grid) > button[aria-pressed=true]:enabled:focus-visible {
+  box-shadow: 0 0 0 2px var(--ds-focus);
+}
+/* The booking questionnaire uses the same Input, Textarea and Select field
+   recipe. URL answers keep normal tracking; written answers use 5 percent. */
+#xt742 .xc-booking-form .xc-question-section .xc-questionnaire .xc-field :is(input, textarea, button[role=combobox]) {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ds-action-height);
+  min-height: 0;
+  border: 1px solid var(--ds-fg-muted);
+  border-radius: var(--ds-radius-control);
+  background: transparent;
+  color: var(--ds-fg-secondary);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font: inherit;
+  font-size: var(--ds-font-control);
+  font-weight: 400;
+  letter-spacing: .05em;
+  line-height: var(--ds-line-control);
+  box-shadow: none;
+  &[type=url] { letter-spacing: normal; }
+  &:is(textarea) { height: auto; resize: vertical; }
+  &::placeholder { font: inherit; letter-spacing: inherit; color: var(--ds-fg-muted); }
+  &[data-placeholder] { color: var(--ds-fg-muted); }
+  &[aria-invalid=true], &[aria-invalid=true]:hover { border-color: var(--ds-danger); }
+  &:focus-visible { outline: 0; box-shadow: 0 0 0 2px var(--ds-focus); }
+  &:disabled { cursor: not-allowed; opacity: .5; }
+  @media (max-width: 767px) {
+    height: var(--ds-action-height-lg);
+    font-size: 1rem;
+    line-height: 1.5;
+    &:is(textarea) { height: auto; }
+  }
+}
+@media (forced-colors: active) {
+  #xt742 :is(.xc-plan-card, .xc-booking-role-toast, .xc-booking-dialog) button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 0;
+  }
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" fill="none">
+  <defs>
+    <linearGradient id="silver" x1="28" y1="38" x2="164" y2="142" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".52" stop-color="#F0F1FC"/>
+      <stop offset="1" stop-color="#B8E8E7"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="35" y1="26" x2="162" y2="139" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2EFFF"/>
+      <stop offset="1" stop-color="#B4A6EE"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="37" y1="58" x2="98" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9F5F0"/>
+      <stop offset=".45" stop-color="#5BD3CB"/>
+      <stop offset="1" stop-color="#177F80"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#073E49" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#073E49" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="101" cy="155" rx="85" ry="18" fill="url(#shadow)"/>
+  <g transform="rotate(13 102 83)">
+    <path d="M42 31h118a16 16 0 0 1 16 16v11a10 10 0 0 0 0 20v28a16 16 0 0 1-16 16H42a16 16 0 0 1-16-16V78a10 10 0 0 0 0-20V47a16 16 0 0 1 16-16z" fill="url(#violet)" stroke="#fff" stroke-width="2"/>
+  </g>
+  <g transform="rotate(-9 98 96)">
+    <path d="M35 53h127a16 16 0 0 1 16 16v13a10 10 0 0 0 0 20v28a16 16 0 0 1-16 16H35a16 16 0 0 1-16-16v-28a10 10 0 0 0 0-20V69a16 16 0 0 1 16-16z" fill="#94CECC"/>
+    <path d="M31 47h127a16 16 0 0 1 16 16v13a10 10 0 0 0 0 20v28a16 16 0 0 1-16 16H31a16 16 0 0 1-16-16V96a10 10 0 0 0 0-20V63a16 16 0 0 1 16-16z" fill="url(#silver)" stroke="#fff" stroke-width="2"/>
+    <path d="M105 55v77" stroke="#A2C8CD" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+    <circle cx="62" cy="93" r="28" fill="url(#mint)" stroke="#F5FFFF" stroke-width="2.5"/>
+    <path d="m49 93 9 9 16-19" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M119 78h36m-36 15h34m-34 15h23" stroke="#768897" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+body[data-auth-view=native-steps]{background:var(--ds-page-canvas)}
+.native-product{container:xtdevice / inline-size}
+#xt742 .native-step-panel {
+  container: onboarding-card / inline-size;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-booking-card-shadow);
+}
+#xt742 .native-step-heading h1{text-align:start;font:500 clamp(22px,3vw,28px)/1.45 var(--ds-header-font);letter-spacing:.045em;margin:0 0 var(--ds-space-6)}
+#xt742 .native-step-heading h1[tabindex="-1"]:focus {outline:none}
+.native-onboarding-fields{display:grid;gap:var(--ds-field-group-gap);min-width:0}
+/* The profile editor sets its own paragraph, heading and field margins. Each
+   stacked form needs just one label gap and one gap between complete groups. */
+#xt742 .native-step-panel {
+  & .native-step-actions .xm-action {height:var(--ds-action-height);min-height:var(--ds-action-height);min-width:var(--ds-action-min-width);
+    padding:0 var(--ds-action-padding-x);border-radius:var(--ds-action-radius);font-size:var(--ds-action-font-size);
+    line-height:var(--ds-action-line-height);font-weight:var(--ds-action-font-weight);letter-spacing:normal}
+  & .native-step-actions .xm-action[data-xm-action=ghost] {color:var(--ds-action-neutral-fg)}
+  & :is(.xt-field,.mp-name-editor,.editor-identity-fields,.mentor-guidelines,.editor-basics) {margin:0}
+  & :is(.xt-field,.mp-name-editor) {display:grid;align-content:start;gap:0}
+  & :is(.xt-field-heading,.mp-name-editor-label) {margin:0 0 var(--ds-field-label-gap)}
+  & .xt-field-heading>p:first-child,
+  & .mp-name-editor-label label,
+  & .xt-field-control label[for]:not(.cursor-pointer),
+  & .editor-identity-fields strong {
+    margin:0;font-size:var(--ds-font-control);line-height:var(--ds-line-control);font-weight:500;letter-spacing:normal;color:var(--ds-fg)
+  }
+  & :is(.xt-field-heading,.editor-identity-fields) .xt-field-help {margin:var(--ds-space-1) 0 0;color:var(--ds-fg-secondary)}
+  & .xt-field-heading .text-status-error-default,
+  & .mp-name-editor-label .text-status-error-default {color:var(--ds-danger)}
+  & :is(.editor-identity,.xt-social-fields) {display:grid;gap:var(--ds-field-group-gap)}
+  & .editor-identity-fields {padding:0}
+  & .editor-basics {gap:var(--ds-field-group-gap);padding:0}
+  & .xt-field-control .xt-compact-add {height:var(--ds-action-height);min-height:var(--ds-action-height);border-radius:var(--ds-action-radius)}
+  & :is(.mp-name-editor,.xt-field-control) :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden]),textarea,button[role=combobox]) {
+    font-family:inherit;font-size:var(--ds-font-control);line-height:var(--ds-line-control);font-weight:400;letter-spacing:normal;
+    min-height:var(--ds-control-height-lg);border:1px solid var(--ds-field-border);border-radius:var(--ds-radius-control);background-color:var(--ds-field-bg);color:var(--ds-fg)
+  }
+  & :is(.mp-name-editor,.xt-field-control) :is(input,textarea)::placeholder {font-size:inherit;color:var(--ds-fg-muted)}
+  & .xt-field-control label[for]:not(.cursor-pointer):first-child {display:block;margin:0 0 var(--ds-field-label-gap)}
+  & .space-y-2 > label[for] + :is(input,textarea,button,div) {margin-block-start:0}
+  & .native-onboarding-fields :is(.xt-field-control,.mp-name-editor) :is(input,textarea,button)[aria-invalid=true] {border-color:var(--ds-danger)}
+  & :is(.xt-inline-error,[role=alert]):not(:empty) {display:block;margin:var(--ds-space-2) 0 0;color:var(--ds-danger);font-size:12px;font-weight:400;line-height:18px}
+}
+@container onboarding-card (min-width:48rem) {
+  #xt742 .native-step-heading h1 {
+    margin: 0 0 var(--ds-space-6);
+    text-align: left;
+    font-size: 1.75rem;
+    line-height: 1.5;
+    letter-spacing: .035em;
+  }
+}
+@media(max-width:700px){#xt742 .native-step-panel .editor-basics{grid-template-columns:1fr}}
+@media(max-width:639.98px){
+  #xt742 .native-step-panel :is(.mp-name-editor,.xt-field-control) :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden]),textarea) {font-size:1rem}
+}
+
+/* Standalone pages use the browser viewport as the dialog boundary */
+body #xt742 > .xt-overlay-anchor {position:fixed;inset:0;transform:none}
+
+body[data-auth-view=native-steps] #xt742 .xt-overlay-anchor [role=dialog] h2 {font-weight:500}
+
+/* The D-1 text fields use the Storybook Input role, including its single focus ring */
+#xt742 .native-step-panel :is(.mp-name-editor,.xt-field-control) :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden]),textarea) {
+  border-color:var(--ds-fg-muted);color:var(--ds-fg-secondary);
+}
+#xt742 .native-step-panel :is(.mp-name-editor,.xt-field-control) :is(input,textarea):focus-visible {
+  outline:2px solid var(--ds-focus);outline-offset:0;box-shadow:none;
+}
+#xt742 .native-step-panel :is(.mp-name-editor,.xt-field-control) :is(input,textarea)[aria-invalid=true] {border-color:var(--ds-danger)}
+@media(max-width:767.98px) {
+  #xt742 .native-step-panel :is(.mp-name-editor,.xt-field-control) :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden]),textarea,button[role=combobox]),
+  #xt742 .native-step-panel .native-step-actions .xm-action, #main :is(.auth-form,.role-submit) .btn {
+    min-height:var(--ds-action-height-lg);font-size:1rem;
+  }
+}
+
+body[data-auth-view=native-steps] .native-product > .auth-footer {grid-area:3/1;align-self:end;display:block;line-height:1.65;padding:18px 20px 20px;color:#6a777f;font-size:12.48px;text-align:center;background:transparent}
+
+/* #1010: keep field error and forced-colour treatments distinct. */
+#main #accountForm.auth-form input:not([type=checkbox],[type=radio],[type=hidden]){height:44px;border-radius:16px;color:#474d57}
+#main #accountForm.auth-form .field:not(.error,.invalid,.has-error) input:not([type=checkbox],[type=radio],[type=hidden],[aria-invalid=true]){border-color:#76808f}
+#main #accountForm.auth-form input:not([type=checkbox]):focus-visible {box-shadow:none;outline:2px solid var(--ds-focus,#236d67);outline-offset:0}
+@media (max-width:767px){#main #accountForm.auth-form input:not([type=checkbox],[type=radio],[type=hidden]){height:48px;font-size:16px}}
+
+/* #1020 OnboardingFooter, only the four/six step wizard. */
+body[data-auth-view=native-steps] #mentor-product.native-product>footer.auth-footer,body#xtmentee[data-auth-view=steps] >footer.auth-footer{display:flex;align-items:center;justify-content:center;box-sizing:border-box;grid-area:3/1;align-self:end;height:70px;min-height:70px;padding:0;background:#f5f5f5;color:#76808f;font:400 12px/16px 'Noto Sans TC',system-ui,sans-serif}
+@media(max-width:767px){body#xtmentee[data-auth-view=steps] #main .onboarding-frame-actions .btn{height:48px;min-height:48px;font-size:16px}}
+
+/* Validation occupies space from first paint. Feedback never moves the next field. */
+#xt742 .native-step-panel {
+  & :is(.mp-name-editor,.xt-field-control,.mentor-guidelines):not(:has([role=alert])) {padding-block-end:1.5rem}
+  & :is(.xt-field-control,.mp-name-editor,.mentor-guidelines) [role=alert]:not(:empty) {display:block;color:#b23723;line-height:1.25rem;font-size:.875rem;font-weight:500;margin:.25rem 0 0}
+  & .native-onboarding-fields, & .editor-basics, & .xt-social-fields, & .editor-identity {row-gap:1rem}
+  & .xt-selection-count, & #mentor-name-count {font-size:.875rem;line-height:1.25rem;color:var(--ds-fg-secondary);white-space:nowrap}
+  & .xt-selection-heading>span:first-child {font-size:1rem;line-height:1.5rem}
+  & .xt-field-heading .xt-field-help {font-size:.875rem;line-height:1.25rem;text-wrap:pretty}
+  & .xt-field:has(.xt-compact-field) .xt-field-heading {position:relative}
+  & .xt-field:has(.xt-compact-field [role=alert]) .xt-field-help {visibility:hidden}
+  & .xt-field:has(.xt-compact-field) .xt-field-control {padding-block-end:0}
+  & .xt-field:has(.xt-compact-field) {position:relative}
+  & .xt-field .xt-compact-field p[role=alert]:not(:empty) {position:absolute;inset-inline:0;inset-block-start:1.75rem;line-height:1.25rem;margin:0;pointer-events:none}
+  & .xt-field:has(.xt-compact-field) .xt-field-control, & .xt-compact-field {position:static}
+  & .native-onboarding-fields:has(.xt-compact-field) {row-gap:var(--ds-space-8)}
+  & .onboarding-frame-content:has(.xt-social-fields):not(:has(>.form-message)) {padding-block-end:calc(var(--ds-space-4) + 3rem)}
+  & .onboarding-frame-content>.form-message {min-block-size:3rem;align-items:center;gap: .5rem;flex-wrap:wrap}
+}
+
+#xt742 .native-step-panel .mentor-guidelines:not(:has([role=alert])) {padding-block-end:calc(1.5rem + 2px)}
+#xt742 .native-step-panel .mentor-guidelines>.xt-inline-error {grid-column:1/-1}

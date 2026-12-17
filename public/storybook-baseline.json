@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-11-20T01:13:18.681Z",
+  "syncedAt": "2026-12-17T16:13:18.154Z",
   "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev",
-  "totalStories": 593,
+  "totalStories": 785,
   "stories": [
     {
       "id": "業務模組元件-會員驗證-auth-authoperationlayout--credentials-surface",
@@ -200,6 +200,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorpoolui--error-retry-state&viewMode=story"
     },
     {
+      "id": "system-notfoundpage--default",
+      "title": "System/NotFoundPage",
+      "name": "Default",
+      "importPath": "./src/app/not-found.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=system-notfoundpage--default&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-profilepageui--mentor-owner-view",
       "title": "業務模組元件/個人檔案(Profile)/ProfilePageUI",
       "name": "Mentor Owner View",
@@ -270,6 +277,34 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilepageui--mentee-empty-owner-view&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-profilepageui--mentee-profile-mentor-visitor-view",
+      "title": "業務模組元件/個人檔案(Profile)/ProfilePageUI",
+      "name": "Mentee Profile Mentor Visitor View",
+      "importPath": "./src/app/profile/[pageUserId]/ui.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilepageui--mentee-profile-mentor-visitor-view&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilepageui--mentee-without-avatar",
+      "title": "業務模組元件/個人檔案(Profile)/ProfilePageUI",
+      "name": "Mentee Without Avatar",
+      "importPath": "./src/app/profile/[pageUserId]/ui.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilepageui--mentee-without-avatar&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilepageui--mentor-without-about-section",
+      "title": "業務模組元件/個人檔案(Profile)/ProfilePageUI",
+      "name": "Mentor Without About Section",
+      "importPath": "./src/app/profile/[pageUserId]/ui.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilepageui--mentor-without-about-section&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilepageui--mentor-reviews-paginated",
+      "title": "業務模組元件/個人檔案(Profile)/ProfilePageUI",
+      "name": "Mentor Reviews Paginated",
+      "importPath": "./src/app/profile/[pageUserId]/ui.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilepageui--mentor-reviews-paginated&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-profilecardui--mentee-completed-view",
       "title": "業務模組元件/個人檔案(Profile)/ProfileCardUI",
       "name": "Mentee Completed View",
@@ -312,27 +347,6 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-analyticsbootstrap--disabled-when-ids-invalid-or-unset&viewMode=story"
     },
     {
-      "id": "基礎設施元件-analytics-analyticsusersync--authenticated-mentee",
-      "title": "基礎設施元件/Analytics/AnalyticsUserSync",
-      "name": "Authenticated Mentee",
-      "importPath": "./src/components/AnalyticsUserSync.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-analyticsusersync--authenticated-mentee&viewMode=story"
-    },
-    {
-      "id": "基礎設施元件-analytics-analyticsusersync--authenticated-mentor",
-      "title": "基礎設施元件/Analytics/AnalyticsUserSync",
-      "name": "Authenticated Mentor",
-      "importPath": "./src/components/AnalyticsUserSync.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-analyticsusersync--authenticated-mentor&viewMode=story"
-    },
-    {
-      "id": "基礎設施元件-analytics-analyticsusersync--unauthenticated-guest",
-      "title": "基礎設施元件/Analytics/AnalyticsUserSync",
-      "name": "Unauthenticated Guest",
-      "importPath": "./src/components/AnalyticsUserSync.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-analyticsusersync--unauthenticated-guest&viewMode=story"
-    },
-    {
       "id": "system-errorboundary--healthy-children",
       "title": "System/ErrorBoundary",
       "name": "Healthy Children",
@@ -345,6 +359,13 @@
       "name": "Recovery Fallback State",
       "importPath": "./src/components/ErrorBoundary.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=system-errorboundary--recovery-fallback-state&viewMode=story"
+    },
+    {
+      "id": "system-errorboundary--page-level-fallback",
+      "title": "System/ErrorBoundary",
+      "name": "Page Level Fallback",
+      "importPath": "./src/components/ErrorBoundary.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=system-errorboundary--page-level-fallback&viewMode=story"
     },
     {
       "id": "基礎設施元件-analytics-pageviewtracker--initial-home-page-view",
@@ -361,11 +382,32 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-pageviewtracker--spa-mentor-pool-route&viewMode=story"
     },
     {
-      "id": "system-sentryusersync--guest-session",
-      "title": "System/SentryUserSync",
-      "name": "Guest Session",
-      "importPath": "./src/components/SentryUserSync.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=system-sentryusersync--guest-session&viewMode=story"
+      "id": "基礎設施元件-analytics-pageviewtracker--authenticated-mentee",
+      "title": "基礎設施元件/Analytics/PageViewTracker",
+      "name": "Authenticated Mentee",
+      "importPath": "./src/components/PageViewTracker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-pageviewtracker--authenticated-mentee&viewMode=story"
+    },
+    {
+      "id": "基礎設施元件-analytics-pageviewtracker--authenticated-mentor",
+      "title": "基礎設施元件/Analytics/PageViewTracker",
+      "name": "Authenticated Mentor",
+      "importPath": "./src/components/PageViewTracker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-pageviewtracker--authenticated-mentor&viewMode=story"
+    },
+    {
+      "id": "基礎設施元件-analytics-pageviewtracker--unauthenticated-guest",
+      "title": "基礎設施元件/Analytics/PageViewTracker",
+      "name": "Unauthenticated Guest",
+      "importPath": "./src/components/PageViewTracker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-pageviewtracker--unauthenticated-guest&viewMode=story"
+    },
+    {
+      "id": "基礎設施元件-analytics-pageviewtracker--sentinel-user-id-falls-back-to-guest",
+      "title": "基礎設施元件/Analytics/PageViewTracker",
+      "name": "Sentinel User Id Falls Back To Guest",
+      "importPath": "./src/components/PageViewTracker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%85%83%E4%BB%B6-analytics-pageviewtracker--sentinel-user-id-falls-back-to-guest&viewMode=story"
     },
     {
       "id": "全站監視器-sessionerrorwatcher--healthy-session",
@@ -711,34 +753,6 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%94%B6%E8%97%8F%E5%B0%8E%E5%B8%AB-favorites-mentorbookmarkbutton--feature-disabled&viewMode=story"
     },
     {
-      "id": "業務模組元件-篩選器-filter-filterselect--skill",
-      "title": "業務模組元件/篩選器(Filter)/FilterSelect",
-      "name": "Skill",
-      "importPath": "./src/components/filter/FilterSelect.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E7%AF%A9%E9%81%B8%E5%99%A8-filter-filterselect--skill&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-篩選器-filter-filterselect--topic",
-      "title": "業務模組元件/篩選器(Filter)/FilterSelect",
-      "name": "Topic",
-      "importPath": "./src/components/filter/FilterSelect.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E7%AF%A9%E9%81%B8%E5%99%A8-filter-filterselect--topic&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-篩選器-filter-filterselect--industry",
-      "title": "業務模組元件/篩選器(Filter)/FilterSelect",
-      "name": "Industry",
-      "importPath": "./src/components/filter/FilterSelect.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E7%AF%A9%E9%81%B8%E5%99%A8-filter-filterselect--industry&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-篩選器-filter-filterselect--long-options-scrollable",
-      "title": "業務模組元件/篩選器(Filter)/FilterSelect",
-      "name": "Long Options Scrollable",
-      "importPath": "./src/components/filter/FilterSelect.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E7%AF%A9%E9%81%B8%E5%99%A8-filter-filterselect--long-options-scrollable&viewMode=story"
-    },
-    {
       "id": "業務模組元件-篩選器-filter-mentorfilterdropdown--default",
       "title": "業務模組元件/篩選器(Filter)/MentorFilterDropdown",
       "name": "Default",
@@ -751,6 +765,174 @@
       "name": "Pre Selected",
       "importPath": "./src/components/filter/MentorFilterDropdown.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E7%AF%A9%E9%81%B8%E5%99%A8-filter-mentorfilterdropdown--pre-selected&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-篩選器-filter-mentorfilterdropdown--all-dimensions-selected",
+      "title": "業務模組元件/篩選器(Filter)/MentorFilterDropdown",
+      "name": "All Dimensions Selected",
+      "importPath": "./src/components/filter/MentorFilterDropdown.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E7%AF%A9%E9%81%B8%E5%99%A8-filter-mentorfilterdropdown--all-dimensions-selected&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-篩選器-filter-mentorfilterdropdown--long-options-scrollable",
+      "title": "業務模組元件/篩選器(Filter)/MentorFilterDropdown",
+      "name": "Long Options Scrollable",
+      "importPath": "./src/components/filter/MentorFilterDropdown.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E7%AF%A9%E9%81%B8%E5%99%A8-filter-mentorfilterdropdown--long-options-scrollable&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepform--two-steps",
+      "title": "基礎元件/表單/StepForm",
+      "name": "兩步驟示範（按 Enter 亦可前進）",
+      "importPath": "./src/components/form-stepper/StepForm.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepform--two-steps&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--first-step",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "第 1 步（可點上一步／下一步切換）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--first-step&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--middle-step-with-greeting",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "中間步驟（含 Hi 問候）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--middle-step-with-greeting&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--last-step",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "最後一步（完成建立）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--last-step&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--submitting",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "送出中",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--submitting&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--desktop-1280",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "桌機：固定高度卡片、垂直置中、按鈕列靠右（#1020）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--desktop-1280&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--mobile-390",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "手機 390px：細段進度條、固定高度卡片",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--mobile-390&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--long-content-scrolls-inside-card",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "長內容：只在卡片內捲動，按鈕固定在卡片底部（#1020）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--long-content-scrolls-inside-card&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--long-content-scrolls-inside-card-mobile-390",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "長內容：手機 390px 卡片內捲動（#1020）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--long-content-scrolls-inside-card-mobile-390&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--with-announcement-banner",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "有公告橫幅：卡片不被導覽列＋橫幅蓋住（#1003、#1020）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--with-announcement-banner&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--focus-ring-not-clipped",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "焦點框不被卡片內捲動區裁切（#1020）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--focus-ring-not-clipped&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--heading-slot",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "heading 欄位：靠左標題＋計數（取代問候與標題，#1021）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--heading-slot&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--heading-slot-mobile-390",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "heading 欄位：手機 390px 計數與標題同一行（#1021）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--heading-slot-mobile-390&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--without-prev",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "第 1 步不顯示上一步（下一步靠右）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--without-prev&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepheading--title-only",
+      "title": "基礎元件/表單/StepHeading",
+      "name": "只有標題",
+      "importPath": "./src/components/form-stepper/StepHeading.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepheading--title-only&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepheading--required-counter-subtitle",
+      "title": "基礎元件/表單/StepHeading",
+      "name": "必填 * ＋計數＋副標題（學員第 3 步）",
+      "importPath": "./src/components/form-stepper/StepHeading.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepheading--required-counter-subtitle&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepheading--long-title-wraps",
+      "title": "基礎元件/表單/StepHeading",
+      "name": "標題很長：標題換行、計數不掉行",
+      "importPath": "./src/components/form-stepper/StepHeading.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepheading--long-title-wraps&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepheading--mobile-390",
+      "title": "基礎元件/表單/StepHeading",
+      "name": "手機 390px：計數與標題同一行（#1021）",
+      "importPath": "./src/components/form-stepper/StepHeading.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepheading--mobile-390&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepprogress--mentor-6-steps-desktop",
+      "title": "基礎元件/表單/StepProgress",
+      "name": "導師 6 步（桌機 928px，第 3 步）",
+      "importPath": "./src/components/form-stepper/StepProgress.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepprogress--mentor-6-steps-desktop&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepprogress--mentor-6-steps-mobile-390",
+      "title": "基礎元件/表單/StepProgress",
+      "name": "導師 6 步（手機 390px，第 3 步）",
+      "importPath": "./src/components/form-stepper/StepProgress.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepprogress--mentor-6-steps-mobile-390&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepprogress--mentee-4-steps-desktop",
+      "title": "基礎元件/表單/StepProgress",
+      "name": "學員 4 步（桌機 928px，第 2 步）",
+      "importPath": "./src/components/form-stepper/StepProgress.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepprogress--mentee-4-steps-desktop&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepprogress--mentee-4-steps-mobile-390",
+      "title": "基礎元件/表單/StepProgress",
+      "name": "學員 4 步（手機 390px，第 2 步）",
+      "importPath": "./src/components/form-stepper/StepProgress.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepprogress--mentee-4-steps-mobile-390&viewMode=story"
     },
     {
       "id": "system-icon-gallery--all-icons",
@@ -954,6 +1136,13 @@
       "name": "Default",
       "importPath": "./src/components/layout/Footer/Footer.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-footer--default&viewMode=story"
+    },
+    {
+      "id": "佈局元件-footer--onboarding",
+      "title": "佈局元件/Footer",
+      "name": "新手引導精簡頁尾（© X-Talent）",
+      "importPath": "./src/components/layout/Footer/Footer.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-footer--onboarding&viewMode=story"
     },
     {
       "id": "佈局元件-header-authhintgate--pre-hydration-guest-hint",
@@ -1341,6 +1530,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-userdropdown--favorites-feature-disabled&viewMode=story"
     },
     {
+      "id": "版面元件-layout-skiptocontentlink--default",
+      "title": "版面元件/Layout/SkipToContentLink",
+      "name": "Default",
+      "importPath": "./src/components/layout/SkipToContentLink.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E7%89%88%E9%9D%A2%E5%85%83%E4%BB%B6-layout-skiptocontentlink--default&viewMode=story"
+    },
+    {
       "id": "業務模組元件-導師池-mentorpool-mentorcardlist--default",
       "title": "業務模組元件/導師池(MentorPool)/MentorCardList",
       "name": "Default",
@@ -1544,6 +1740,195 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%B0%8E%E5%B8%AB%E6%B1%A0-mentorpool-mentorcard--bookmarks-and-ratings-disabled&viewMode=story"
     },
     {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-1-profile",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 1 步：個人資料",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-1-profile&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-1-profile-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 1 步：個人資料（手機 390px）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-1-profile-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-2-career-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 2 步：職涯背景（手機 390px）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-2-career-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-2-career",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 2 步：職涯背景",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-2-career&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-2-career-validation-errors",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 2 步：未選就按下一步（下拉紅框，#1005）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-2-career-validation-errors&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-3-positions",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 3 步：探索職位（靠左標題＋已選數＋可複選，#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-3-positions&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-3-positions-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 3 步：探索職位（手機 390px，#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-3-positions-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-3-positions-required-error",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 3 步：沒選就按下一步（必填錯誤，#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-3-positions-required-error&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-3-positions-full-catalog",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 3 步：探索職位（正式資料量，卡片內捲動，#1020）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-3-positions-full-catalog&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-3-positions-full-catalog-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 3 步：探索職位（正式資料量，手機 390px，卡片內捲動，#1020）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-3-positions-full-catalog-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-4-preferences",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 4 步：交流偏好（兩欄並排、計數跟在欄位名後，#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-4-preferences&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-4-preferences-empty",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 4 步：交流偏好（尚未選擇）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-4-preferences-empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-4-preferences-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 4 步：交流偏好（手機 390px 單欄，#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-4-preferences-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-4-skill-dialog",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 4 步：選擇技能對話框（#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-4-skill-dialog&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-4-skill-dialog-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 4 步：選擇技能對話框（手機 390px，#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-4-skill-dialog-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-4-skill-dialog-limit",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 4 步：選擇技能對話框（已選滿 10 項，#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-4-skill-dialog-limit&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-4-topic-dialog",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 4 步：選擇主題對話框（#1021）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-4-topic-dialog&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--jump-back-to-invalid-step",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "完成建立：跳回有錯誤的步驟（#1003）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--jump-back-to-invalid-step&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--submitting",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "完成建立：送出中",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--submitting&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--leave-prompt",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "離開資料建立提示（點導覽列，#1022）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--leave-prompt&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-1-with-saved-draft",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 1 步：有上次的草稿（繼續上次填寫，#1022）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-1-with-saved-draft&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-1-with-saved-draft-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 1 步：有上次的草稿（手機 390px，#1022）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-1-with-saved-draft-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-1-with-saved-draft-name-error",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 1 步：有草稿且按下一步後姓名出錯（#1022）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-1-with-saved-draft-name-error&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-menteeonboardingwizard--step-1-with-saved-draft-name-error-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/MenteeOnboardingWizard",
+      "name": "第 1 步：有草稿且按下一步後姓名出錯（手機 390px，#1022）",
+      "importPath": "./src/components/onboarding/MenteeOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-menteeonboardingwizard--step-1-with-saved-draft-name-error-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-onboardingleavedialog--open",
+      "title": "業務模組元件/新手引導(Onboarding)/OnboardingLeaveDialog",
+      "name": "開啟（桌機）",
+      "importPath": "./src/components/onboarding/OnboardingLeaveDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-onboardingleavedialog--open&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-onboardingleavedialog--open-mobile-390",
+      "title": "業務模組元件/新手引導(Onboarding)/OnboardingLeaveDialog",
+      "name": "開啟（手機 390px）",
+      "importPath": "./src/components/onboarding/OnboardingLeaveDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-onboardingleavedialog--open-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-新手引導-onboarding-onboardingleavedialog--interactive-keyboard",
+      "title": "業務模組元件/新手引導(Onboarding)/OnboardingLeaveDialog",
+      "name": "互動：鍵盤與焦點框",
+      "importPath": "./src/components/onboarding/OnboardingLeaveDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-onboardingleavedialog--interactive-keyboard&viewMode=story"
+    },
+    {
       "id": "業務模組元件-新手引導-onboarding-roleselectorcards--mentee-selected",
       "title": "業務模組元件/新手引導(Onboarding)/RoleSelectorCards",
       "name": "Mentee Selected",
@@ -1556,160 +1941,6 @@
       "name": "Mentor Selected",
       "importPath": "./src/components/onboarding/RoleSelectorCards.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-roleselectorcards--mentor-selected&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-groupedselections--default",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/GroupedSelections",
-      "name": "Default",
-      "importPath": "./src/components/onboarding/steps/GroupedSelections.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-groupedselections--default&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-groupedselections--fully-selected",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/GroupedSelections",
-      "name": "Fully Selected",
-      "importPath": "./src/components/onboarding/steps/GroupedSelections.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-groupedselections--fully-selected&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-groupedselections--static-empty-and-preselected",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/GroupedSelections",
-      "name": "Static Empty And Preselected",
-      "importPath": "./src/components/onboarding/steps/GroupedSelections.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-groupedselections--static-empty-and-preselected&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-interestedposition--empty-selection",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/InterestedPosition",
-      "name": "Empty Selection (空選狀態)",
-      "importPath": "./src/components/onboarding/steps/InterestedPosition.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-interestedposition--empty-selection&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-interestedposition--partial-selection",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/InterestedPosition",
-      "name": "Partial Selection (部分選取)",
-      "importPath": "./src/components/onboarding/steps/InterestedPosition.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-interestedposition--partial-selection&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-interestedposition--max-selection-reached",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/InterestedPosition",
-      "name": "Max Selection Reached (達選取上限)",
-      "importPath": "./src/components/onboarding/steps/InterestedPosition.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-interestedposition--max-selection-reached&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-personalinfo--empty",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/PersonalInfo",
-      "name": "Empty",
-      "importPath": "./src/components/onboarding/steps/PersonalInfo.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-personalinfo--empty&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-personalinfo--filled",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/PersonalInfo",
-      "name": "Filled",
-      "importPath": "./src/components/onboarding/steps/PersonalInfo.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-personalinfo--filled&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-personalinfo--validation-error",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/PersonalInfo",
-      "name": "Validation Error",
-      "importPath": "./src/components/onboarding/steps/PersonalInfo.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-personalinfo--validation-error&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-skillstoimprove--empty-selection",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/SkillsToImprove",
-      "name": "Empty Selection (空選狀態)",
-      "importPath": "./src/components/onboarding/steps/SkillsToImprove.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-skillstoimprove--empty-selection&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-skillstoimprove--partial-selection",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/SkillsToImprove",
-      "name": "Partial Selection (部分選取)",
-      "importPath": "./src/components/onboarding/steps/SkillsToImprove.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-skillstoimprove--partial-selection&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-skillstoimprove--max-selection-reached",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/SkillsToImprove",
-      "name": "Max Selection Reached (達選取上限)",
-      "importPath": "./src/components/onboarding/steps/SkillsToImprove.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-skillstoimprove--max-selection-reached&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-tagmultiselect--default",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/TagMultiSelect",
-      "name": "Default",
-      "importPath": "./src/components/onboarding/steps/TagMultiSelect.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-tagmultiselect--default&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-tagmultiselect--selected",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/TagMultiSelect",
-      "name": "Selected",
-      "importPath": "./src/components/onboarding/steps/TagMultiSelect.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-tagmultiselect--selected&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-tagmultiselect--max-selection-reached",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/TagMultiSelect",
-      "name": "Max Selection Reached",
-      "importPath": "./src/components/onboarding/steps/TagMultiSelect.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-tagmultiselect--max-selection-reached&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-topicstodiscuss--empty-selection",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/TopicsToDiscuss",
-      "name": "Empty Selection (空選狀態)",
-      "importPath": "./src/components/onboarding/steps/TopicsToDiscuss.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-topicstodiscuss--empty-selection&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-topicstodiscuss--partial-selection",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/TopicsToDiscuss",
-      "name": "Partial Selection (部分選取)",
-      "importPath": "./src/components/onboarding/steps/TopicsToDiscuss.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-topicstodiscuss--partial-selection&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-topicstodiscuss--max-selection-reached",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/TopicsToDiscuss",
-      "name": "Max Selection Reached (達選取上限)",
-      "importPath": "./src/components/onboarding/steps/TopicsToDiscuss.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-topicstodiscuss--max-selection-reached&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-whoareyou--loading-or-unresolved",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/WhoAreYou",
-      "name": "Loading Or Unresolved",
-      "importPath": "./src/components/onboarding/steps/WhoAreYou.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-whoareyou--loading-or-unresolved&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-whoareyou--mentee-selected",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/WhoAreYou",
-      "name": "Mentee Selected",
-      "importPath": "./src/components/onboarding/steps/WhoAreYou.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-whoareyou--mentee-selected&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-whoareyou--google-o-auth-avatar",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/WhoAreYou",
-      "name": "Google O Auth Avatar",
-      "importPath": "./src/components/onboarding/steps/WhoAreYou.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-whoareyou--google-o-auth-avatar&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-新手引導-onboarding-steps-whoareyou--validation-error-masked",
-      "title": "業務模組元件/新手引導(Onboarding)/Steps/WhoAreYou",
-      "name": "Validation Error Masked",
-      "importPath": "./src/components/onboarding/steps/WhoAreYou.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E6%96%B0%E6%89%8B%E5%BC%95%E5%B0%8E-onboarding-steps-whoareyou--validation-error-masked&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-avatarcard--default",
@@ -1810,6 +2041,48 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-avatarsection--compact-mentor-upload&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-edit-avatarsection--mentee-avatar-upload-failed",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/AvatarSection",
+      "name": "學員頭像上傳失敗欄位錯誤 (#981)",
+      "importPath": "./src/components/profile/edit/AvatarSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-avatarsection--mentee-avatar-upload-failed&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-avatarsection--compact-mentee-avatar-upload-failed",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/AvatarSection",
+      "name": "方案 A 緊湊頭像（學員頭像上傳失敗 #981）",
+      "importPath": "./src/components/profile/edit/AvatarSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-avatarsection--compact-mentee-avatar-upload-failed&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-avatarsection--onboarding-mentee",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/AvatarSection",
+      "name": "新手引導：學員頭像選擇（桌機，#1015）",
+      "importPath": "./src/components/profile/edit/AvatarSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-avatarsection--onboarding-mentee&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-avatarsection--onboarding-mentee-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/AvatarSection",
+      "name": "新手引導：學員頭像選擇（手機 390px，76px 頭像）",
+      "importPath": "./src/components/profile/edit/AvatarSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-avatarsection--onboarding-mentee-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-avatarsection--onboarding-mentee-upload-failed",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/AvatarSection",
+      "name": "新手引導：學員頭像上傳失敗（#1015、#981）",
+      "importPath": "./src/components/profile/edit/AvatarSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-avatarsection--onboarding-mentee-upload-failed&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-avatarsection--onboarding-mentor",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/AvatarSection",
+      "name": "新手引導：導師頭像（3px 白外圈 + 28px 相機徽章，#1015）",
+      "importPath": "./src/components/profile/edit/AvatarSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-avatarsection--onboarding-mentor&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-edit-categorymultiselectfield--tree-structure",
       "title": "業務模組元件/個人檔案(Profile)/Edit/CategoryMultiSelectField",
       "name": "分組樹狀結構 (預設)",
@@ -1836,6 +2109,13 @@
       "name": "搜尋與過濾功能展示",
       "importPath": "./src/components/profile/edit/CategoryMultiSelectField.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-categorymultiselectfield--search-and-filter-showcase&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-categorymultiselectfield--mentor-onboarding-variant",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/CategoryMultiSelectField",
+      "name": "導師第 3 步：下拉選擇器（variant mentor-onboarding，#1021）",
+      "importPath": "./src/components/profile/edit/CategoryMultiSelectField.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-categorymultiselectfield--mentor-onboarding-variant&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-categorymultiselectfield--compact-popover-mode",
@@ -1873,18 +2153,25 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-editpageheader--mentor-edit-profile&viewMode=story"
     },
     {
-      "id": "業務模組元件-個人檔案-profile-edit-editpageheader--mentor-onboarding",
-      "title": "業務模組元件/個人檔案(Profile)/Edit/EditPageHeader",
-      "name": "導師建立導師資料 (D-1)",
-      "importPath": "./src/components/profile/edit/EditPageHeader.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-editpageheader--mentor-onboarding&viewMode=story"
-    },
-    {
       "id": "業務模組元件-個人檔案-profile-edit-editpageheader--saving",
       "title": "業務模組元件/個人檔案(Profile)/Edit/EditPageHeader",
       "name": "儲存中狀態",
       "importPath": "./src/components/profile/edit/EditPageHeader.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-editpageheader--saving&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-editpageheader--save-bar-visible",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/EditPageHeader",
+      "name": "底部儲存列（頁首捲出畫面後）",
+      "importPath": "./src/components/profile/edit/EditPageHeader.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-editpageheader--save-bar-visible&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-editpageheader--save-bar-saving",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/EditPageHeader",
+      "name": "底部儲存列（儲存中）",
+      "importPath": "./src/components/profile/edit/EditPageHeader.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-editpageheader--save-bar-saving&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-experiencereorderheader--multiple-items",
@@ -1899,6 +2186,27 @@
       "name": "Single Item",
       "importPath": "./src/components/profile/edit/ExperienceReorderHeader.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-experiencereorderheader--single-item&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-experiencereorderheader--reorder-keeps-focus",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ExperienceReorderHeader",
+      "name": "調整順序後焦點跟著移動的卡片",
+      "importPath": "./src/components/profile/edit/ExperienceReorderHeader.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-experiencereorderheader--reorder-keeps-focus&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-fieldlengthcounter--name-with-max",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/FieldLengthCounter",
+      "name": "姓名（len/20）",
+      "importPath": "./src/components/profile/edit/FieldLengthCounter.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-fieldlengthcounter--name-with-max&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-fieldlengthcounter--about-without-max",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/FieldLengthCounter",
+      "name": "關於我（len 字）",
+      "importPath": "./src/components/profile/edit/FieldLengthCounter.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-fieldlengthcounter--about-without-max&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-fields--text-field-default",
@@ -1950,6 +2258,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-fields--select-field-empty&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-edit-fields--select-field-validation-error",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/Fields",
+      "name": "SelectField / 驗證失敗（紅框）",
+      "importPath": "./src/components/profile/edit/Fields.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-fields--select-field-validation-error&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-edit-fields--combobox-field-with-selected-value",
       "title": "業務模組元件/個人檔案(Profile)/Edit/Fields",
       "name": "ComboboxField / 已選擇選項",
@@ -1962,6 +2277,13 @@
       "name": "ComboboxField / 空白未選擇狀態",
       "importPath": "./src/components/profile/edit/Fields.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-fields--combobox-field-empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-fields--combobox-field-validation-error",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/Fields",
+      "name": "ComboboxField / 驗證失敗（紅框）",
+      "importPath": "./src/components/profile/edit/Fields.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-fields--combobox-field-validation-error&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-fields--text-field-clarity-masked",
@@ -1999,6 +2321,20 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-jobexperiencesection--invalid-period&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-edit-jobexperiencesection--stacked-empty-in-wizard",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/JobExperienceSection",
+      "name": "多步驟精靈內：尚無工作經驗（全寬虛線新增鈕，#992）",
+      "importPath": "./src/components/profile/edit/JobExperienceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-jobexperiencesection--stacked-empty-in-wizard&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-jobexperiencesection--field-errors",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/JobExperienceSection",
+      "name": "欄位錯誤間距一致",
+      "importPath": "./src/components/profile/edit/JobExperienceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-jobexperiencesection--field-errors&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-edit-linkssection--default",
       "title": "業務模組元件/個人檔案(Profile)/Edit/LinksSection",
       "name": "空白連結區塊",
@@ -2027,6 +2363,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-linkssection--with-validation-errors&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-edit-linkssection--without-linked-in",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/LinksSection",
+      "name": "排除 LinkedIn（成為導師第 6 步，#992）",
+      "importPath": "./src/components/profile/edit/LinkSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-linkssection--without-linked-in&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-edit-menteeavatardialog--default-unselected",
       "title": "業務模組元件/個人檔案(Profile)/Edit/MenteeAvatarDialog",
       "name": "尚未選擇頭像（顯示預設頭像佔位）",
@@ -2041,18 +2384,81 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteeavatardialog--preset-selected&viewMode=story"
     },
     {
-      "id": "業務模組元件-個人檔案-profile-edit-menteedirectionpreferencesection--single-direction-filled",
-      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteeDirectionPreferenceSection",
-      "name": "已選擇單一職位方向（含技能與主題膠囊）",
-      "importPath": "./src/components/profile/edit/MenteeDirectionPreferenceSection.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteedirectionpreferencesection--single-direction-filled&viewMode=story"
+      "id": "業務模組元件-個人檔案-profile-edit-menteeavatardialog--onboarding-appearance",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteeAvatarDialog",
+      "name": "新手引導外觀（桌機）：上傳照片按鈕＋青綠取消",
+      "importPath": "./src/components/profile/edit/MenteeAvatarDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteeavatardialog--onboarding-appearance&viewMode=story"
     },
     {
-      "id": "業務模組元件-個人檔案-profile-edit-menteedirectionpreferencesection--empty-directions",
-      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteeDirectionPreferenceSection",
-      "name": "尚未選擇職位方向",
-      "importPath": "./src/components/profile/edit/MenteeDirectionPreferenceSection.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteedirectionpreferencesection--empty-directions&viewMode=story"
+      "id": "業務模組元件-個人檔案-profile-edit-menteeavatardialog--onboarding-appearance-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteeAvatarDialog",
+      "name": "新手引導外觀（手機 390px）",
+      "importPath": "./src/components/profile/edit/MenteeAvatarDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteeavatardialog--onboarding-appearance-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--filled",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "職位、技能、主題各自獨立（多個職位，#1000）",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--filled&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--empty",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "尚未選擇任何職位、技能、主題",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--wizard-positions-only",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "多步驟：只顯示職位（探索職位，#993）",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--wizard-positions-only&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--wizard-positions-checklist",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "多步驟：職位改為頁內分組勾選（學員第 3 步，#1014）",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--wizard-positions-checklist&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--wizard-positions-checklist-with-heading",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "多步驟：頁內勾選搭配步驟標題（positionHeadingId，#1021）",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--wizard-positions-checklist-with-heading&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--wizard-preferences-dialog",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "多步驟：技能與主題用置中對話框選擇器（preferencePicker dialog，#1021）",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--wizard-preferences-dialog&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--wizard-preferences-only",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "多步驟：只顯示技能與主題（交流偏好，不分職位，#993 / #1000）",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--wizard-preferences-only&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--editor-counts-and-required",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "編輯頁：各自「已選 N / 10」、只有職位標 *（#1009 Q11 / Q12）",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--editor-counts-and-required&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-menteepreferencesection--desktop-two-column",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/MenteePreferenceSection",
+      "name": "編輯頁桌機版：左欄標題、右欄選擇器",
+      "importPath": "./src/components/profile/edit/MenteePreferenceSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-menteepreferencesection--desktop-two-column&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-mentorguidelinescard--default-collapsed",
@@ -2067,6 +2473,20 @@
       "name": "展開含第 4 條 L1–L5 成長計畫預覽 (#971)",
       "importPath": "./src/components/profile/edit/MentorGuidelinesCard.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-mentorguidelinescard--expanded-with-growth-plan-preview&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-onboardingavatartrigger--desktop",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/OnboardingAvatarTrigger",
+      "name": "桌機（92px 頭像）",
+      "importPath": "./src/components/profile/edit/OnboardingAvatarTrigger.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-onboardingavatartrigger--desktop&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-onboardingavatartrigger--mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/OnboardingAvatarTrigger",
+      "name": "手機 390px（76px 頭像）",
+      "importPath": "./src/components/profile/edit/OnboardingAvatarTrigger.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-onboardingavatartrigger--mobile-390&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-profileeditchapternav--mentor-chapters",
@@ -2088,6 +2508,62 @@
       "name": "指定選中章節 (服務與專長)",
       "importPath": "./src/components/profile/edit/ProfileEditChapterNav.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditchapternav--active-expertise-chapter&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditchapternav--mobile-active-chapter-scrolled-into-view",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditChapterNav",
+      "name": "390 橫向章節列：選中章節自動捲入視野",
+      "importPath": "./src/components/profile/edit/ProfileEditChapterNav.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditchapternav--mobile-active-chapter-scrolled-into-view&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditchapternav--mobile-focused-chapter-scrolled-into-view",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditChapterNav",
+      "name": "390 橫向章節列：Tab 聚焦的章節自動捲入視野",
+      "importPath": "./src/components/profile/edit/ProfileEditChapterNav.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditchapternav--mobile-focused-chapter-scrolled-into-view&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditpage--mentee-filled",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditPage",
+      "name": "學員編輯頁（已填寫，捲動顯示底部儲存列）",
+      "importPath": "./src/components/profile/edit/ProfileEditPage.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditpage--mentee-filled&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditpage--mentee-empty",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditPage",
+      "name": "學員編輯頁（空資料）",
+      "importPath": "./src/components/profile/edit/ProfileEditPage.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditpage--mentee-empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditpage--mentor-filled",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditPage",
+      "name": "導師編輯頁（已填寫）",
+      "importPath": "./src/components/profile/edit/ProfileEditPage.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditpage--mentor-filled&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditpage--mentee-invalid-submit",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditPage",
+      "name": "學員編輯頁（必填未填，儲存捲到第一個錯誤欄位）",
+      "importPath": "./src/components/profile/edit/ProfileEditPage.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditpage--mentee-invalid-submit&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditpage--saving",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditPage",
+      "name": "儲存中",
+      "importPath": "./src/components/profile/edit/ProfileEditPage.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditpage--saving&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-profileeditpage--mentee-avatar-error-390",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/ProfileEditPage",
+      "name": "學員編輯頁 390（頭像錯誤另起一列）",
+      "importPath": "./src/components/profile/edit/ProfileEditPage.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-profileeditpage--mentee-avatar-error-390&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-requiredindicator--default",
@@ -2125,11 +2601,25 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--card-variant&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-edit-section--inline-header-spacing",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/Section",
+      "name": "行內欄位標題間距：預設 8px vs 編輯頁 12/16px（headerClassName, #1007）",
+      "importPath": "./src/components/profile/edit/Section.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--inline-header-spacing&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-edit-section--option-a-optional",
       "title": "業務模組元件/個人檔案(Profile)/Edit/Section",
-      "name": "方案 A 選填區塊樣式 (variant=\"option-a\", optional)",
+      "name": "方案 A 非必填區塊：編輯頁不標「選填」(variant=\"option-a\", optional, #1009 Q12)",
       "importPath": "./src/components/profile/edit/Section.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--option-a-optional&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-section--option-a-optional-stacked",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/Section",
+      "name": "方案 A 選填區塊：多步驟頁保留「選填」(stacked, optional)",
+      "importPath": "./src/components/profile/edit/Section.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--option-a-optional-stacked&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-section--required-indicator-demo",
@@ -2139,11 +2629,39 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--required-indicator-demo&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-edit-section--stacked-inside-step-form",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/Section",
+      "name": "多步驟表單內堆疊排列 (#992)",
+      "importPath": "./src/components/profile/edit/Section.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--stacked-inside-step-form&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-section--required-indicator-suffix",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/Section",
+      "name": "RequiredIndicator 後置星號（多步驟表單，#992）",
+      "importPath": "./src/components/profile/edit/Section.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--required-indicator-suffix&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-section--add-button-and-empty-hint",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/Section",
+      "name": "新增鈕與空狀態提示：單頁 vs 多步驟（#992）",
+      "importPath": "./src/components/profile/edit/Section.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-section--add-button-and-empty-hint&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-edit-educationsection--empty",
       "title": "業務模組元件/個人檔案(Profile)/Edit/EducationSection",
       "name": "Empty",
       "importPath": "./src/components/profile/edit/educationSection/educationSection.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-educationsection--empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-educationsection--new-entry-placeholders",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/EducationSection",
+      "name": "New Entry Placeholders",
+      "importPath": "./src/components/profile/edit/educationSection/educationSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-educationsection--new-entry-placeholders&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-edit-educationsection--filled",
@@ -2165,6 +2683,20 @@
       "name": "起訖年份順序錯誤狀態",
       "importPath": "./src/components/profile/edit/educationSection/educationSection.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-educationsection--invalid-period&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-educationsection--missing-required-fields",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/EducationSection",
+      "name": "必填未填錯誤狀態（學校下拉紅框，#1005）",
+      "importPath": "./src/components/profile/edit/educationSection/educationSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-educationsection--missing-required-fields&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-edit-educationsection--stacked-empty-in-wizard",
+      "title": "業務模組元件/個人檔案(Profile)/Edit/EducationSection",
+      "name": "多步驟精靈內：尚無教育經歷（全寬虛線新增鈕，#992）",
+      "importPath": "./src/components/profile/edit/educationSection/educationSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-edit-educationsection--stacked-empty-in-wizard&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-experiencesection-experiencesection--default-empty",
@@ -2309,7 +2841,7 @@
     {
       "id": "業務模組元件-個人檔案-profile-menteeprofilecontent--filled",
       "title": "業務模組元件/個人檔案(Profile)/MenteeProfileContent",
-      "name": "Filled",
+      "name": "交流偏好：技能與主題各一份清單（不分職位，#1000）",
       "importPath": "./src/components/profile/mentee/MenteeProfileContent.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteeprofilecontent--filled&viewMode=story"
     },
@@ -2319,6 +2851,13 @@
       "name": "Empty",
       "importPath": "./src/components/profile/mentee/MenteeProfileContent.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteeprofilecontent--empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteeprofilecontent--without-about-section",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeProfileContent",
+      "name": "區塊分隔線：關於我隱藏時第一個區塊無分隔線（#1009 Q8）",
+      "importPath": "./src/components/profile/mentee/MenteeProfileContent.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteeprofilecontent--without-about-section&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-menteesummarybar--default",
@@ -2335,11 +2874,18 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteesummarybar--missing-fields-fallback&viewMode=story"
     },
     {
-      "id": "業務模組元件-個人檔案-profile-menteewatchedpositionscard--with-directions",
+      "id": "業務模組元件-個人檔案-profile-menteewatchedpositionscard--with-positions",
       "title": "業務模組元件/個人檔案(Profile)/MenteeWatchedPositionsCard",
-      "name": "With Directions",
+      "name": "關注多個職位（技能與主題不綁定職位，#1000）",
       "importPath": "./src/components/profile/mentee/MenteeWatchedPositionsCard.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewatchedpositionscard--with-directions&viewMode=story"
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewatchedpositionscard--with-positions&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewatchedpositionscard--long-position-name",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWatchedPositionsCard",
+      "name": "職位名稱很長時換行",
+      "importPath": "./src/components/profile/mentee/MenteeWatchedPositionsCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewatchedpositionscard--long-position-name&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-menteewatchedpositionscard--empty",
@@ -2347,6 +2893,209 @@
       "name": "Empty",
       "importPath": "./src/components/profile/mentee/MenteeWatchedPositionsCard.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewatchedpositionscard--empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-1-identity",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 1 步：身分資料（姓名＋LinkedIn）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-1-identity&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-1-validation-errors",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 1 步：未填就按下一步",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-1-validation-errors&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-2-basic",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 2 步：基本資料（真人頭像、導師規範）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-2-basic&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-1-identity-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 1 步：身分資料（手機 390px，按鈕 48px 高、文字 16px）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-1-identity-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-2-basic-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 2 步：基本資料（手機 390px，64px 頭像與文字同列）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-2-basic-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-2-avatar-error",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 2 步：沒有頭像按下一步（錯誤列）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-2-avatar-error&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-2-avatar-error-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 2 步：沒有頭像按下一步（手機 390px，錯誤列）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-2-avatar-error-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：服務與專長",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-with-chips",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：服務與專長（已選標籤）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-with-chips&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-validation-errors",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：未選就按下一步（必填）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-validation-errors&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-service-dropdown",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：新增服務下拉選擇器（桌機）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-service-dropdown&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-skill-dropdown",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：新增技能下拉選擇器（桌機，翻到按鈕上方）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-skill-dropdown&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-service-dropdown-selected",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：新增服務下拉選擇器（已勾 2 項）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-service-dropdown-selected&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-skill-dropdown-limit",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：新增技能下拉選擇器（已達 10 項）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-skill-dropdown-limit&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：服務與專長（手機 390px）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-3-expertise-skill-sheet-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 3 步：新增技能底部面板（手機 390px）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-3-expertise-skill-sheet-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-4-work",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 4 步：工作經驗",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-4-work&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-6-links-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 6 步：個人連結（手機 390px，完成建立 104×48）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-6-links-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-4-work-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 4 步：工作經驗（手機 390px，卡片內捲動，#1020）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-4-work-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-5-education",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 5 步：教育經歷",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-5-education&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-6-links",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 6 步：個人連結（不重複詢問 LinkedIn）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-6-links&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--saving",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "完成建立：送出中",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--saving&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--leave-prompt",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "離開資料建立提示（點導覽列，#1022）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--leave-prompt&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-1-with-saved-draft",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 1 步：有上次的草稿（繼續上次填寫，#1022）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-1-with-saved-draft&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentoronboardingwizard--step-1-with-saved-draft-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MentorOnboardingWizard",
+      "name": "第 1 步：有上次的草稿（手機 390px，#1022）",
+      "importPath": "./src/components/profile/mentor-onboarding/MentorOnboardingWizard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentoronboardingwizard--step-1-with-saved-draft-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentorprofilecontent--filled",
+      "title": "業務模組元件/個人檔案(Profile)/MentorProfileContent",
+      "name": "完整簡介：關於我、服務與專長、經歷、個人連結（不顯示給導生的話）",
+      "importPath": "./src/components/profile/mentor/MentorProfileContent.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorprofilecontent--filled&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentorprofilecontent--without-about-section",
+      "title": "業務模組元件/個人檔案(Profile)/MentorProfileContent",
+      "name": "區塊分隔線：關於我隱藏時第一個區塊無分隔線（#1009 Q8）",
+      "importPath": "./src/components/profile/mentor/MentorProfileContent.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorprofilecontent--without-about-section&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentorprofilecontent--whitespace-only-about",
+      "title": "業務模組元件/個人檔案(Profile)/MentorProfileContent",
+      "name": "關於我只有空白：不顯示空標題與多餘分隔線",
+      "importPath": "./src/components/profile/mentor/MentorProfileContent.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorprofilecontent--whitespace-only-about&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentorprofilecontent--saved-personal-statement-hidden",
+      "title": "業務模組元件/個人檔案(Profile)/MentorProfileContent",
+      "name": "已填給導生的話：公開頁不顯示，也不併入關於我（#1009 Q8）",
+      "importPath": "./src/components/profile/mentor/MentorProfileContent.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorprofilecontent--saved-personal-statement-hidden&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-profilebanner--default",
@@ -2368,27 +3117,6 @@
       "name": "With Mentee Card",
       "importPath": "./src/components/profile/profile-banner/ProfileBanner.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebanner--with-mentee-card&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-個人檔案-profile-profilecard--mentor",
-      "title": "業務模組元件/個人檔案(Profile)/ProfileCard",
-      "name": "Mentor",
-      "importPath": "./src/components/profile/profile-card/ProfileCard.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilecard--mentor&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-個人檔案-profile-profilecard--mentee",
-      "title": "業務模組元件/個人檔案(Profile)/ProfileCard",
-      "name": "Mentee",
-      "importPath": "./src/components/profile/profile-card/ProfileCard.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilecard--mentee&viewMode=story"
-    },
-    {
-      "id": "業務模組元件-個人檔案-profile-profilecard--multi-platform-links",
-      "title": "業務模組元件/個人檔案(Profile)/ProfileCard",
-      "name": "Multi Platform Links",
-      "importPath": "./src/components/profile/profile-card/ProfileCard.stories.tsx",
-      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilecard--multi-platform-links&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-reservation-addslotmodal--default-empty-day",
@@ -2573,6 +3301,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-mentorscheduledialog--loading&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-reservation-mentorscheduledialog--saving",
+      "title": "業務模組元件/個人檔案(Profile)/Reservation/MentorScheduleDialog",
+      "name": "Saving",
+      "importPath": "./src/components/profile/reservation/MentorScheduleDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-mentorscheduledialog--saving&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-reservation-mentorscheduledialog--overlap-draft-edit-error",
       "title": "業務模組元件/個人檔案(Profile)/Reservation/MentorScheduleDialog",
       "name": "Overlap Draft Edit Error",
@@ -2699,6 +3434,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-schedulecalendar--with-status-dots&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-reservation-schedulecalendar--last-navigable-month",
+      "title": "業務模組元件/個人檔案(Profile)/Reservation/ScheduleCalendar",
+      "name": "Last Navigable Month",
+      "importPath": "./src/components/profile/reservation/ScheduleCalendar.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-schedulecalendar--last-navigable-month&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-reservation-schedulecalendar--controlled-month-cursor",
       "title": "業務模組元件/個人檔案(Profile)/Reservation/ScheduleCalendar",
       "name": "Controlled Month Cursor",
@@ -2727,11 +3469,25 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-scheduleslotlist--with-slots&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-reservation-scheduleslotlist--interactive-selection",
+      "title": "業務模組元件/個人檔案(Profile)/Reservation/ScheduleSlotList",
+      "name": "Interactive Selection",
+      "importPath": "./src/components/profile/reservation/ScheduleSlotList.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-scheduleslotlist--interactive-selection&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-reservation-scheduleslotlist--read-only-preview",
       "title": "業務模組元件/個人檔案(Profile)/Reservation/ScheduleSlotList",
       "name": "Read Only Preview",
       "importPath": "./src/components/profile/reservation/ScheduleSlotList.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-scheduleslotlist--read-only-preview&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-reservation-scheduleslotlist--mobile-two-column-width",
+      "title": "業務模組元件/個人檔案(Profile)/Reservation/ScheduleSlotList",
+      "name": "Mobile Two Column Width",
+      "importPath": "./src/components/profile/reservation/ScheduleSlotList.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-scheduleslotlist--mobile-two-column-width&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-reservation-slotformcontrols--default",
@@ -2760,6 +3516,97 @@
       "name": "All Empty",
       "importPath": "./src/components/profile/social-links/PersonalLinksGrid.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-personallinksgrid--all-empty&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-personallinksgrid--aligned-under-section-heading",
+      "title": "業務模組元件/個人檔案(Profile)/View/PersonalLinksGrid",
+      "name": "Aligned Under Section Heading",
+      "importPath": "./src/components/profile/social-links/PersonalLinksGrid.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-personallinksgrid--aligned-under-section-heading&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-personallinksgrid--mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/View/PersonalLinksGrid",
+      "name": "手機 390px（13px / 19.5px、列距 12、圖示間距 8）",
+      "importPath": "./src/components/profile/social-links/PersonalLinksGrid.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-personallinksgrid--mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilesummarygrid--four-cells",
+      "title": "業務模組元件/個人檔案(Profile)/ProfileSummaryGrid",
+      "name": "Four Cells",
+      "importPath": "./src/components/profile/summary-bar/ProfileSummaryGrid.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilesummarygrid--four-cells&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilesummarygrid--three-cells",
+      "title": "業務模組元件/個人檔案(Profile)/ProfileSummaryGrid",
+      "name": "Three Cells",
+      "importPath": "./src/components/profile/summary-bar/ProfileSummaryGrid.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilesummarygrid--three-cells&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilesummarygrid--mobile-390-four-cells",
+      "title": "業務模組元件/個人檔案(Profile)/ProfileSummaryGrid",
+      "name": "手機 390px：單位行高 28px（四格）",
+      "importPath": "./src/components/profile/summary-bar/ProfileSummaryGrid.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilesummarygrid--mobile-390-four-cells&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilesummarygrid--mobile-390-three-cells",
+      "title": "業務模組元件/個人檔案(Profile)/ProfileSummaryGrid",
+      "name": "手機 390px：單位行高 28px（學員三格）",
+      "importPath": "./src/components/profile/summary-bar/ProfileSummaryGrid.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilesummarygrid--mobile-390-three-cells&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profileaboutsection--with-hashtag",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileAboutSection",
+      "name": "產業 hashtag + 自我介紹",
+      "importPath": "./src/components/profile/view/ProfileAboutSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profileaboutsection--with-hashtag&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profileaboutsection--about-only",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileAboutSection",
+      "name": "只有自我介紹（無 hashtag）",
+      "importPath": "./src/components/profile/view/ProfileAboutSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profileaboutsection--about-only&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profileaboutsection--hashtag-only",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileAboutSection",
+      "name": "只有 hashtag（自我介紹空白）",
+      "importPath": "./src/components/profile/view/ProfileAboutSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profileaboutsection--hashtag-only&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profileaboutsection--whitespace-only-hidden",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileAboutSection",
+      "name": "自我介紹只有空白且無 hashtag：整個區塊不顯示",
+      "importPath": "./src/components/profile/view/ProfileAboutSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profileaboutsection--whitespace-only-hidden&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profileaboutsection--mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileAboutSection",
+      "name": "手機 390px：產業 hashtag 行高 22px",
+      "importPath": "./src/components/profile/view/ProfileAboutSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profileaboutsection--mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profileabouttext--two-paragraphs",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileAboutText",
+      "name": "Two Paragraphs",
+      "importPath": "./src/components/profile/view/ProfileAboutText.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profileabouttext--two-paragraphs&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profileabouttext--single-paragraph-with-line-breaks",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileAboutText",
+      "name": "Single Paragraph With Line Breaks",
+      "importPath": "./src/components/profile/view/ProfileAboutText.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profileabouttext--single-paragraph-with-line-breaks&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-profilebadgesection--mentor-expertise",
@@ -2797,6 +3644,125 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilebadgesection--mentee-talk-topics&viewMode=story"
     },
     {
+      "id": "業務模組元件-個人檔案-profile-view-profilesection--first-block",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileSection",
+      "name": "第一個區塊（無分隔線）",
+      "importPath": "./src/components/profile/view/ProfileSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profilesection--first-block&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-view-profilesection--consecutive-blocks",
+      "title": "業務模組元件/個人檔案(Profile)/View/ProfileSection",
+      "name": "連續區塊：第二個起加分隔線（#1009 Q8）",
+      "importPath": "./src/components/profile/view/ProfileSection.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-view-profilesection--consecutive-blocks&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--front-face",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "Front Face",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--front-face&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--front-face-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "正面（390px）",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--front-face-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--back-face",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "Back Face",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--back-face&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--with-intro",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "With Intro",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--with-intro&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--many-skills",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "技能很多，只放一列，其餘以 +N 表示",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--many-skills&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--many-skills-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "技能很多（390px）",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--many-skills-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--long-skill-tag",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "單一標籤太長，以省略號收尾並保留 +N",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--long-skill-tag&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--long-skill-tag-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "單一標籤太長（390px）",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--long-skill-tag-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--minimal-name-only",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "資料很少（只有姓名）",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--minimal-name-only&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--minimal-name-only-mobile-390",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "資料很少（390px）",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--minimal-name-only-mobile-390&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--with-about-location-years",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "有自介、地區與年資（無技能）",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--with-about-location-years&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--only-location",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "只填地區",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--only-location&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--only-years",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "只填年資",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--only-years&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--long-name",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "Long Name",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--long-name&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-menteewelcomeflipcard--long-content-truncated",
+      "title": "業務模組元件/個人檔案(Profile)/MenteeWelcomeFlipCard",
+      "name": "長內容截斷（固定 490 高）",
+      "importPath": "./src/components/profile/welcome-card/MenteeWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-menteewelcomeflipcard--long-content-truncated&viewMode=story"
+    },
+    {
       "id": "業務模組元件-個人檔案-profile-mentorwelcomeflipcard--front-face",
       "title": "業務模組元件/個人檔案(Profile)/MentorWelcomeFlipCard",
       "name": "Front Face",
@@ -2809,6 +3775,62 @@
       "name": "Back Face",
       "importPath": "./src/components/profile/welcome-card/MentorWelcomeFlipCard.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorwelcomeflipcard--back-face&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentorwelcomeflipcard--with-intro",
+      "title": "業務模組元件/個人檔案(Profile)/MentorWelcomeFlipCard",
+      "name": "With Intro",
+      "importPath": "./src/components/profile/welcome-card/MentorWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorwelcomeflipcard--with-intro&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentorwelcomeflipcard--without-edit-action",
+      "title": "業務模組元件/個人檔案(Profile)/MentorWelcomeFlipCard",
+      "name": "Without Edit Action",
+      "importPath": "./src/components/profile/welcome-card/MentorWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorwelcomeflipcard--without-edit-action&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-mentorwelcomeflipcard--long-content-truncated",
+      "title": "業務模組元件/個人檔案(Profile)/MentorWelcomeFlipCard",
+      "name": "長內容截斷（固定 490 高）",
+      "importPath": "./src/components/profile/welcome-card/MentorWelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-mentorwelcomeflipcard--long-content-truncated&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-welcomeflipcard--mentor-front",
+      "title": "業務模組元件/個人檔案(Profile)/WelcomeFlipCard",
+      "name": "Mentor Front",
+      "importPath": "./src/components/profile/welcome-card/WelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-welcomeflipcard--mentor-front&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-welcomeflipcard--mentor-back",
+      "title": "業務模組元件/個人檔案(Profile)/WelcomeFlipCard",
+      "name": "Mentor Back",
+      "importPath": "./src/components/profile/welcome-card/WelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-welcomeflipcard--mentor-back&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-welcomeflipcard--mentee-front",
+      "title": "業務模組元件/個人檔案(Profile)/WelcomeFlipCard",
+      "name": "Mentee Front",
+      "importPath": "./src/components/profile/welcome-card/WelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-welcomeflipcard--mentee-front&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-welcomeflipcard--mentee-back",
+      "title": "業務模組元件/個人檔案(Profile)/WelcomeFlipCard",
+      "name": "Mentee Back",
+      "importPath": "./src/components/profile/welcome-card/WelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-welcomeflipcard--mentee-back&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-welcomeflipcard--intro-animation",
+      "title": "業務模組元件/個人檔案(Profile)/WelcomeFlipCard",
+      "name": "Intro Animation",
+      "importPath": "./src/components/profile/welcome-card/WelcomeFlipCard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-welcomeflipcard--intro-animation&viewMode=story"
     },
     {
       "id": "業務模組元件-預約系統-reservation-acceptreservationdialog--default",
@@ -2839,6 +3861,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%B3%BB%E7%B5%B1-reservation-acceptreservationdialog--medium-button-size&viewMode=story"
     },
     {
+      "id": "業務模組元件-預約系統-reservation-acceptreservationdialog--decision-failed-stays-open",
+      "title": "業務模組元件/預約系統(Reservation)/AcceptReservationDialog",
+      "name": "Decision Failed Stays Open",
+      "importPath": "./src/components/reservation/AcceptReservationDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%B3%BB%E7%B5%B1-reservation-acceptreservationdialog--decision-failed-stays-open&viewMode=story"
+    },
+    {
       "id": "業務模組元件-預約管理-reservation-cancelreservationdialog--default",
       "title": "業務模組元件/預約管理(Reservation)/CancelReservationDialog",
       "name": "Default",
@@ -2858,6 +3887,13 @@
       "name": "Disabled",
       "importPath": "./src/components/reservation/CancelReservationDialog.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-cancelreservationdialog--disabled&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-cancelreservationdialog--decision-failed-stays-open",
+      "title": "業務模組元件/預約管理(Reservation)/CancelReservationDialog",
+      "name": "Decision Failed Stays Open",
+      "importPath": "./src/components/reservation/CancelReservationDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-cancelreservationdialog--decision-failed-stays-open&viewMode=story"
     },
     {
       "id": "業務模組元件-預約管理-reservation-feedbackstarrating--default-full-score",
@@ -3026,6 +4062,13 @@
       "name": "Disabled",
       "importPath": "./src/components/reservation/RejectReservationDialog.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-rejectreservationdialog--disabled&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-rejectreservationdialog--decision-failed-stays-open",
+      "title": "業務模組元件/預約管理(Reservation)/RejectReservationDialog",
+      "name": "Decision Failed Stays Open",
+      "importPath": "./src/components/reservation/RejectReservationDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-rejectreservationdialog--decision-failed-stays-open&viewMode=story"
     },
     {
       "id": "業務模組元件-預約管理-reservation-replymessagefield--collapsed",
@@ -3236,6 +4279,20 @@
       "name": "Empty State",
       "importPath": "./src/components/reservation/ReservationDashboard.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationdashboard--empty-state&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-reservationdashboard--load-error-state",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationDashboard",
+      "name": "Load Error State",
+      "importPath": "./src/components/reservation/ReservationDashboard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationdashboard--load-error-state&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-reservationdashboard--load-more-error-state",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationDashboard",
+      "name": "Load More Error State",
+      "importPath": "./src/components/reservation/ReservationDashboard.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationdashboard--load-more-error-state&viewMode=story"
     },
     {
       "id": "業務模組元件-預約管理-reservation-reservationdashboard--loading-state",
@@ -3462,6 +4519,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationlist--empty-history-mentor&viewMode=story"
     },
     {
+      "id": "業務模組元件-預約管理-reservation-reservationlist--load-more-error",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationList",
+      "name": "Load More Error",
+      "importPath": "./src/components/reservation/ReservationList.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationlist--load-more-error&viewMode=story"
+    },
+    {
       "id": "業務模組元件-預約管理-reservation-reservationlist--loading-state",
       "title": "業務模組元件/預約管理(Reservation)/ReservationList",
       "name": "Loading State",
@@ -3539,6 +4603,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationlist--pre-projected-history-list&viewMode=story"
     },
     {
+      "id": "業務模組元件-預約管理-reservation-reservationloaderror--default",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationLoadError",
+      "name": "Default",
+      "importPath": "./src/components/reservation/ReservationLoadError.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationloaderror--default&viewMode=story"
+    },
+    {
       "id": "業務模組元件-預約管理-reservation-reservationmessagepreview--card-variant-with-both-messages",
       "title": "業務模組元件/預約管理(Reservation)/ReservationMessagePreview",
       "name": "Card Variant With Both Messages",
@@ -3572,6 +4643,41 @@
       "name": "Pre Projected Cancelled With Reason",
       "importPath": "./src/components/reservation/ReservationMessagePreview.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationmessagepreview--pre-projected-cancelled-with-reason&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-reservationreasondialog--reject",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationReasonDialog",
+      "name": "Reject",
+      "importPath": "./src/components/reservation/ReservationReasonDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationreasondialog--reject&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-reservationreasondialog--cancel",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationReasonDialog",
+      "name": "Cancel",
+      "importPath": "./src/components/reservation/ReservationReasonDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationreasondialog--cancel&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-reservationreasondialog--submitting",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationReasonDialog",
+      "name": "Submitting",
+      "importPath": "./src/components/reservation/ReservationReasonDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationreasondialog--submitting&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-reservationreasondialog--decision-failed-stays-open",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationReasonDialog",
+      "name": "Decision Failed Stays Open",
+      "importPath": "./src/components/reservation/ReservationReasonDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationreasondialog--decision-failed-stays-open&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-reservationreasondialog--disabled",
+      "title": "業務模組元件/預約管理(Reservation)/ReservationReasonDialog",
+      "name": "Disabled",
+      "importPath": "./src/components/reservation/ReservationReasonDialog.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-reservationreasondialog--disabled&viewMode=story"
     },
     {
       "id": "業務模組元件-預約管理-reservation-reservationstatusbadge--pending",
@@ -3637,6 +4743,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-meetingfeedbackheader--single-mentor-confirm-session&viewMode=story"
     },
     {
+      "id": "業務模組元件-預約管理-reservation-meetingfeedbackheader--single-mentee-edit-mode",
+      "title": "業務模組元件/預約管理(Reservation)/MeetingFeedbackHeader",
+      "name": "Single Mentee Edit Mode",
+      "importPath": "./src/components/reservation/meeting-feedback/MeetingFeedbackHeader.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-meetingfeedbackheader--single-mentee-edit-mode&viewMode=story"
+    },
+    {
       "id": "業務模組元件-預約管理-reservation-meetingfeedbackheader--multi-session-queue-middle-card",
       "title": "業務模組元件/預約管理(Reservation)/MeetingFeedbackHeader",
       "name": "Multi Session Queue Middle Card",
@@ -3677,6 +4790,13 @@
       "name": "Edit Mode Rating",
       "importPath": "./src/components/reservation/meeting-feedback/MeetingFeedbackSteps.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-meetingfeedbacksteps--edit-mode-rating&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-預約管理-reservation-meetingfeedbacksteps--step-2-rating-submitting",
+      "title": "業務模組元件/預約管理(Reservation)/MeetingFeedbackSteps",
+      "name": "Step 2 Rating Submitting",
+      "importPath": "./src/components/reservation/meeting-feedback/MeetingFeedbackSteps.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E9%A0%90%E7%B4%84%E7%AE%A1%E7%90%86-reservation-meetingfeedbacksteps--step-2-rating-submitting&viewMode=story"
     },
     {
       "id": "業務模組元件-預約管理-reservation-meetingfeedbacksteps--step-2-not-happened",
@@ -3754,6 +4874,34 @@
       "name": "Compact Option A",
       "importPath": "./src/components/ui/avatar-upload.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-avatarupload--compact-option-a&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-avatarupload--compact-with-error",
+      "title": "基礎/原子元件/AvatarUpload",
+      "name": "Compact With Error",
+      "importPath": "./src/components/ui/avatar-upload.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-avatarupload--compact-with-error&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-avatarupload--onboarding-compact",
+      "title": "基礎/原子元件/AvatarUpload",
+      "name": "新手引導外觀（桌機 88px）",
+      "importPath": "./src/components/ui/avatar-upload.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-avatarupload--onboarding-compact&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-avatarupload--onboarding-compact-mobile-390",
+      "title": "基礎/原子元件/AvatarUpload",
+      "name": "新手引導外觀（手機 390px，64px）",
+      "importPath": "./src/components/ui/avatar-upload.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-avatarupload--onboarding-compact-mobile-390&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-avatarupload--onboarding-compact-with-error",
+      "title": "基礎/原子元件/AvatarUpload",
+      "name": "新手引導外觀（紅色外圈）",
+      "importPath": "./src/components/ui/avatar-upload.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-avatarupload--onboarding-compact-with-error&viewMode=story"
     },
     {
       "id": "基礎-原子元件-avatar--with-image",
@@ -3840,6 +4988,27 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-button--with-icon&viewMode=story"
     },
     {
+      "id": "基礎-原子元件-button--primary-states",
+      "title": "基礎/原子元件/Button",
+      "name": "Primary States",
+      "importPath": "./src/components/ui/button.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-button--primary-states&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-button--primary-focus-on-grey-surface",
+      "title": "基礎/原子元件/Button",
+      "name": "Primary Focus On Grey Surface",
+      "importPath": "./src/components/ui/button.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-button--primary-focus-on-grey-surface&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-button--variant-focus-rings",
+      "title": "基礎/原子元件/Button",
+      "name": "Variant Focus Rings",
+      "importPath": "./src/components/ui/button.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-button--variant-focus-rings&viewMode=story"
+    },
+    {
       "id": "基礎-原子元件-calendar--default",
       "title": "基礎/原子元件/Calendar",
       "name": "Default",
@@ -3852,6 +5021,13 @@
       "name": "Profile Variant",
       "importPath": "./src/components/ui/calendar.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-calendar--profile-variant&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-calendar--today-mark",
+      "title": "基礎/原子元件/Calendar",
+      "name": "今天標記：正圓、已選今天時只剩選取圓（#1011）",
+      "importPath": "./src/components/ui/calendar.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-calendar--today-mark&viewMode=story"
     },
     {
       "id": "基礎-原子元件-card--default",
@@ -3882,6 +5058,27 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-categorymultiselect--default&viewMode=story"
     },
     {
+      "id": "基礎-原子元件-categorymultiselect--default-expanded-no-footer",
+      "title": "基礎/原子元件/CategoryMultiSelect",
+      "name": "分組預設展開、無底部計數（defaultExpanded，#1021）",
+      "importPath": "./src/components/ui/category-multi-select.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-categorymultiselect--default-expanded-no-footer&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-categorymultiselect--compact-density",
+      "title": "基礎/原子元件/CategoryMultiSelect",
+      "name": "密度 compact：搜尋框 40px（#1021）",
+      "importPath": "./src/components/ui/category-multi-select.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-categorymultiselect--compact-density&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-categorymultiselect--touch-density",
+      "title": "基礎/原子元件/CategoryMultiSelect",
+      "name": "密度 touch：搜尋框與列高 44px（#1021）",
+      "importPath": "./src/components/ui/category-multi-select.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-categorymultiselect--touch-density&viewMode=story"
+    },
+    {
       "id": "基礎-原子元件-categorymultiselect--flat-list",
       "title": "基礎/原子元件/CategoryMultiSelect",
       "name": "Flat List",
@@ -3901,6 +5098,13 @@
       "name": "Disabled",
       "importPath": "./src/components/ui/checkbox.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-checkbox--disabled&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-checkbox--checked-focus",
+      "title": "基礎/原子元件/Checkbox",
+      "name": "Checked Focus",
+      "importPath": "./src/components/ui/checkbox.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-checkbox--checked-focus&viewMode=story"
     },
     {
       "id": "基礎-原子元件-command--default",
@@ -3931,6 +5135,55 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--single-select-direction&viewMode=story"
     },
     {
+      "id": "ui-compactcategorypicker--editor-variant",
+      "title": "UI/CompactCategoryPicker",
+      "name": "編輯頁樣式（editor）",
+      "importPath": "./src/components/ui/compact-category-picker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--editor-variant&viewMode=story"
+    },
+    {
+      "id": "ui-compactcategorypicker--dialog-presentation",
+      "title": "UI/CompactCategoryPicker",
+      "name": "對話框選擇器（dialog，新手引導）",
+      "importPath": "./src/components/ui/compact-category-picker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--dialog-presentation&viewMode=story"
+    },
+    {
+      "id": "ui-compactcategorypicker--dialog-presentation-mobile-390",
+      "title": "UI/CompactCategoryPicker",
+      "name": "對話框選擇器（手機 390px）",
+      "importPath": "./src/components/ui/compact-category-picker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--dialog-presentation-mobile-390&viewMode=story"
+    },
+    {
+      "id": "ui-compactcategorypicker--dialog-limit-reached",
+      "title": "UI/CompactCategoryPicker",
+      "name": "對話框選擇器（已達上限）",
+      "importPath": "./src/components/ui/compact-category-picker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--dialog-limit-reached&viewMode=story"
+    },
+    {
+      "id": "ui-compactcategorypicker--onboarding-variant",
+      "title": "UI/CompactCategoryPicker",
+      "name": "新手引導樣式（onboarding）",
+      "importPath": "./src/components/ui/compact-category-picker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--onboarding-variant&viewMode=story"
+    },
+    {
+      "id": "ui-compactcategorypicker--mentor-onboarding-variant",
+      "title": "UI/CompactCategoryPicker",
+      "name": "導師新手引導下拉（mentor-onboarding）",
+      "importPath": "./src/components/ui/compact-category-picker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--mentor-onboarding-variant&viewMode=story"
+    },
+    {
+      "id": "ui-compactcategorypicker--mentor-onboarding-variant-mobile-390",
+      "title": "UI/CompactCategoryPicker",
+      "name": "導師新手引導底部面板（手機 390px）",
+      "importPath": "./src/components/ui/compact-category-picker.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=ui-compactcategorypicker--mentor-onboarding-variant-mobile-390&viewMode=story"
+    },
+    {
       "id": "基礎-原子元件-dialog--default",
       "title": "基礎/原子元件/Dialog",
       "name": "Default",
@@ -3959,6 +5212,48 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-form--default&viewMode=story"
     },
     {
+      "id": "基礎-原子元件-inlinecategorychecklist--prototype",
+      "title": "基礎/原子元件/InlineCategoryChecklist",
+      "name": "原型資料（2 組 10 個）",
+      "importPath": "./src/components/ui/inline-category-checklist.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-inlinecategorychecklist--prototype&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-inlinecategorychecklist--full-catalog",
+      "title": "基礎/原子元件/InlineCategoryChecklist",
+      "name": "正式資料量（6 組 40 個，清單內捲動）",
+      "importPath": "./src/components/ui/inline-category-checklist.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-inlinecategorychecklist--full-catalog&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-inlinecategorychecklist--limit-reached",
+      "title": "基礎/原子元件/InlineCategoryChecklist",
+      "name": "已選滿 10 個：未勾的鎖住，已勾的可取消",
+      "importPath": "./src/components/ui/inline-category-checklist.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-inlinecategorychecklist--limit-reached&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-inlinecategorychecklist--invalid",
+      "title": "基礎/原子元件/InlineCategoryChecklist",
+      "name": "必填錯誤（aria-invalid）",
+      "importPath": "./src/components/ui/inline-category-checklist.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-inlinecategorychecklist--invalid&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-inlinecategorychecklist--mobile",
+      "title": "基礎/原子元件/InlineCategoryChecklist",
+      "name": "手機 390px（單欄）",
+      "importPath": "./src/components/ui/inline-category-checklist.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-inlinecategorychecklist--mobile&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-inlinecategorychecklist--empty",
+      "title": "基礎/原子元件/InlineCategoryChecklist",
+      "name": "沒有可選項目",
+      "importPath": "./src/components/ui/inline-category-checklist.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-inlinecategorychecklist--empty&viewMode=story"
+    },
+    {
       "id": "基礎-原子元件-input--default",
       "title": "基礎/原子元件/Input",
       "name": "Default",
@@ -3978,6 +5273,13 @@
       "name": "Special States",
       "importPath": "./src/components/ui/input.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-input--special-states&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-input--field-spec",
+      "title": "基礎/原子元件/Input",
+      "name": "Field Spec",
+      "importPath": "./src/components/ui/input.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-input--field-spec&viewMode=story"
     },
     {
       "id": "基礎-原子元件-label--default",
@@ -4022,6 +5324,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-searchbar--default&viewMode=story"
     },
     {
+      "id": "基礎-原子元件-searchbar--slow-search",
+      "title": "基礎/原子元件/SearchBar",
+      "name": "Slow Search",
+      "importPath": "./src/components/ui/search-bar.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-searchbar--slow-search&viewMode=story"
+    },
+    {
       "id": "基礎-原子元件-searchableselect--default",
       "title": "基礎/原子元件/SearchableSelect",
       "name": "預設（依視窗寬度切換 popover / 底部面板）",
@@ -4048,6 +5357,27 @@
       "name": "Disabled",
       "importPath": "./src/components/ui/select.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-select--disabled&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-select--invalid",
+      "title": "基礎/原子元件/Select",
+      "name": "Invalid",
+      "importPath": "./src/components/ui/select.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-select--invalid&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-select--field-spec",
+      "title": "基礎/原子元件/Select",
+      "name": "Field Spec",
+      "importPath": "./src/components/ui/select.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-select--field-spec&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-select--placeholder-vs-value",
+      "title": "基礎/原子元件/Select",
+      "name": "Placeholder Vs Value",
+      "importPath": "./src/components/ui/select.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-select--placeholder-vs-value&viewMode=story"
     },
     {
       "id": "基礎-原子元件-sheet--default",
@@ -4120,6 +5450,13 @@
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-textarea--disabled&viewMode=story"
     },
     {
+      "id": "基礎-原子元件-textarea--field-spec",
+      "title": "基礎/原子元件/Textarea",
+      "name": "Field Spec",
+      "importPath": "./src/components/ui/textarea.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-textarea--field-spec&viewMode=story"
+    },
+    {
       "id": "基礎-原子元件-toast--default",
       "title": "基礎/原子元件/Toast",
       "name": "Default",
@@ -4153,6 +5490,13 @@
       "name": "Click To Pin",
       "importPath": "./src/components/ui/tooltip.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-tooltip--click-to-pin&viewMode=story"
+    },
+    {
+      "id": "基礎-原子元件-tooltip--keyboard-tab-through",
+      "title": "基礎/原子元件/Tooltip",
+      "name": "Keyboard Tab Through",
+      "importPath": "./src/components/ui/tooltip.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E-%E5%8E%9F%E5%AD%90%E5%85%83%E4%BB%B6-tooltip--keyboard-tab-through&viewMode=story"
     }
   ]
 }

@@ -38,6 +38,38 @@ async function main() {
   const manifestJson = await readJsonIfExists(path.join(pubDir, 'hub-manifest.json'), { screens: [] });
   const sbBaselineJson = await readJsonIfExists(path.join(pubDir, 'storybook-baseline.json'), { totalStories: 0 });
 
+  // A versioned export includes the resolved registries (including host adapters,
+  // aliases and product interactions). The legacy VM below loads only a subset.
+  // Validate that export instead of replacing it with a partial catalog on deploy.
+  if (manifestJson.revision && manifestJson.productReleases && manifestJson.summary) {
+    const kbPath = path.join(pubDir, 'design-hub-kb.json');
+    const catalog = JSON.parse(await fs.readFile(kbPath, 'utf8'));
+    const screens = new Map(catalog.screens.map(s => [s.id, s]));
+    const components = new Map(catalog.components.map(c => [c.id, c]));
+    const valid = catalog.revision === manifestJson.revision &&
+      screens.size === catalog.screens.length && screens.size === manifestJson.summary.totalScreens &&
+      components.size === catalog.components.length && components.size === manifestJson.summary.totalComponents &&
+      manifestJson.screens.length === screens.size &&
+      new Set(manifestJson.screens.map(s => s.hubScreenId || s.id)).size === screens.size &&
+      manifestJson.screens.every(s => {
+        // Legacy manifest IDs (chat-654, mentor-card-737) retain their public URLs.
+        const page = screens.get(s.hubScreenId || s.id);
+        return page && page.scenarios.length === s.scenarios.length &&
+          s.scenarios.every(scene => page.scenarios.some(t => t.key === scene.key)) &&
+          page.components.every(id => components.get(id)?.screens.includes(page.id));
+      }) && catalog.components.every(c => c.screens.every(id => screens.get(id)?.components.includes(c.id)));
+    if (!valid) throw new Error('The versioned manifest and exported Design Hub KB do not match');
+    const { totalStories, stories, syncedAt } = sbBaselineJson;
+    if (!totalStories || totalStories !== stories?.length || !syncedAt) throw new Error('Missing Storybook baseline');
+    // Only the current Storybook count and sync time change between design releases.
+    // Keep the reviewed component mappings, release and mapping date intact.
+    catalog.storybookSyncedAt = syncedAt;
+    catalog.summary.totalStorybookStories = totalStories;
+    await fs.writeFile(kbPath, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+    console.log('Verified Design Hub', catalog.revision, screens.size, 'screens,', components.size, 'components,', totalStories, 'stories');
+    return;
+  }
+
   const sandbox = {
     window: {
       HUB_DATA: { tickets: [], screens: [], components: [] },

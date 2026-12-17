@@ -1,5 +1,18 @@
 (()=>{
  const post=(type,payload={})=>parent.postMessage({channel:'xt-hub',type,...payload},location.origin);
+ // booking49: a contact entered from the product must leave the chat fixture on Back.
+ const incoming=new URLSearchParams(location.search);
+ const booking=incoming.get('reservation'),role=incoming.get('memberRole');
+ if(booking&&incoming.get('person')&&((role==='mentor'&&incoming.get('scene')==='booking-mentor-contact')||
+     (role==='mentee'&&['conversation','new','list'].includes(incoming.get('scene'))))){
+   const tab=booking==='p1'?'pending':/^(h[1-4]|h-paid|auto-free)$/.test(booking)?'history':/^u[12]$/.test(booking)?'upcoming':null;
+   if(tab)window.addEventListener('popstate',event=>{
+     const state=event.state;
+     if(state?.chatRun!==incoming.get('run')||!['profile','bookings'].includes(state?.route?.view))return;
+     const mentor=role==='mentor';
+     post('navigate',{screen:mentor?'mentor-bookings':'mentee-reservations',scenario:mentor?'bookings-'+tab:tab==='upcoming'?'default':tab,role});
+   });
+ }
  const defs=[['reservation','.booking-card'],['chat-files','.sent-file'],['chat-composer','.composer-area'],['chat-list','.conversation-list'],['chat-thread','.chat-room']];
  let inspect=false,selection=null;
  const box=document.createElement('div');box.setAttribute('aria-hidden','true');Object.assign(box.style,{position:'fixed',pointerEvents:'none',border:'2px solid #007aff',borderRadius:'4px',zIndex:2147483647,display:'none'});document.body.append(box);

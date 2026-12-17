@@ -1,0 +1,101 @@
+/* #1010, #984: product frames only. Native review pages, identity and the
+   mentor center have separate stylesheets. Keep their component variants,
+   loading/disabled rules, icon spacing and high-contrast tokens intact. */
+:is(html, #root, #xt742) :is(
+  .auth-form .field input,
+  .login-page form :is(input[type=email],.password-field > input),
+  form :is(input,textarea).border-background-border.rounded-md,
+  :is(.fr-plan-editor,.xc-field,.xc-bank-settings,.p2-contribution-checkout,.p2-support-dialog,.p2-message-field) :is(input,textarea),
+  .fr-plan-editor :is(.xm-field-control,.fr-questionnaire-trigger)[role=combobox],
+  .feedback-dialog textarea.form-textarea, .xt730-dialog textarea,
+  .p3-field :is(input,textarea)
+):not(
+  input[type]:not([type=text],[type=email],[type=password],[type=tel],[type=url],[type=number],
+    :where(.p3-modal input[type=date][aria-label="里程碑日期"])),
+  [cmdk-input],[data-category-search],[aria-hidden=true],input[role=combobox],
+  .mp-name-editor *, .xt-field-control *, .xc-booking-form *,
+  .p2-search-bar *, .pool-search *, .search-wrap *, [role=search] *,
+  .fr-switch *, .p2-custom-amount, .composer *, .xt-member-card *
+) {
+  box-sizing: border-box;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  &:not(textarea) {
+    height: 44px;
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  @media (max-width:767px) {
+    font-size: 16px;
+    line-height: 24px;
+    &:not(textarea) { height: 48px; min-height: 48px; }
+  }
+  @media (prefers-contrast:no-preference) and (forced-colors:none) {
+    &:not(:disabled,[aria-disabled=true],[readonly],[aria-invalid=true],.border-status-error-default,.is-invalid,:user-invalid) {
+      border-color: #76808f;
+      color: #474d57;
+      &[data-placeholder], &::placeholder { color: #76808f; font-size: inherit; }
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ds-focus,#1a7a7a);
+    outline-offset: 2px;
+    box-shadow: none;
+    @media (forced-colors:active) { outline-color: Highlight; }
+  }
+}
+
+/* Only confirmed solid actions. Leave sizing to Button (44/14, large 48/15)
+   and each frame's own variant. Never match a calendar, slot, neutral
+   cancel, Google, ghost/link, custom hero or a SearchBar submit control. */
+:is(html, #root, #xt742, #xt-mentor-profile) :is(
+  .auth-form .btn.btn-primary,
+  form button.inline-flex.bg-brand-500:is(.h-10,.h-11,.h-12),
+  :is(.mp-edit-actions,.xc-plan-card,.xc-booking-submit,.xc-checkout-submit,.fr-form-actions,.xc-bank-edit-footer) > button.xm-action[data-xm-action=default],
+  .booking-actions button.primary-button:not(.danger-button)
+):not([aria-pressed],[aria-selected],[role=checkbox],[role=radio],[role=switch],[role=combobox],
+       [role=tab],[data-day],[role=grid] *, .xc-slot-list *, .xc-calendar-grid *, .rdp-root *,
+       [role=search] *, .p2-search-bar *, .pool-search *, .xt-member-card *, .google-action) {
+  border-radius: var(--ds-action-radius,16px);
+  &:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-loading=true]) {
+    color: var(--ds-action-primary-fg,#fff);
+    &:not(:hover,:active) { background-color: var(--ds-action-primary-bg,#2dc4bf); }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ds-focus,#1a7a7a);
+    outline-offset: 2px;
+    box-shadow: none;
+    @media (forced-colors:active) { outline-color: Highlight; }
+  }
+}
+
+/* Profile sizes already follow the editor spec. The frozen Tailwind ring
+   otherwise paints a second focus halo underneath the editor outline. */
+#xt742 .mentor-editor .xt-field-control :is(input,textarea).border-background-border:not(
+  [cmdk-input],[data-category-search],.xt-social-fields *,[type=url]
+) {
+  &:focus-visible { box-shadow: none; }
+  &[aria-invalid=true] { border-color: var(--ds-danger,#ee3911); }
+}
+/* The authentication input type selector otherwise outranks its error rule. */
+html .auth-form .field input[aria-invalid=true]:not([type=checkbox],[type=radio],[type=file],[type=hidden]) {
+  border-color: var(--ds-danger,#ee3911);
+}
+
+/* Two 154px time ranges need room for padding, borders and the grid gap. */
+@container (width < 360px) {
+  #xt742 .xc-booking-form .xc-slot-panel > .xc-slot-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Only Toast surfaces override the embedded clients' generic card radius. */
+:is(.xt-toast,.xt730-toast,.app-toast,.f753-toast,.p3-toast) {
+  border-radius: 6px !important;
+}
+
+/* The full-width auth submit is explicitly large in auth.css. Keep the
+   stepper, role and member actions on their dedicated mobile sizing. */
+@media (max-width: 767.98px) {
+  #main .auth-form .btn-primary.btn-block { font-size: var(--ds-action-font-size-lg); }
+  .login-page .password-field .icon-button { top: 50%; translate: 0 -50%; }
+}

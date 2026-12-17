@@ -1,0 +1,12 @@
+#inspector-body .library-scope{display:flex;flex-wrap:wrap;gap:3px;padding:4px;margin-bottom:12px}
+#inspector-body .library-scope button{flex:1 0 auto;padding:5px 8px;min-height:32px;white-space:nowrap;font-size:12px}
+#inspector-body .context-component[hidden]{display:none}
+#inspector-body .context-library-links{margin-bottom:12px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--ds-hub-fg-caption);gap:8px}
+#inspector-body .component-name small,#inspector-body h2,.lib-group{overflow-wrap:anywhere}
+.lib-count,.lib-proof p,.lib-group code{font-size:12px;color:var(--ds-hub-fg-secondary);line-height:1.6;margin:0 0 8px}
+.lib-group{border-bottom:1px solid var(--ds-hub-divider);padding:10px 2px;font-size:13px}
+.lib-group summary{cursor:pointer;font-weight:500}
+.lib-group code{display:block;margin-top:8px;font-size:11px}
+.lib-group .inspect-links,.lib-proof .inspect-links{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+.lib-group a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#inspector-body .lib-proof{margin-top:16px;padding-top:14px}

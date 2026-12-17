@@ -1,0 +1,156 @@
+/* Validation is part of its field. Reserve space on initial render; no overlays or clipping. */
+
+/* MentorProfile：姓名已有常駐容器，不能再加一格。 */
+#xt742 #mentor-editor-form .mp-name-editor > #mentor-name-error {
+  min-block-size: calc(max(1.25rem, 20px) + 4px);
+  display: flow-root;
+}
+
+/* FormItem 只選實際帶 FormMessage 的欄位。工作經歷的主要職稱勾選框不在內。 */
+#xt742 #mentor-editor-form :is(
+  .editor-basics > .xt-field > .xt-field-control > .space-y-2,
+  #about > .xt-field-control > .space-y-2,
+  #editor-expertise .xt-field-control > .xt-compact-field,
+  :is(#work_experiences, #educations) .rounded-lg .space-y-2:has(> :is(input, textarea, button[role="combobox"])[id$="-form-item"]),
+  :is(#work_experiences, #educations) > .xt-field > .xt-field-control:not(:has(> .rounded-lg)),
+  #group-links .xt-social-fields > .space-y-2
+),
+#xtmentee .p3-profile .p3-profile-name > .p3-field,
+#xtmentee .p3-profile .p3-editor-layout :is(
+  :is(#basic, #preferences) > .p3-field-grid > .p3-field:has(> .p3-label > .required),
+  #about.p3-form-section:has(> h2 > .required),
+  :is(#experience, #education) .p3-experience-form .p3-field,
+  #links > .p3-field-grid > .p3-field
+),
+#xtmentee .p3-modal .p3-field:has(> [aria-labelledby] > :is(
+  [aria-label="里程碑標題"], [aria-label="里程碑日期"], [aria-label="里程碑說明"],
+  [aria-label="里程碑連結"], [aria-label="行動任務"]
+)),
+#xt742 .xc-checkout .xc-checkout-fields:has(> .xc-consent),
+#xt742 .p2-contribution-checkout .xc-checkout-grid > aside:has(> .p2-consent),
+#xt742 .xc-booking-form > section[data-field-error]:has(> .xc-calendar-slots),
+#xt742 .xc-checkout .xc-form-block > .xc-field:has(> #checkout-email),
+#xt742 .xc-bank-settings > form .xc-field,
+#xt742 .xc-booking-form .xc-questionnaire > .xc-field,
+#xt742 :is(.p2-tip-fields, .p2-support-dialog) .p2-amount-options {
+  &:not(:has(> p:is(.text-status-error-default, .p3-error, .xc-error)))::after {
+    content: "";
+    display: block;
+    min-block-size: calc(var(--xt-validation-lines, 1) * max(1.25rem, 20px) + var(--xt-validation-gap, 4px));
+  }
+}
+
+/* 只重設錯誤段落，不改 label 裡的必填符號。Commerce 的 margin 和行高原有 !important。 */
+#xt742 #mentor-editor-form :is(
+  .mp-name-editor > #mentor-name-error > p.xt-inline-error,
+  .xt-field-control p.text-status-error-default
+),
+#xtmentee .p3-profile :is(.p3-profile-name, .p3-editor-layout) :is(.p3-field, #about) > p.p3-error,
+#xtmentee .p3-modal:has([aria-label="里程碑標題"], [aria-label="行動任務"]) .p3-field > p.p3-error,
+#xt742 :is(
+  .xc-booking-form > section[data-field-error],
+  .xc-booking-form .xc-questionnaire > .xc-field,
+  .xc-checkout .xc-form-block,
+  .xc-checkout .xc-form-block > .xc-field,
+  .xc-checkout .xc-checkout-fields,
+  .p2-contribution-checkout .xc-checkout-grid > aside,
+  .xc-bank-settings > form .xc-field,
+  :is(.p2-tip-fields, .p2-support-dialog) .p2-amount-options
+) > p.xc-error,
+#xt742 .fr-plan-editor .xm-plan-summary > p#plan-error,
+#xt742 .xm-availability-body > p.fr-error[role="alert"] {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: calc(var(--xt-validation-lines, 1) * max(1.25rem, 20px) + var(--xt-validation-gap, 4px));
+  padding-block: var(--xt-validation-gap, 4px) 0;
+  margin: 0 !important;
+  font-size: max(.875rem, 14px);
+  line-height: max(1.25rem, 20px) !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 網址範例比一般必填訊息長。以欄寬而非視窗寬度決定行數，包含 Hub 內嵌窄版。 */
+#xt742 #mentor-editor-form #group-links .xt-social-fields {
+  container: xt-profile-links / inline-size;
+}
+@container xt-profile-links (width < 526px) {
+  #xt742 #mentor-editor-form .xt-social-fields > .space-y-2:has(input:not([name="facebook"])) {
+    --xt-validation-lines: 2;
+  }
+}
+@container xt-profile-links (width < 340px) {
+  #xt742 #mentor-editor-form .xt-social-fields > .space-y-2:has(input:is([name="linkedin"], [name="instagram"], [name="youtube"], [name="twitter"])) {
+    --xt-validation-lines: 3;
+  }
+}
+
+/* 同一列的開始、結束年份各有必填訊息；期間順序錯誤是另一個相鄰段落。 */
+#xt742 #mentor-editor-form :is(#work_experiences, #educations) .rounded-lg > .grid.gap-6 {
+  margin-block-end: calc(max(1.25rem, 20px) + 4px);
+  &:has(+ p.text-status-error-default) { margin-block-end: 0; }
+}
+/* 學員舊版編輯器只在切換成導師時檢查是否至少有一筆經歷。 */
+#xtmentee .p3-profile .p3-editor-layout:has(#basic .p3-label > .required) .p3-experiences > .p3-section-title {
+  margin-block-end: calc(max(1.25rem, 20px) + 4px);
+  &:has(+ p.p3-error) { margin-block-end: 0; }
+  & + p.p3-error { min-block-size: calc(max(1.25rem, 20px) + 4px); margin: 0; font-size: max(.875rem, 14px); line-height: max(1.25rem, 20px); padding-top: 4px; box-sizing: border-box; overflow-wrap: anywhere; }
+}
+
+/* flex / grid 已有欄距。錯誤和預留格使用同一個 gap，不再疊加段落外距。 */
+#xt742 .xc-checkout .xc-form-block > .xc-field:has(> #checkout-email),
+#xt742 .xc-bank-settings > form .xc-field,
+#xt742 .xc-booking-form .xc-questionnaire > .xc-field,
+#xt742 :is(.p2-tip-fields, .p2-support-dialog) .p2-amount-options {
+  --xt-validation-gap: 0px;
+}
+#xt742 .xc-bank-settings > form .xc-field:has(> #bank-code) > .xc-field-hint {
+  display: block;
+}
+#xt742 .xc-bank-settings > form .xc-field:has(> .xc-upload) {
+  --xt-validation-lines: 2;
+}
+#xt742 .xc-booking-form .xc-questionnaire {
+  container: xt-booking-fields / inline-size;
+}
+@container xt-booking-fields (width < 300px) {
+  #xt742 .xc-booking-form .xc-questionnaire > .xc-field:has(> input[type="url"]) {
+    --xt-validation-lines: 2;
+  }
+}
+
+/* 以下錯誤插在兩個現有節點之間。空白只留在前一項，不對整張卡片設固定高度。 */
+#xt742 .xc-checkout .xc-form-block > .xc-payment-options:not(:has(+ p.xc-error)) {
+  padding-block-end: calc(max(1.25rem, 20px) + 4px);
+}
+#xt742 .fr-plan-editor .xm-plan-summary {
+  --xt-validation-lines: 2;
+  & > .fr-switch:not(:has(+ #plan-error)) { margin-block-end: calc(max(2.5rem, 40px) + 4px); }
+}
+#xt742 .xm-availability-body > :is(.xm-date-list, .xm-week-summary):has(+ footer) {
+  padding-block-end: calc(max(1.25rem, 20px) + 4px);
+}
+
+/* 頭像對話框也用在 onboarding，因此必須同時有個人檔案編輯頁。
+   上傳格式錯誤和儲存錯誤出現在不同位置；兩處分別預留，保留所有按鈕。 */
+#xt742:has(#mentor-editor-form) .xt-avatar-dialog > .xt-avatar-editor,
+#xtmentee:has(.p3-profile > .p3-editor-layout) .p3-modal > .xt-avatar-editor {
+  row-gap: 12px;
+  & > .xt-editable-avatar-field:not(:has(> .xt-image-upload-error))::after {
+    content: "";
+    min-block-size: max(2.5rem, 40px);
+  }
+  & > .xt-editable-avatar-field > p.xt-image-upload-error,
+  & > p.xt-avatar-error {
+    margin: 0;
+    min-inline-size: 0;
+    min-block-size: max(1.25rem, 20px);
+    font-size: max(.875rem, 14px);
+    line-height: max(1.25rem, 20px);
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  & > .xt-editable-avatar-field > p.xt-image-upload-error { min-block-size: max(2.5rem, 40px); }
+  & > .avatar-choices:not(:has(+ p.xt-avatar-error)) { margin-block-end: calc(12px + max(1.25rem, 20px)); }
+}

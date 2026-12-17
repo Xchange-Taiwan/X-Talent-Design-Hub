@@ -1,0 +1,5 @@
+/* Header measurements come from the Hub's guest and member components. */
+#site-header {height:auto}
+.xt-skip {z-index:60;position:fixed}
+.hp-account-pop {position:absolute;right:24px;top:var(--shell-height);width:min(264px,90vw);padding:16px;border:1px solid #e2e4e8;border-radius:12px;background:white;box-shadow:0 8px 24px #141a2826;z-index:40}
+.hp-account-pop strong,.hp-account-pop p {display:block;margin:0;padding:8px;font-size:14px}

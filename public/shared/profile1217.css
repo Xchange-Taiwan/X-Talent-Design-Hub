@@ -1,0 +1,17 @@
+/* Hub-only interactions reuse the independent profile and booking layout. */
+#xt742 .fr-review,#xt742 .fr-review-shortcuts,#xt742 .fr-review-note:not(.fr-audit .fr-review-note){display:none}
+#xt742 .xt-device-stage{margin:0;padding:0}#xt742 .xt-device-stage .xt-device-surface{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none}
+#xt742 .xt-device-stage .xt-device-surface .xt-product{height:100dvh;max-height:none}
+
+#xt742 .xc-plan-rail .xc-plan-card > button.xm-action{padding-block:var(--ds-space-2)}
+
+/* Public profile only: align with the v103 slot panel's own 292px threshold.
+   The shared 360px fallback still applies outside this profile and in narrow panels. */
+@container (width > 292px) {
+  #xt742 .xc-booking-form .xc-slot-panel > .xc-slot-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#xt742 .xc-booking-form .xc-booking-submit > button.xm-action {
+  padding: var(--ds-space-2) var(--ds-space-8);
+}

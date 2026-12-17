@@ -1,0 +1,12 @@
+/* Released navigation, with fixture-specific notification state. */
+.hub-account-host, xt-guest-header { display:block; width:100%; min-width:0; box-sizing:border-box; }
+.hub-account-host .identity-header,xt-guest-header .identity-header,.xt-chrome-slot .identity-header{width:100%;}
+.xt-chrome-slot{display:contents}
+.hub-account-host .identity-header .fr-message-entry{position:relative}
+.hub-account-host .fr-message-entry[data-count]::after{content:attr(data-count);position:absolute;top:-5px;right:-8px;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;border-radius:99px;background:#c43e48;color:white;font:600 10px/16px system-ui}
+.site-header.hub-chat-header{height:70px;min-height:70px;padding:0;position:relative;z-index:50;border:0}
+.hub-chat-header .hub-chat-account{height:70px;}
+.hub-account-host .identity-header button,xt-guest-header .identity-header button{cursor:pointer}
+.hub-account-host .identity-header a,xt-guest-header .identity-header a {text-decoration:none}
+body .identity-menu.xm-account-menu button{cursor:pointer;background:transparent;border:0}body .identity-menu.xm-account-menu a{text-decoration:none}
+body .identity-menu.xm-account-menu .identity-options button{border:revert-layer}

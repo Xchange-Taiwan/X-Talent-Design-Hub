@@ -1,0 +1,56 @@
+@import './design-system.css?v=8e877c3b9548';
+
+/* Hub guest controls are shared by native headers, auth pages and the guest mobile menu. */
+:is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--ds-action-height);
+  min-height: var(--ds-action-height);
+  min-width: var(--ds-action-min-width);
+  padding: 0 var(--ds-action-padding-x);
+  border: 1px solid transparent;
+  border-radius: var(--ds-action-radius);
+  background: var(--ds-action-primary-bg);
+  color: var(--ds-action-primary-fg);
+  font-family: inherit;
+  font-size: var(--ds-action-font-size);
+  font-weight: var(--ds-action-font-weight);
+  line-height: var(--ds-action-line-height);
+  letter-spacing: 0;
+  box-shadow: none;
+  text-shadow: var(--ds-action-primary-text-shadow);
+  text-decoration: none;
+  white-space: nowrap;
+}
+:is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action.header-outline {
+  border-color: var(--ds-action-outline-border);
+  background: var(--ds-surface);
+  color: var(--ds-action-outline-fg);
+  text-shadow: none;
+}
+:is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action.header-outline:hover {
+  background: var(--ds-brand-subtle);
+}
+:is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action.header-outline:active {
+  background: var(--ds-brand-weak);
+}
+:is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action.header-primary:hover {
+  background: var(--ds-action-primary-hover);
+  color: var(--ds-action-primary-fg);
+}
+:is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action.header-primary:active {
+  background: var(--ds-action-primary-active);
+  color: var(--ds-action-primary-fg);
+}
+:is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 400px) {
+  :is(#xt742, #xtmentee, #xt-home709, .site-bar) .xt-guest-action {
+    min-width: 56px;
+    padding-inline: var(--ds-space-3);
+  }
+}

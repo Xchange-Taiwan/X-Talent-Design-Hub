@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Talent 新手引導</title><script>
+const query=new URLSearchParams(location.search);
+const mentee=query.get('role')==='mentee';
+const base=mentee?'/mentee/':'/identity/';
+const next=new URL(base+'onboarding/',location.origin);
+if(query.get('view')==='complete'&&!mentee){
+  next.pathname=base;
+  next.searchParams.set('scene',query.get('face')==='back'?'card-back':'welcome');
+  if(!query.has('preview')&&!query.has('face'))next.searchParams.set('onboarding','1');
+}else{
+  next.search=query;
+  if(!next.searchParams.has('view'))next.searchParams.set('view','signup');
+}
+next.searchParams.set('mode','play');
+location.replace(next);
+</script><link rel="stylesheet" data-xt-scroll="block" href="/xt-scroll.css?v=0b3945cdca07"></head><body></body></html>

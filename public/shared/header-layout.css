@@ -1,0 +1,91 @@
+/* Shared geometry for guest navigation and the signed-in account header.
+   Role-specific controls and the identity popover retain their own behavior. */
+:host(xt-guest-header) { display:block; width:100%; min-width:0; container:site-header / inline-size; }
+:where(.guest-bar, #xt742 .identity-header) { box-sizing:border-box; }
+.guest-bar, #xt742 .xt-topbar.identity-header {
+  --bar-height:var(--ds-header-height);
+  --bar-inset:var(--ds-header-inset);
+  --bar-gap:var(--ds-header-gap);
+  --bar-logo:var(--ds-header-logo-width);
+  display:flex;
+  align-items:center;
+  column-gap:var(--bar-gap);
+  box-sizing:border-box;
+  min-height:var(--bar-height);
+  height:var(--bar-height);
+  padding:0 var(--bar-inset);
+  background:var(--ds-surface);
+  border:0;
+  border-bottom:1px solid var(--ds-border);
+  color:var(--ds-fg);
+  font-family:var(--ds-header-font);
+}
+.guest-bar { position:relative; }
+.guest-bar *, .guest-bar *::before, .guest-bar *::after { box-sizing:border-box; }
+.guest-bar a { color:inherit; text-decoration:none; }
+.guest-logo, #xt742 .identity-header > a:first-child { display:flex; align-items:center; flex:0 1 var(--bar-logo); min-width:0; }
+.guest-logo img, #xt742 .identity-header > a .xt-logo { display:block; width:var(--bar-logo); max-width:100%; height:auto; }
+.guest-bar > nav, #xt742 .xt-topbar.identity-header > nav {
+  gap:var(--ds-header-nav-gap);
+  font-size:var(--ds-header-nav-font-size);
+  font-weight:400;
+  color:var(--ds-fg);
+  white-space:nowrap;
+}
+.guest-bar > nav { display:flex; align-items:center; }
+.guest-bar > nav a { display:flex; align-items:center; min-height:var(--ds-action-height); }
+.guest-bar > nav a:hover { color:var(--ds-brand-ink); }
+.guest-auth, #xt742 .xt-topbar.identity-header > .fr-header-actions { margin-inline-start:auto; }
+.guest-auth { display:flex; flex:none; align-items:center; gap:var(--ds-space-3); }
+.guest-auth > a {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-width:var(--ds-action-min-width);
+  min-height:var(--ds-action-height);
+  padding:0 var(--ds-action-padding-x);
+  border:1px solid transparent;
+  border-radius:var(--ds-action-radius);
+  font-size:var(--ds-action-font-size);
+  font-weight:var(--ds-action-font-weight);
+  line-height:var(--ds-action-line-height);
+  white-space:nowrap;
+}
+.guest-auth .guest-register { border-color:var(--ds-action-outline-border); background:var(--ds-surface); color:var(--ds-action-outline-fg); }
+.guest-auth .guest-login { background:var(--ds-action-primary-bg); color:var(--ds-action-primary-fg); text-shadow:var(--ds-action-primary-text-shadow); }
+.guest-auth .guest-register:hover { background:var(--ds-brand-subtle); }
+.guest-auth .guest-login:hover { background:var(--ds-action-primary-hover); }
+.guest-auth .guest-login:active { background:var(--ds-action-primary-active); }
+.guest-bar :is(a,button):focus-visible { outline:2px solid var(--ds-focus); outline-offset:2px; }
+.guest-toggle {
+  display:none; flex:none; align-items:center; justify-content:center;
+  width:var(--ds-action-height); height:var(--ds-action-height); padding:0;
+  border:0; border-radius:var(--ds-action-radius); background:transparent; color:inherit; cursor:pointer;
+}
+.guest-toggle:is(:hover,[aria-expanded=true]) { background:var(--ds-surface-hover); }
+@container (max-width:1050px) {
+  .guest-bar, #xt742 .xt-topbar.identity-header { --bar-inset:var(--ds-space-6); --bar-gap:var(--ds-space-6); }
+}
+@container (max-width:850px) {
+  .guest-bar, #xt742 .xt-topbar.identity-header {
+    --bar-height:var(--ds-header-height-compact); --bar-inset:var(--ds-header-inset-compact);
+    --bar-gap:var(--ds-space-2); --bar-logo:var(--ds-header-logo-width-compact);
+  }
+  .guest-toggle { display:flex; margin-inline-start:auto; }
+  .guest-auth { margin-inline-start:0; gap:var(--ds-space-2); }
+  .guest-bar > nav {
+    display:none; position:absolute; top:calc(100% + 4px); right:var(--bar-inset);
+    width:min(248px,calc(100% - 2 * var(--bar-inset))); padding:var(--ds-space-2);
+    border:1px solid var(--ds-border); border-radius:var(--ds-action-radius);
+    background:var(--ds-surface); box-shadow:var(--ds-shadow-popover); z-index:1;
+  }
+  :host([menu-open]) .guest-bar > nav { display:grid; gap:0; }
+  .guest-bar > nav a { padding-inline:var(--ds-space-3); border-radius:var(--ds-radius-control); }
+  .guest-bar > nav a:hover { background:var(--ds-surface-hover); }
+}
+@container (max-width:400px) {
+  .guest-bar, #xt742 .xt-topbar.identity-header {
+    --bar-inset:var(--ds-space-4); --bar-logo:var(--ds-header-logo-width-small); --bar-gap:var(--ds-space-1);
+  }
+  .guest-auth > a { min-width:56px; padding-inline:var(--ds-space-3); }
+}

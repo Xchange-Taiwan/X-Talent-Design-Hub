@@ -1,0 +1,143 @@
+/* The About page follows the original Design Hub v25 frontend About screen. */
+.about {
+  --about-navy: hsl(var(--ds-navy-hsl));
+  color: var(--ds-fg);
+  background: var(--ds-surface);
+  line-height: 1.5;
+}
+.about :is(h1, h2, p, ul) { margin: 0; }
+.about h2 {
+  margin-bottom: 80px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.about-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 532px;
+  overflow: hidden;
+  background: url('/home986/assets/about-page-hero-sm.svg') center / cover;
+}
+.about-intro h1 {
+  color: var(--about-navy);
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .1em;
+}
+.about-origin {
+  padding-block: 56px;
+}
+.about-origin-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+.about-origin-content img {
+  width: 500px;
+  height: auto;
+  max-width: 100%;
+}
+.about-origin-content p {
+  max-width: 1024px;
+  padding-inline: 32px;
+  text-align: center;
+}
+.about-values {
+  padding-block: 80px;
+  color: var(--ds-surface);
+  background: var(--about-navy);
+  text-align: center;
+}
+.about-value-list {
+  display: flex;
+  justify-content: space-between;
+  max-width: 576px;
+  margin: 0 auto 80px;
+  padding-inline: 48px;
+}
+.about-value-list img {
+  width: 58px;
+  height: auto;
+}
+.about-value-list p {
+  margin-top: 28px;
+  font-weight: 500;
+}
+.about-values-description {
+  padding-inline: 32px;
+  text-align: center;
+}
+.about-services {
+  padding-block: 80px;
+}
+.about-services-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.about-services-grid {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  max-width: 100%;
+  font-weight: 700;
+}
+.about-services-grid li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 50px;
+}
+.about-services-grid img {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+}
+.about-services-grid p {
+  margin-left: 20px;
+  font-size: 16px;
+  letter-spacing: .085em;
+}
+@media (min-width: 640px) {
+  .about-intro { background-image: url('/home986/assets/about-page-hero.svg'); }
+  .about-value-list { padding-inline: 0; }
+}
+@media (min-width: 768px) {
+  .about-mobile-break { display: none; }
+  .about-intro h1 { font-size: 48px; }
+  .about h2 { font-size: 24px; line-height: 32px; }
+  .about-origin-content p, .about-values-description { font-size: 20px; line-height: 28px; }
+  .about-services-grid {
+    flex-direction: row;
+    width: min(100%, 732px);
+  }
+  .about-services-grid li {
+    flex-direction: column;
+    width: 50%;
+  }
+  .about-services-grid p {
+    margin-top: 32px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .about-origin-content p { padding-inline: 0; }
+}
+@media (min-width: 1280px) {
+  .about-services-grid { width: auto; }
+  .about-services-grid li {
+    width: auto;
+    margin-inline: 60px;
+  }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260" fill="none" role="img" aria-label="交疊的兩張對話便箋">
+  <defs>
+    <linearGradient id="rear-face" x1="157" y1="52" x2="266" y2="155" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4f0fa"/><stop offset=".42" stop-color="#d8cdeb"/><stop offset="1" stop-color="#a99bcd"/>
+    </linearGradient>
+    <linearGradient id="rear-edge" x1="127" y1="130" x2="287" y2="143" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c0b7d9"/><stop offset=".42" stop-color="#a99cc8"/><stop offset="1" stop-color="#85799e"/>
+    </linearGradient>
+    <linearGradient id="mint-face" x1="98" y1="86" x2="212" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a8e5df"/><stop offset=".4" stop-color="#68cfcb"/><stop offset="1" stop-color="#299e9e"/>
+    </linearGradient>
+    <linearGradient id="mint-edge" x1="71" y1="140" x2="231" y2="166" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6cc5bd"/><stop offset=".35" stop-color="#48b3ae"/><stop offset=".8" stop-color="#228583"/><stop offset="1" stop-color="#187674"/>
+    </linearGradient>
+    <radialGradient id="ground">
+      <stop stop-color="#164d4d" stop-opacity=".17"/><stop offset=".6" stop-color="#164d4d" stop-opacity=".06"/><stop offset="1" stop-color="#164d4d" stop-opacity="0"/>
+    </radialGradient>
+    <path id="rear" d="M147 44h100c13 0 22 9 22 21v52c0 11-7 19-18 21l4 17c.8 3.5-2.3 5.2-5.3 3.4L221 139h-74c-13 0-23-9-23-22V66c0-13 9-22 23-22Z"/>
+    <path id="front" d="M88 84h110c14 0 24 9 24 23v47c0 14-10 24-24 24h-68l-30 18c-3.8 2.3-7.5.2-6.8-3.8l2.7-14.3h-8c-14 0-24-10-24-24v-46c0-14 10-24 24-24Z"/>
+  </defs>
+  <ellipse cx="179" cy="212" rx="115" ry="16" fill="url(#ground)"/>
+  <g transform="rotate(9 199 102)">
+    <use href="#rear" transform="translate(4 7)" fill="url(#rear-edge)"/>
+    <use href="#rear" fill="url(#rear-face)" stroke="#f7f3fa" stroke-width="1.8"/>
+    <path transform="translate(7 -10)" d="M222 85c4.3-5.5 12.9-2.2 12.9 4.2 0 5.2-6.8 11-12.9 15.1-6.1-4.1-12.9-9.9-12.9-15.1 0-6.4 8.6-9.7 12.9-4.2Z" fill="white"/>
+  </g>
+  <g transform="rotate(-10 144 143)">
+    <use href="#front" transform="translate(3.5 7)" fill="url(#mint-edge)"/>
+    <use href="#front" fill="url(#mint-face)" stroke="#c2f2ec" stroke-width="1.8"/>
+    <path d="m128 132 10 10 20-23" stroke="white" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

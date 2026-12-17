@@ -1,0 +1,59 @@
+/* X-Talent | internal scrolling surfaces. Keep the page, intentional hidden rails and touch gestures native. */
+:root {
+  --xt-scroll-rest: hsl(215 15% 78%);
+  --xt-scroll-hover: hsl(215 13% 62%);
+  --xt-scroll-active: hsl(var(--ds-brand-600-hsl, 180 64% 39%));
+  --xt-scroll-radius: var(--ds-radius-pill, 999px);
+  --xt-scroll-mark: 4px;
+  --xt-scroll-gutter: 8px;
+}
+/* Keep the existing 24px pointer target; only the visual thumb is slim. */
+.onboarding-scroll-area .onboarding-scroll-rail {
+  inline-size: 24px;
+  padding-block: 12px;
+  background: transparent;
+}
+.onboarding-scroll-area .onboarding-scroll-rail::before { background: transparent; }
+.onboarding-scroll-area .onboarding-scroll-thumb::before {
+  inset-inline-end: var(--xt-scroll-gutter);
+  inline-size: var(--xt-scroll-mark);
+  border-radius: var(--xt-scroll-radius);
+  background: var(--xt-scroll-rest);
+  transition: background-color 140ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .onboarding-scroll-rail:hover .onboarding-scroll-thumb::before { background: var(--xt-scroll-hover); }
+}
+.onboarding-scroll-area .onboarding-scroll-rail .onboarding-scroll-thumb:active::before { background: var(--xt-scroll-active); }
+@media (max-width: 767px) {
+  :root { --xt-scroll-mark: 3px; --xt-scroll-gutter: 6px; }
+  .onboarding-scroll-area .onboarding-scroll-rail { padding-block: 8px; }
+}
+/* Apply to nested scroll containers, not the browser's document scrollbar. */
+@supports selector(::-webkit-scrollbar) {
+  :is(body, #xt742, #xtmentee, #xt-mentor-profile) :is(.mp-booking,.fr-profile-aside,.xt-profile-nav,.mt-preference-tabs,.transcript,.attachment-drafts,.p3-editor-layout nav,.p3-tabs,.p3-review-nav,.xt-compact-panel,.xt-category-sheet-body,.p3-modal-body,.list-scroll,.inspector,.sidebar,.notification-list,.member-detail-scroll) {
+    scrollbar-width:auto; scrollbar-color:auto;
+  }
+  :where(body *:not([data-radix-scroll-area-viewport]))::-webkit-scrollbar { width: 10px; height: 10px; }
+  :where(body *:not([data-radix-scroll-area-viewport]))::-webkit-scrollbar-track,
+  :where(body *:not([data-radix-scroll-area-viewport]))::-webkit-scrollbar-corner { background: transparent; }
+  :where(body *:not([data-radix-scroll-area-viewport]))::-webkit-scrollbar-thumb {
+    background: var(--xt-scroll-rest); border: 3px solid transparent; background-clip: padding-box;
+    border-radius: var(--xt-scroll-radius); min-height: 28px; min-width: 28px;
+  }
+  :where(body *:not([data-radix-scroll-area-viewport]))::-webkit-scrollbar-thumb:hover { background-color:var(--xt-scroll-hover); }
+  :where(body *:not([data-radix-scroll-area-viewport]))::-webkit-scrollbar-thumb:active { background-color:var(--xt-scroll-active); }
+  @media (max-width:767px) {
+    :where(body *:not([data-radix-scroll-area-viewport]))::-webkit-scrollbar { width:9px; height:9px; }
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  :where(body *:not([data-radix-scroll-area-viewport])) { scrollbar-width:thin; scrollbar-color:var(--xt-scroll-rest) transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-scroll-area .onboarding-scroll-thumb::before { transition:none; }
+}
+@media (forced-colors:active) {
+  .onboarding-scroll-area .onboarding-scroll-rail .onboarding-scroll-thumb::before { forced-color-adjust:none; background:CanvasText; }
+  :where(body *) {scrollbar-color:auto;scrollbar-width:auto}
+}

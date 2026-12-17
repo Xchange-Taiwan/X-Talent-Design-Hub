@@ -925,3 +925,23 @@ body.chat-view{background:#fff}.chat-shell{width:100%;height:calc(100dvh - 80px)
 @container profileview (max-width:767px){#xt-mentor-profile .mp-name-row{position:relative}.xl-info{position:static}.xl-popover{left:0;width:min(336px,100%);max-width:100%;transform:none;animation-name:xl-pop-m}}
 @keyframes xl-pop-m{from{opacity:0;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.xl-art .xl-emblem,.xl-art-shadow,.xl-popover{animation:none}.xl-art .xl-emblem{transform:none}}
+
+/* Stable feedback slots. Search and sign-in never move the tabs or primary action. */
+.conversation-list .list-tools:has(>.list-search-row):not(:has(>.search-hint))::after {content:'';display:block;block-size:calc(max(20px,1.25rem) + .25rem)}
+.conversation-list .list-tools>.search-hint {display:block;min-block-size:max(20px,1.25rem);font-size:max(14px,.875rem);line-height:max(20px,1.25rem);margin:.25rem max(20px,1.25rem) 0;color:var(--ds-fg-secondary,#495765);background:none}
+.conversation-list .list-tools:has(.list-search-row)+.list-tabs {padding-block-start:.25rem}
+.login-page form:has(>.primary-button) {row-gap:1rem}
+.login-page form:has(>.primary-button)>.field-error, .login-page form:not(:has(>.field-error))::before {grid-column:1;grid-row:3;min-height:max(20px,1.25rem);margin:0;padding:0;line-height:max(20px,1.25rem);font-size:max(14px,.875rem);background:none;color:#b23723;border:0}
+.login-page form:not(:has(>.field-error))::before {content:'';display:block}
+@media(max-width:360px){.login-page form:has(>.primary-button)>.field-error,.login-page form:not(:has(>.field-error))::before {min-height:max(40px,2.5rem)}}
+@media (max-width:767px) { .conversation-list .list-tools>.search-hint {margin-inline:64px 12px} }
+
+/* #985: keyboard, contrast and non-colour indicators. */
+body .conversation-list .list-tabs button[aria-selected=false],body .conversation-list time,body .conversation-list .list-back,body .conversation-list input::placeholder{color:#576477;opacity:1}
+body .conversation-list .list-tabs button[aria-selected=true]{color:#00686b;border-color:#00686b}
+body .conversation-list .list-tabs button span{font-size:12px;color:#23555b}
+body .conversation-list :is(button,input):focus-visible{outline:2px solid #155d60;outline-offset:-2px}
+body .conversation-list button:active{background:#def5f4}
+@media(forced-colors:active){body .conversation-list .unread-dot{border:3px solid Highlight}body .conversation-list :is(button,input):focus-visible{outline-color:Highlight}}
+
+body.chat-view .conversation-list .list-search-row .list-back{display:grid;place-items:center;flex:none;width:40px;min-height:40px;padding:0}

@@ -1,0 +1,20 @@
+/* The native control stays mounted for product-specific login continuations. */
+header[data-hub-guest-original] { display: none !important; }
+xt-guest-header[data-guest-source] { display: block; width: 100%; }
+xt-guest-header[data-guest-source="home"],
+xt-guest-header[data-guest-source="review"],
+xt-guest-header[data-guest-source="chat"] { position: relative; z-index: 20; }
+xt-guest-header[data-guest-source="mentor"] { position: sticky; top: 0; z-index: 30; }
+xt-guest-header[data-guest-source="frontend"] {
+  position: fixed;
+  inset: var(--banner-height, 0px) 0 auto;
+  z-index: 50;
+}
+xt-guest-header[data-guest-source="frontend"] ~ main.grow {
+  padding-block-start: var(--ds-header-height);
+}
+@media (max-width:850px) {
+  xt-guest-header[data-guest-source="frontend"] ~ main.grow {
+    padding-block-start: var(--ds-header-height-compact);
+  }
+}

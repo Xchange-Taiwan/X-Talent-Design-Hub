@@ -1,0 +1,223 @@
+/* Directory and favorites share the full card. Chat retains its existing field set. */
+:is(#xt742, .f753-grid) :is(.p2-mentor-card, .f753-card),
+#xt742 .p2-recommendations article {
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: 1px solid var(--ds-border, #e6e8ea);
+  border-radius: var(--ds-radius-card, 16px);
+  background: var(--ds-surface, #fff);
+  box-shadow: var(--ds-mentor-card-shadow, 0 2px 8px rgb(30 32 38 / .06));
+}
+/* Intrinsic row sizing keeps every result the height of the longest card in
+   this list, including across rows on mobile and when a name wraps. */
+:is(#xt742 .p2-pool-grid, .f753-grid) {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+:is(#xt742, .f753-grid) :is(.p2-mentor-card, .f753-card) {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 414px;
+  align-self: stretch;
+  overflow: visible;
+  & :is(.p2-card-main, .f753-card-main) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: var(--ds-mentor-card-photo-inset, 8px) 0 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--ds-fg, #1e2026);
+    text-align: start;
+    text-decoration: none;
+  }
+  & :is(.p2-card-photo, .f753-image) {
+    flex: none;
+    margin-inline: var(--ds-mentor-card-photo-inset, 8px);
+    border-radius: var(--ds-radius-inset, 8px);
+    overflow: hidden;
+  }
+  & :is(.p2-card-photo, .f753-image) > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  & :is(.p2-card-photo > span, .f753-experience) {
+    inset: auto var(--ds-space-3, 12px) var(--ds-space-3, 12px) auto;
+    padding: var(--ds-space-1, 4px) var(--ds-space-3, 12px);
+    border-radius: var(--ds-radius-pill, 999px);
+    background: hsl(var(--ds-text-primary-hsl, 225 12% 13%) / .78);
+    color: var(--ds-surface, #fff);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+  & > :is(.p2-card-save, .f753-bookmark) {
+    inset: var(--ds-space-4, 16px) var(--ds-space-4, 16px) auto auto;
+    display: grid;
+    place-items: center;
+    width: var(--ds-action-height, 44px);
+    height: var(--ds-action-height, 44px);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ds-radius-card, 16px);
+    background: var(--ds-surface, #fff);
+    color: var(--ds-fg-secondary, #474d57);
+    box-shadow: var(--ds-mentor-card-shadow, 0 2px 8px rgb(30 32 38 / .06));
+    &[aria-pressed="true"] { color: var(--ds-brand-ink, #1a7a7a); }
+  }
+  & :is(.p2-card-body, .f753-card-body) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--ds-space-4, 16px) var(--ds-space-4, 16px) var(--ds-space-6, 24px);
+  }
+  & :is(.p2-card-name, .f753-card-heading) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--ds-space-2, 8px);
+  }
+  & :is(.p2-card-name, .f753-card-heading) h2 {
+    min-width: 0;
+    margin: 0;
+    color: var(--ds-fg, #1e2026);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 28px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & :is(.p2-card-rating, .f753-rating) {
+    flex: none;
+    min-width: 0;
+    margin-inline-start: auto;
+    color: var(--ds-brand-ink, #1a7a7a);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & :is(.p2-card-job, .f753-role, .p2-card-stat, .f753-completed) {
+    min-height: 0;
+    margin: var(--ds-space-2, 8px) 0 0;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  & :is(.p2-card-job, .f753-role) {
+    color: var(--ds-fg-secondary, #474d57);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  & :is(.p2-card-stat, .f753-completed) {
+    color: var(--ds-mentor-card-meta-ink, #6a7281);
+    font-weight: 400;
+  }
+  & :is(.p2-card-bio, .f753-card-body > p) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    margin: var(--ds-space-3, 12px) 0 0;
+    padding-top: var(--ds-mentor-card-copy-gap, 20px);
+    border-top: 1px solid var(--ds-border, #e6e8ea);
+    color: var(--ds-mentor-card-body-ink, #555c68);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    white-space: normal;
+    text-wrap: wrap;
+    word-break: normal;
+    overflow-wrap: break-word;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+  & :is(.p2-card-tags, .f753-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-2, 8px);
+    margin: auto 0 0;
+    padding: var(--ds-mentor-card-copy-gap, 20px) 0 0;
+    &:empty { display: none; }
+    & > span {
+      display: inline-flex;
+      align-items: center;
+      box-sizing: border-box;
+      height: auto;
+      min-height: 26px;
+      max-width: 100%;
+      padding: var(--ds-space-1, 4px) var(--ds-space-2, 8px);
+      border: 0;
+      border-radius: var(--ds-radius-pill, 999px);
+      background: var(--ds-surface-hover, #f1f5f7);
+      color: var(--ds-fg, #1e2026);
+      font-size: var(--ds-profile-tag-font-size, 12px);
+      font-weight: 400;
+      line-height: var(--ds-profile-tag-line-height, 18px);
+      overflow-wrap: anywhere;
+    }
+  }
+  & :is(.p2-card-main, .f753-card-main, .p2-card-save, .f753-bookmark):focus-visible {
+    outline: 2px solid var(--ds-focus, #1a7a7a);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    &:hover { border-color: var(--ds-border, #e6e8ea); }
+    &:has(:is(.p2-card-main, .f753-card-main):hover) {
+      box-shadow: var(--ds-shadow-feedback, 0 10px 24px rgb(30 32 38 / .08));
+    }
+    & > :is(.p2-card-save, .f753-bookmark):hover {
+      color: var(--ds-brand-ink, #1a7a7a);
+      background: var(--ds-brand-subtle, #ebfafa);
+    }
+  }
+}
+
+/* The heading takes its own track above the equal-height recommendation cards. */
+#xt742 .p2-recommendations {
+  align-self: start;
+  grid-template-rows: max-content;
+  grid-auto-rows: 1fr;
+}
+#xt742 .p2-recommendations article {
+  display: flex;
+  flex-direction: column;
+  padding: var(--ds-space-4, 16px);
+  & > div { display: flex; flex: 1; align-items: center; gap: var(--ds-space-3, 12px); min-width: 0; }
+  & > div > div { min-width: 0; overflow-wrap: anywhere; }
+  & img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: var(--ds-radius-inset, 8px);
+    object-fit: cover;
+  }
+  & h3 { color: var(--ds-fg, #1e2026); font-size: 16px; line-height: 24px; font-weight: 600; }
+  & p { color: var(--ds-fg-secondary, #474d57); font-size: 14px; line-height: 20px; margin: 2px 0 0; }
+  & small { color: var(--ds-mentor-card-meta-ink, #6a7281); font-size: 12px; line-height: 18px; }
+  & > button {
+    min-height: var(--ds-action-height, 44px);
+    margin-top: var(--ds-space-4, 16px);
+    gap: var(--ds-space-2, 8px);
+    border: 0;
+    border-radius: var(--ds-action-radius, 16px);
+    background: var(--ds-action-neutral-bg, #fafafa);
+    color: var(--ds-action-neutral-fg, #474d57);
+    font-size: var(--ds-action-font-size, 14px);
+    font-weight: var(--ds-action-font-weight, 400);
+    @media (hover: hover) {
+      &:hover { background: var(--ds-action-neutral-hover, #f1f5f7); }
+    }
+    &:active { background: var(--ds-action-neutral-active, #e6e8ea); }
+    &:focus-visible { outline: 2px solid var(--ds-focus, #1a7a7a); outline-offset: 2px; }
+  }
+}

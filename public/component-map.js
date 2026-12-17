@@ -117,7 +117,7 @@ window.HUB_COMPONENT_MAP = {
   }
 };
 
-for(const [id,scope] of Object.entries({'mentor-profile':'個人資訊、評分摘要與右側操作一起維護。','mentor-reviews':'評價列、分頁與空白狀態一起維護。','mentor-booking':'日曆與時段區的三裝置排列一起維護。'})){window.HUB_COMPONENT_MAP.newDesigns[id]={level:'組合元件',scope,reuse:[window.HUB_COMPONENT_MAP.existing.button,...(id==='mentor-profile'?[window.HUB_COMPONENT_MAP.existing.avatar]:[])]};}
+for(const [id,scope] of Object.entries({'mentor-profile':'個人資訊、評分摘要與右側操作一起維護。','mentor-reviews':'評價列、分頁與空白狀態一起維護。','mentor-booking':'公開頁與本人頁共用會談方案卡。公開頁標示最快可約方案，本人頁提供方案管理入口。'})){window.HUB_COMPONENT_MAP.newDesigns[id]={level:'組合元件',scope,reuse:[window.HUB_COMPONENT_MAP.existing.button,...(id==='mentor-profile'?[window.HUB_COMPONENT_MAP.existing.avatar]:[])]};}
 
 for(const [id,level,scope] of [["favorite-toggle", "基礎元素", "只保留一個獨立書籤按鈕；與卡片導覽分開。 / 未收藏外框、已收藏品牌色實心；hover、focus 與 aria-pressed 共用。"], ["favorite-card", "組合元件", "沿用 #753 已交付三欄／單欄卡片、原始照片與資訊層級。 / 點卡片進入對應導師個人頁；點書籤只改收藏。"], ["favorites-header", "組合元件", "10/13 交付：中文導覽；訪客顯示登入與註冊。 / 帳號選單的我的收藏位於我的預約下方。"], ["account-menu", "組合元件", "Desktop 264px 浮層；Mobile 滿版。 / 我的收藏顯示目前收藏數，點擊進入清單。"], ["favorite-login", "組合元件", "訪客收藏顯示登入攔截，登入後回到同一位導師並完成收藏。 / 使用既有 Dialog 的焦點管理、Escape 與關閉控制。"], ["favorites-empty", "組合元件", "取消最後一位收藏立即顯示空狀態。 / 尋找導師回到導師池。"]]){window.HUB_COMPONENT_MAP.newDesigns[id]={level,scope,reuse:[window.HUB_COMPONENT_MAP.existing.button,...(id==="favorite-card"?[window.HUB_COMPONENT_MAP.existing.avatar]:[])]};}
 

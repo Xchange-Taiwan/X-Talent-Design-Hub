@@ -1,0 +1,229 @@
+/* Role-specific shapes, carousel motion and responsive layout belong to each
+   imported prototype. Resolve its shared product styles in this document. */
+:is(#xt730-desktop, #xt730-mobile, #xt740-full, #xt742, #xt-home709) {
+  --xt-ink: var(--ds-fg);
+  --xt-text: var(--ds-fg);
+  --xt-secondary: var(--ds-fg-secondary);
+  --xt-muted: var(--ds-fg-muted);
+  --xt-tertiary: var(--ds-fg-muted);
+  --xt-border: var(--ds-border);
+  --xt-paper: var(--ds-surface);
+  --xt-white: var(--ds-surface);
+  --xt-bg: var(--ds-surface);
+  --xt-soft: var(--ds-surface-subtle);
+  --xt-subtle: var(--ds-surface-subtle);
+  --xt-brand: var(--ds-brand-fill);
+  --xt-brand-hover: hsl(var(--ds-brand-600-hsl));
+  --xt-hover: hsl(var(--ds-brand-600-hsl));
+  --xt-teal: var(--ds-brand-ink);
+  --xt-brand-text: var(--ds-brand-ink);
+  --xt-tint: var(--ds-brand-tint);
+}
+#xt-home709 { --xt-soft: var(--ds-brand-tint); }
+
+/* Keep the legacy history page on the same canvas as the interactive booking list. */
+:is(#xt730-desktop, #xt730-mobile) .xt730-window:has(.xt730-main) { background-color: var(--ds-page-canvas); }
+
+/* History cards have their own compact mobile rules. The filled feedback action
+   uses the same control dimensions in the card and the dialog. */
+:is(#xt730-desktop, #xt730-mobile) .xt730-button {
+  min-height:var(--ds-control-height);
+  font-size:var(--ds-font-control);
+  border-radius:var(--ds-radius-control);
+}
+:is(#xt730-desktop, #xt730-mobile) :is(.xt730-primary, .xt730-history-actions .xt730-button.xt730-primary),
+#xt740-full :is(.xt-btn, .xt-entry .xt-btn),
+#xt-home709 :is(.hp-button, .p3-dual-track a) {
+  box-sizing:border-box;
+  min-height:var(--ds-action-height);
+  min-width:var(--ds-action-min-width);
+  padding:0 var(--ds-action-padding-x);
+  border-radius:var(--ds-action-radius);
+  font-size:var(--ds-action-font-size);
+  font-weight:var(--ds-action-font-weight);
+  line-height:var(--ds-action-line-height);
+}
+:is(#xt730-desktop, #xt730-mobile) .xt730-primary,
+#xt740-full .xt-btn,
+#xt-home709 :is(.hp-button:not(.hp-outline):not([data-cta]), .p3-dual-track a) {
+  background-color:var(--ds-action-primary-bg);
+  color:var(--ds-action-primary-fg);
+  border-color:var(--ds-action-primary-bg);
+  text-shadow:var(--ds-action-primary-text-shadow);
+  &:hover:not(:disabled) {
+    background-color:var(--ds-action-primary-hover);
+    border-color:var(--ds-action-primary-hover);
+  }
+  &:active:not(:disabled) {
+    background-color:var(--ds-action-primary-active);
+    border-color:var(--ds-action-primary-active);
+  }
+  &:disabled {
+    background-color:var(--ds-action-disabled-bg);
+    border-color:var(--ds-action-disabled-bg);
+    color:var(--ds-action-disabled-fg);
+    text-shadow:none;
+    opacity:1;
+  }
+}
+#xt740-full .xt-home-copy a.xt-btn {
+  min-width:240px;
+  min-height:var(--ds-action-height-lg);
+  border-radius:var(--ds-action-radius-lg);
+  font-size:var(--ds-action-font-size-lg);
+  line-height:var(--ds-action-line-height-lg);
+  gap:var(--ds-space-2);
+}
+#xt-home709 .p3-dual-track a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* The profile editor stacks text controls below a heading and optional help.
+   Its avatar caption follows the upload control instead. */
+#xt742 .xt-field-heading:has(+ .xt-field-control) { margin-block-end:var(--ds-field-label-gap); }
+#xt742 .xt-profile-identity #avatarFile .xt-field-heading { margin-block-end:0; }
+#xt742 .xt-profile-setting-card,
+#xt742 .xt-social-fields,
+#xt742 .xt-slot-fields { gap:var(--ds-field-group-gap); }
+#xt742 .xt-social-fields > .space-y-2 { margin-block-end:0; }
+#xt742 .xt-field-control .space-y-2 > label[for]:first-child {
+  display:block;
+  line-height:var(--ds-line-control);
+  margin-block-end:var(--ds-field-label-gap);
+}
+#xt742 .xt-slot-fields label > :is(input,button) {
+  margin-block-start:var(--ds-field-label-gap);
+}
+
+#xt742 .xt-edit-header button.bg-brand-500 {
+  min-width:var(--ds-action-min-width);
+  padding-inline:var(--ds-action-padding-x);
+  border-radius:var(--ds-action-radius);
+  font-weight:var(--ds-action-font-weight);
+}
+
+/* The single history form and the login queue share feedback, fields and ratings.
+   The stack and progress bar still belong to the multiple-session queue. */
+:is(#xt730-desktop, #xt730-mobile) .xt730-modal-layer,
+#xt740-full .xt-overlay {
+  background:var(--ds-scrim-feedback);
+  -webkit-backdrop-filter:blur(var(--ds-blur-feedback));
+  backdrop-filter:blur(var(--ds-blur-feedback));
+}
+:is(#xt730-desktop, #xt730-mobile) .xt730-dialog,
+#xt740-full .xt-card {
+  background:var(--ds-surface);
+  border-color:var(--ds-border);
+  border-radius:var(--ds-feedback-radius);
+  box-shadow:var(--ds-shadow-feedback);
+}
+:is(#xt730-desktop, #xt730-mobile) .xt730-history-item,
+#xt740-full .xt-entry {
+  background:var(--ds-surface);
+  border-radius:var(--ds-radius-card);
+}
+:is(#xt730-desktop, #xt730-mobile) :is(.xt730-choice,.xt730-reason),
+#xt740-full :is(.xt-choice,.xt-reason) {
+  border-radius:var(--ds-radius-control-sm);
+}
+:is(#xt730-desktop, #xt730-mobile) .xt730-dialog p + :is(.xt730-choices,.xt730-reasons),
+#xt740-full .xt-card p + :is(.xt-choices,.xt-reasons) {
+  margin-block-start:var(--ds-field-dialog-label-gap);
+}
+:is(#xt730-desktop, #xt730-mobile) p.xt730-field-label:has(+ .xt730-reasons) { margin-block-end:0; }
+:is(#xt730-desktop, #xt730-mobile) label.xt730-field-label,
+#xt740-full label.xt-label[for] {
+  margin-bottom:var(--ds-field-dialog-label-gap);
+}
+:is(#xt730-desktop, #xt730-mobile) textarea,
+#xt740-full :is(textarea,select) {
+  border-color:var(--ds-field-border);
+  border-radius:var(--ds-radius-control-sm);
+  background:var(--ds-field-bg);
+}
+:is(#xt730-desktop, #xt730-mobile) .xt730-star,
+#xt740-full .xt-star { color:var(--ds-rating-off); }
+:is(#xt730-desktop, #xt730-mobile) .xt730-star.is-filled,
+#xt740-full .xt-star.on { color:var(--ds-rating-on); }
+:is(#xt730-desktop, #xt730-mobile) .xt730-toast,
+#xt742 .xt-toast, #xt740-full .xt-toast {
+  border-radius:var(--ds-radius-control);
+  box-shadow:var(--ds-shadow-toast);
+}
+:is(#xt730-desktop, #xt730-mobile) .xt730-toast.is-error,
+#xt740-full .xt-toast {
+  background-color:var(--ds-danger);
+  border-color:var(--ds-danger);
+  color:var(--ds-on-danger);
+}
+
+/* The landing page animates the face and arrow independently of the hit area. */
+#xt-home709 .hp-header .hp-auth:has(.hp-button) {
+  /* The snapshot header has an important gap shared with the signed-in account menu. */
+  gap:var(--ds-space-3) !important;
+}
+#xt-home709 .hp-button.hp-outline {
+  background:var(--ds-surface);
+  color:var(--ds-action-outline-fg);
+  border-color:var(--ds-action-outline-border);
+  text-shadow:none;
+}
+#xt-home709 .hp-button.hp-outline:hover { background:var(--ds-brand-subtle); }
+#xt-home709 .hp-button.hp-outline:active { background:var(--ds-brand-weak); }
+#xt-home709 .hp-button.hp-large[data-cta] {
+  --cta-surface:var(--ds-action-primary-bg);
+  --cta-ink:var(--ds-action-primary-fg);
+  --cta-shadow:none;
+  --cta-weight:var(--ds-action-font-weight);
+  background:transparent;
+  color:var(--cta-ink);
+  height:var(--ds-action-height-lg);
+  min-height:var(--ds-action-height-lg);
+  padding:0 var(--ds-action-padding-x);
+  border-radius:var(--ds-action-radius-lg);
+  font-size:var(--ds-action-font-size-lg);
+  line-height:var(--ds-action-line-height-lg);
+  letter-spacing:0;
+  text-shadow:var(--ds-action-primary-text-shadow);
+  &:is(:hover,:focus-visible) {
+    --cta-surface:var(--ds-action-primary-hover);
+    --cta-ink:var(--ds-action-primary-fg);
+    --cta-weight:var(--ds-action-font-weight);
+    --cta-shadow:none;
+  }
+  &:active {
+    --cta-surface:var(--ds-action-primary-active);
+  }
+}
+#xt-home709 .hp-button[data-cta]::before { border-radius:inherit; }
+#xt-home709 .hp-button.hp-large[data-cta="shared"] {
+  --cta-surface:var(--ds-surface);
+  --cta-ink:var(--ds-action-outline-fg);
+  --cta-border:var(--ds-action-outline-border);
+  text-shadow:none;
+  &:is(:hover,:focus-visible) {
+    --cta-surface:var(--ds-action-primary-hover);
+    --cta-border:var(--ds-action-primary-hover);
+    --cta-ink:var(--ds-action-primary-fg);
+    text-shadow:var(--ds-action-primary-text-shadow);
+  }
+  &:active {
+    --cta-surface:var(--ds-action-primary-active);
+    --cta-border:var(--ds-action-primary-active);
+    --cta-ink:var(--ds-action-primary-fg);
+    text-shadow:var(--ds-action-primary-text-shadow);
+  }
+}
+#xt-home709 .hp-cta-content { gap:var(--ds-space-2); }
+#xt-home709 .hp-cta-label { margin:0; transform:none; line-height:inherit; }
+#xt-home709 .hp-button[data-cta] .hp-cta-arrow svg {
+  width:16px;
+  height:16px;
+  stroke-width:1.75;
+  color:inherit;
+}
+
+:is(#xt730-desktop, #xt730-mobile, #xt740-full, #xt742, #xt-home709)
+  :is(button,a,input,textarea,select,summary):focus-visible { outline-color:var(--ds-focus); }

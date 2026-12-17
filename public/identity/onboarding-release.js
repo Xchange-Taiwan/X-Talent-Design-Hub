@@ -1,0 +1,1 @@
+window.HUB_MENTOR_FORM={"label":"導師站 v106 · 新手引導","date":"2026-12-17","revision":"f7b83efbff666d8a0c5f7eee376a1e6f100b7cda","source":"https://xtalent-mentor-742.bonny80.chatgpt.site/","sourcePageSHA256":"9af3a0b3d51205a54aafa1b071f535c746767efd56f18ef137e1935c8b9489cd","adaptation":"Hub 使用相同流程的展示版，保留專屬導頁與範例資料。"};

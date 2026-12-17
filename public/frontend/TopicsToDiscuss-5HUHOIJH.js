@@ -1,0 +1,1 @@
+"use client";import{a as e}from"./chunk-B2YX2EVX.js";import"./chunk-DEKALMB7.js";import"./chunk-MQU7E3MM.js";import"./chunk-K42HMNIC.js";import"./chunk-M3JQI6SZ.js";import{c as o,f as r}from"./chunk-ZBW67B46.js";var t=o(r()),c=({form:p,wantTopicGroups:m,maxSelected:a})=>(0,t.jsx)(e,{control:p.control,name:"want_topic",groups:m,maxSelected:a});export{c as TopicsToDiscuss};

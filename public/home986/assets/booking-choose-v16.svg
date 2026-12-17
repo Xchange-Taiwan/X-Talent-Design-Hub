@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" fill="none">
+  <defs>
+    <linearGradient id="silver" x1="38" y1="38" x2="151" y2="142" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".52" stop-color="#EEF3FC"/>
+      <stop offset="1" stop-color="#BCEBEA"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="68" y1="22" x2="169" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2EFFF"/>
+      <stop offset="1" stop-color="#B5A5EF"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="40" y1="60" x2="94" y2="127" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C2F1EE"/>
+      <stop offset=".48" stop-color="#4DCECB"/>
+      <stop offset="1" stop-color="#148382"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="32" y1="38" x2="161" y2="144" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEFCFB"/>
+      <stop offset="1" stop-color="#86CECD"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#073E49" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#073E49" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="101" cy="155" rx="85" ry="18" fill="url(#shadow)"/>
+  <g transform="rotate(13 116 77)">
+    <rect x="67" y="26" width="103" height="112" rx="17" fill="#9B94D3"/>
+    <rect x="63" y="21" width="103" height="112" rx="17" fill="url(#violet)" stroke="#fff" stroke-width="2"/>
+    <circle cx="111" cy="57" r="15" fill="#8879D0"/>
+    <path d="M86 96a25 25 0 0 1 50 0v5H86z" fill="#A397E0"/>
+  </g>
+  <g transform="rotate(-10 91 94)">
+    <rect x="30" y="55" width="133" height="91" rx="17" fill="url(#edge)"/>
+    <rect x="24" y="48" width="135" height="92" rx="17" fill="url(#silver)" stroke="#fff" stroke-width="2"/>
+    <rect x="35" y="61" width="54" height="65" rx="12" fill="#E0F6F5"/>
+    <circle cx="62" cy="79" r="12" fill="url(#mint)"/>
+    <path d="M42 118v-6a20 20 0 0 1 40 0v6z" fill="url(#mint)"/>
+    <path d="M99 74h43M99 88h31" stroke="#1D7578" stroke-width="6" stroke-linecap="round"/>
+    <path d="M99 108h39" stroke="#99A9B8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

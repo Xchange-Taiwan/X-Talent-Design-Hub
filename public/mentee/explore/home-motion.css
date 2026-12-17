@@ -1,0 +1,81 @@
+/* Homepage motion. Content starts in its readable, resting state. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-phrase-enter {
+    from { opacity: 0; translate: 0 16px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes hero-underline-draw {
+    from { transform: rotate(-2.8deg) scaleX(0); }
+    to { transform: rotate(-2.8deg) scaleX(1); }
+  }
+
+  .hero-title-brand,
+  .hero-title-tail,
+  .intro-heading .ink-stroke {
+    animation: hero-phrase-enter .66s cubic-bezier(.18,.78,.26,1) both;
+  }
+  .hero-title-tail {animation-delay:.12s}
+  .intro-heading .ink-stroke {animation-delay:.24s}
+  .intro-heading .ink-stroke::after {
+    transform-origin:left center;
+    animation: hero-underline-draw .58s cubic-bezier(.22,.72,.28,1) .48s both;
+  }
+
+  @keyframes home-rise {
+    from { opacity: .55; translate: 0 30px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes home-mark-drift {
+    from { translate: 0 0; }
+    to { translate: -24px -64px; }
+  }
+
+  @keyframes home-gallery-drift {
+    from { translate: 0 0; }
+    to { translate: 0 -32px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    #main :is(.home-section-title, .booking-steps li, .hd-method-card, .hd-role-link, .hd-quote-track) {
+      animation: home-rise linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 78%;
+    }
+
+    #main :is(.booking-steps li:nth-child(2), .hd-role-link:nth-child(2), .hd-method-grid > li:nth-child(even) .hd-method-card) {
+      animation-range: entry 10% entry 95%;
+    }
+
+    .people-intro {
+      view-timeline-name: --home-hero;
+      view-timeline-axis: block;
+    }
+
+    .people-intro::before {
+      animation: home-mark-drift linear both;
+      animation-timeline: --home-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .people-gallery {
+      animation: home-gallery-drift linear both;
+      animation-timeline: --home-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+
+  }
+
+  /* One-time, compositor-friendly entry feedback on browsers without view timelines. */
+  @supports not (animation-timeline: view()) {
+    #main .home-motion-entered {
+      animation: home-rise .55s cubic-bezier(.2,.7,.25,1) both;
+    }
+  }
+
+  #main :is(.people-gallery, .hd-method-card, .hd-role-link, .hd-quote-track):focus-within {
+    animation: none;
+  }
+}

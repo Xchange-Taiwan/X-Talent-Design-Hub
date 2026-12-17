@@ -1,0 +1,144 @@
+// Inspector metadata only. Load after registry1217.js and catalog1217.js, before hub.js.
+// Keep product routing, state, samples, legacy deep links, and historical screen IDs intact.
+(() => {
+  'use strict';
+  const D=window.HUB_DATA, M=window.HUB_COMPONENT_MAP;
+  const mentor=window.HUB_IDENTITY_RELEASE, learner=window.HUB_MENTEE_RELEASE;
+  const date=mentor.date, get=id=>D.components.find(c=>c.id===id), page=id=>D.screens.find(s=>s.id===id);
+  const original=window.hubScreenSource;
+  const product=(scene)=>mentor.source+'?'+new URLSearchParams({scene,mode:'play'});
+  const hub=(screen,scenario)=>location.origin+'/?'+new URLSearchParams({screen,scenario,mode:'play'});
+  const demo=(s,k,note)=>({...s,source:hub(s.id,k),sourceKind:'design',version:'Hub 互動情境',date,note});
+  const native=(s,k,note)=>({...s,source:product(k),sourceKind:'design',version:mentor.label,date,commit:mentor.revision,note});
+  const noteById={
+    signin:'這是登入流程示範，不會連線至帳號服務。登入失敗另有獨立情境。',
+    verify:'顯示驗證信寄送提示，供註冊流程預覽。',
+    verified:'驗證成功後可繼續設定個人資訊。連結失效另有獨立情境。',
+    forgot:'輸入電子郵件地址，預覽申請重設密碼的流程。',
+    'forgot-sent':'顯示重設密碼的寄信提示，不會實際寄信。',
+    reset:'輸入新密碼並再次確認。','reset-done':'顯示重設密碼完成提示。',
+    'mentor-calendar':'導師可檢視本人資料、方案與評價。設定可預約時段會開啟「方案時段」。',
+    'public-profile':'依瀏覽身分顯示導師簡介、評價、方案及可用操作。收藏、登入攔截和預約狀態可切換預覽。',
+    'mentee-reservations':'學員預約清單含即將到來、等待回覆、歷史紀錄與空清單，使用 Hub 示範資料。',
+    favorites:'預覽收藏清單、取消收藏與空清單。收藏操作與導師名錄、公開頁連動。',
+    privacy:'隱私權政策保留前端內容，可切換訪客、學員和導師身分。',
+    terms:'服務條款保留前端內容，可切換訪客、學員和導師身分。',
+    maintenance:'沿用前端的維護提示畫面。'
+  };
+  for(const [id,note] of Object.entries(noteById))page(id).note=note;
+  // The selector includes shortcuts. Report their actual destination rather than a stale fallback.
+  window.hubScreenSource=function source(s,k){
+    const id=s.id;
+    if((id==='onboarding'||id==='mentor-form')&&/^step-[1-6]$/.test(k)){
+      const form=id==='onboarding'?window.HUB_LEARNER_FORM:window.HUB_MENTOR_FORM;
+      const view={...original(s,k),version:form.label,date:form.date,note:s.note};delete view.commit;return view;
+    }
+    const alias=window.hubScenarioDestination(id,k);
+    if(alias)return source(page(alias.screen),alias.scenario);
+    if(id==='mentor-calendar'&&(k==='schedule'||k==='empty'))return source(page('mentor-plans'),k==='empty'?'plan-schedule-empty':'plan-schedule');
+    // A reference link must not silently open a different tab, a different person or a retired form.
+    if(id==='history'&&['form','rating','failure'].includes(k))return demo(s,k,'#730 單場回饋示範，保留原本的表單、評分與送出失敗狀態。');
+    if(id==='mentee-reservations'&&['default','pending'].includes(k))return demo(s,k,'沿用導師站的學員預約清單。獨立站沒有這個分頁的專屬網址，這裡直接開啟「'+s.scenarios.find(([v])=>v===k)[1]+'」。');
+    if(id==='public-profile'&&['default','public','public-mentor'].includes(k))return {...native(s,k==='public-mentor'?k:'public-plans',s.note),source:product(k==='public-mentor'?k:'public-plans')+'&person=zahra'};
+    if(id==='chat'){
+      if(['list','conversation','sending','attachment-limit','attachments','attachments-1','attachments-3','attachments-10','failure','attachment-failure','drafts','history-loading','previews','empty','list-failure','invalid-link','forbidden-link','unread','empty-unread','unread-99','search','search-content','search-file','search-short','new','first-failure','deleted-mentor','deleted-mentee'].includes(k))return {...s,source:'https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene='+encodeURIComponent(k),sourceKind:'design',date,note:'對話內容沿用聊聊獨立站。頁首、帳號選單與返回路徑使用 Hub 共用導覽。'};
+      return demo(s,k,'聊聊專用示範：'+(s.scenarios.find(([v])=>v===k)?.[1]||k)+'。保留指定的操作起點與範例資料。');
+    }
+    if(id==='signin'&&k==='error')return demo(s,k,'Hub 保留登入失敗的示範，與一般登入表單分開檢視。');
+    if(id==='verified'&&k==='failure')return demo(s,k,'Hub 保留驗證連結失效及返回重試的示範。');
+    if(id==='mentor-search'){
+      if(['menu','no-ratings','favorite-login','favorite-saved'].includes(k))return demo(s,k,'使用共用導師名錄，另由 Hub 示範「'+s.scenarios.find(([v])=>v===k)[1]+'」。');
+      if(k==='mentor-search-filters')return native(s,k,'開啟篩選視窗，可選擇技能、主題與產業。');
+      if(k==='empty'||k==='mentor-search-empty')return native(s,'mentor-search-empty','使用沒有符合結果的關鍵字，保留搜尋與清除條件的操作。');
+    }
+    if(id==='mentee-edit'&&k==='empty')return demo(s,k,'從尚未補齊選填資料的學員個人頁進入編輯。');
+    const r=original(s,k);
+    if(id==='history'&&k==='default'&&/\bv72\b/.test(String(r.version)))return demo(s,k,'學員預約歷史紀錄；單場回饋另保留 #730 的表單、評分與失敗示範。');
+    if(r.version==='Hub 互動情境'){
+      const result={...r,note:id==='mentor-plans'?'Hub 示範尚未設定可預約時段的空白狀態。':s.note};
+      delete result.commit;return result;
+    }
+    return r;
+  };
+  const at=(id,k)=>window.hubScreenSource(page(id),k).source;
+  const scope=c=>{if(M.newDesigns[c.id])M.newDesigns[c.id].scope=c.rules.join(' ');};
+  const rules=(id,...values)=>{const c=get(id);c.rules=values;scope(c);};
+  // Source annotations are shown verbatim by the inspector. Preserve dates and IDs of historical records.
+  for(const c of D.components){
+    if(/^導師站 v72 · app\//.test(c.mapping))c.mapping=c.mapping.replace(/^導師站 v72/,mentor.label);
+    if(/^導師中心 v72/.test(c.mapping))c.mapping=c.mapping.replace(/^導師中心 v72/,mentor.label);
+    for(const change of c.changes||[])if(change.text==='導師站 v72 元件清單及適用情境。')change.text='導師站元件清單與適用情境（歷史版本 dbc28b1）。';
+    if(c.sourceUrl===mentor.source+'?scene=plan-schedule')c.sourceUrl=product('plans-availability');
+  }
+  const ref=window.MENTOR_REFERENCES['mentor-components'];
+  Object.assign(ref,{source:product('components'),version:mentor.label,date,commit:mentor.revision});
+  get('input').rules=get('input').rules.map(x=>x==='姓名上限與字數顯示依原 v7。'?'建立導師或學員資料時，姓名必填，長度為 1 至 20 字。':x);
+  get('booking').mapping=mentor.label+' · app/MentorWelcome.tsx、app/ActivationChecklist.tsx';
+  rules('booking','「設定時段」開啟可預約時段設定；「前往導師頁」開啟自己的導師頁。');
+  get('mentor-reviews').mapping=mentor.label+' · app/MentorReadView.tsx、app/ExpandableReview.tsx';
+  get('mentor-guidelines').sourceFile='MentorOnboardingFields.tsx';
+  get('mentor-guidelines').mapping=mentor.label+' · app/MentorOnboardingFields.tsx、app/onboarding/role.js';
+  get('account-menu').mapping='共用帳號選單 · MentorHeader.tsx，Hub 另提供選單展開的示範。';
+  get('favorites-header').mapping='共用頁首 · 收藏清單與導師名錄';
+  rules('favorites-header','訪客可註冊或登入。登入後，點選頭像可展開帳號選單。','寬度不足時，次要導覽收進選單。');
+  get('favorite-login').mapping='訪客收藏的登入提示 · 對照 MentorBookmarkButton 的訪客案例，登入後的返回流程由 Hub 示範。';
+  get('mentor-profile').mapping='導師站的本人頁與 Hub 的公開頁示範 · #736 評價分頁';
+  for(const id of ['button','booking'])for(const item of get(id).changes)if(item.date==='2026-11-03'&&item.text.includes('稍後再設定')&&!item.text.startsWith('當時'))item.text='當時的設計：'+item.text+' 現行入口為「前往導師頁」。';
+  get('direction-tabs').sourceUrl=product('mentee-edit');
+  get('owner-plan-manage').sourceUrl=product('owner-filled');
+  // Product scene names differ from the Hub shortcuts. An unqualified /onboarding/ opens signup.
+  const sources={
+    'registration-role':['signup','choose'],'mentor-guidelines':['mentor-form','step-2'],
+    'editable-avatar':['mentor-form','owner-edit'],checkbox:['mentor-form','step-2'],
+    'onboarding-stepper':['mentor-form','step-1'],'onboarding-navigation':['mentor-form','step-1'],
+    'onboarding-frame':['mentor-form','step-1'],'onboarding-fields':['onboarding','step-4'],
+    'mentor-expertise':['mentor-form','step-3'],'mentee-preferences':['onboarding','step-4'],
+    'completion-actions':['mentee-card','default'],'member':['mentor-welcome','welcome'],
+    'booking':['mentor-welcome','welcome'],'mentor-bio':['mentor-welcome','welcome'],
+    'mentor-reviews':['mentor-calendar','owner-reviews'],'expandable-review':['mentor-calendar','owner-reviews-expanded'],
+    'account-menu':['mentor-search','menu'],'favorites-header':['favorites','default'],'favorite-login':['mentor-search','favorite-login'],
+    'pool-filters':['mentor-search','mentor-search-filters'],'pool-applied':['mentor-search','mentor-search-empty'],
+    'pool-empty':['mentor-search','mentor-search-empty'],'mentee-card-intro':['mentee-card','many']
+  };
+  for(const [id,target] of Object.entries(sources))get(id).sourceUrl=at(...target);
+  // welcomeSample('multi') deliberately clears about. Use the filled card to inspect the two-line bio.
+  get('mentee-card-intro').examples['mentee-card']='many';
+  get('mentee-card-intro').selector='.xt-member-card--mentee .member-detail-scroll:has(.fr-member-about)';
+  // #1021 applies to onboarding only, not post-registration profile editing.
+  {
+    const updates={
+    "onboarding-fields": "學員第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。導師第 3 步的服務和專業能力也各至少選 1 項。每欄最多 10 項。",
+    "mentee-preferences": "第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。每欄分開計數，最多 10 項。標題下方預留一行說明，驗證時只提示未填項目。",
+    "mentor-expertise": "第 3 步的服務與專業能力各選 1 至 10 項。按「下一步」後，未填欄位的說明會在原位改成必填提示。"
+};
+    for(const [id,text] of Object.entries(updates)){
+      const c=get(id); rules(id,text); c.mapping='#1021 · '+(id==='mentor-expertise'?'MentorOnboardingWizard':id==='mentee-preferences'?'MenteeOnboardingWizard':'StepHeading · MenteeOnboardingWizard · MentorOnboardingWizard');
+      c.changes=[{date,ticket:'1021',text},...c.changes.filter(x=>x.ticket!=='1021')].slice(0,8);
+    }
+    page('onboarding').note=updates['mentee-preferences'];page('mentor-form').note=updates['mentor-expertise'];
+  }
+  const frame=get('onboarding-frame');
+  frame.mapping='#1020 · '+mentor.label+'、'+learner.label+' · 初次建立資料';
+  rules('onboarding-frame','導師六步、學員四步。進度列與操作列固定在內容區上下，表單內容可捲動。','建立資料時只顯示精簡頁尾「© X-Talent」，不顯示一般頁尾的連結。');
+  if(!frame.changes.some(x=>String(x.ticket)==='1020'))frame.changes.unshift({ticket:'1020',date,text:frame.rules[1]});
+  // The exit dialog belongs to both wizards. It is not the discard-changes dialog in profile editing.
+  frame.rules.push('區塊內不放 Notification。事先為提示預留空間，出現、更新或清除時，卡片尺寸與操作位置不變。');
+  frame.rules.push('內容超出卡片時才顯示淺灰圓角捲軸。桌機 4px、手機 3px，拖曳區寬 24px。滑過時加深，拖曳時顯示品牌色。');scope(frame);
+  const exit=get('onboarding-exit');
+  Object.assign(exit,{name:'OnboardingLeaveDialog',label:'離開資料建立確認',catalogDate:date,
+    selector:'#exitDialog[open],body:has(#wizardForm) [role="dialog"][data-state="open"]:has(h2)',
+    mapping:'#1022 · 導師 MentorOnboarding.tsx、學員 onboarding/auth.js · OnboardingLeaveDialog',
+    examples:{...exit.examples,onboarding:'step-1','mentor-form':'step-1'},
+    hint:'建立資料時，點選頁首的 X-Talent 標誌即可查看離開確認視窗。',
+    sourceUrl:at('onboarding','step-1')});
+  for(const id of ['onboarding','mentor-form']){
+    if(!exit.screens.includes(id))exit.screens.push(id);
+    if(!page(id).components.includes(exit.id))page(id).components.push(exit.id);
+  }
+  rules(exit.id,'建立導師或學員資料時，從頁首前往其他頁面前，先顯示「離開資料建立」及「已填寫的資料會保留」。','選「繼續填寫」留在原步驟；選「離開」前往原本要去的頁面。學員示範的草稿只保留在目前分頁的工作階段。');
+  if(!exit.changes.some(x=>String(x.ticket)==='1022'))exit.changes.unshift({ticket:'1022',date,text:'導師與學員引導共用離開確認規則，並補上桌機、手機及鍵盤操作案例。'});
+  const story={name:'OnboardingLeaveDialog',title:'開啟（桌機）',state:'open',url:D.storybook+'?path=/story/'+encodeURIComponent('業務模組元件-新手引導-onboarding-onboardingleavedialog--open')};
+  const dialog=get('leave-editor-dialog').system;
+  Object.assign(exit.system,{origin:'existing',label:'有案例',story,roles:[...dialog.roles],tokens:[...dialog.tokens],parts:['button']});
+  M.existing[exit.id]=story;
+})();
