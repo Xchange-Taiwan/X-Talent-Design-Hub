@@ -843,3 +843,85 @@ body[data-auth-view=native-steps] #mentor-product.native-product>footer.auth-foo
 #main #roleForm .role-submit .form-message {display:block;min-block-size:1.25rem;margin:0 0 .5rem}
 #main #roleForm .role-submit {margin-block-start:.5rem}
 #main #accountForm.auth-form .field>label.agreement-label {margin:0}
+
+/* #1070 Keep the two original gutters and the fixed wizard together in 100dvh.
+   The site footer gets its own track, never part of the centering calculation. */
+body[data-auth-view=native-steps] #mentor-product.native-product,
+body#xtmentee[data-auth-view=steps] {
+  --ob-rail:max(var(--frame-edge), (100dvh - var(--frame-height))/2);
+  grid-template-rows:var(--ob-rail) var(--frame-height) var(--ob-rail) auto;
+  align-content:start;
+}
+body[data-auth-view=native-steps] #mentor-product>.ob-footer,
+body#xtmentee[data-auth-view=steps]>.ob-footer {grid-area:4/1;min-width:0;width:100%}
+/* A continuous reading order, with the full line available to selected values. */
+:is(#xt742,#xtmentee) .ob-choices {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ds-space-8,32px);min-width:0}
+:is(#xt742,#xtmentee) .ob-choice {min-width:0;text-align:start}
+:is(#xt742,#xtmentee) .ob-choice-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;color:var(--ds-fg);font:500 16px/24px var(--ds-header-font);letter-spacing:0}
+:is(#xt742,#xtmentee) .ob-star {margin-inline-end:4px;color:var(--ds-danger);font-weight:500}
+:is(#xt742,#xtmentee) .ob-choice-count {font:400 14px/20px var(--ds-header-font);white-space:nowrap;letter-spacing:0;color:var(--ds-fg-secondary);font-variant-numeric:tabular-nums}
+#xt742 .native-step-panel .ob-choice .ob-choice-error[role=alert] {display:block;min-block-size:20px;margin:2px 0 4px;padding:0;font:500 14px/20px var(--ds-header-font);letter-spacing:0;color:#b23723}
+#xtmentee .ob-choice .ob-choice-controls {margin-block-start:12px}
+:is(#xt742,#xtmentee) .ob-choice-controls {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+:is(#xt742,#xtmentee) .ob-choice .ob-chip {display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ds-brand-ink);background:var(--ds-brand-subtle);font:400 14px/20px var(--ds-header-font);border-radius:var(--ds-radius-pill);padding:6px 10px;min-height:32px;max-width:100%;border:0;cursor:pointer;overflow-wrap:anywhere}
+:is(#xt742,#xtmentee) .ob-choice .ob-chip:hover {background:var(--ds-brand-weak)}
+:is(#xt742,#xtmentee) .ob-choice .ob-add {display:inline-flex;align-items:center;gap:8px;margin:0;padding:0 16px;background:var(--ds-surface);color:var(--ds-fg);border:1px solid var(--ds-border);border-radius:var(--ds-action-radius);height:var(--ds-action-height);font:400 14px/20px var(--ds-header-font);letter-spacing:0;box-shadow:none;cursor:pointer}
+:is(#xt742,#xtmentee) .ob-choice .ob-add:hover {background:var(--ds-surface-hover)}
+:is(#xt742,#xtmentee) .ob-choice .ob-add[aria-invalid=true],#xtmentee #stepBody .p3-select-trigger[aria-invalid=true] {border-color:var(--ds-danger)}
+:is(#xt742,#xtmentee) .onboarding-frame .ob-field-error[role=alert] {display:block;color:#b23723;font:500 14px/20px var(--ds-header-font);letter-spacing:0;min-height:20px;margin:4px 0 0;padding:0}
+:is(#xt742,#xtmentee) .ob-choice-panel[role=dialog] {position:fixed;inset:50% auto auto 50%;translate:none;transform:translate(-50%,-50%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(520px,100vw - 32px);max-width:520px;height:min(584px,100dvh - 40px);max-height:calc(var(--choice-available,100dvh) - 24px);padding:28px;gap:20px;z-index:70;border-radius:16px;box-shadow:0 12px 40px #141d281a;border:1px solid var(--ds-border);background:var(--ds-surface);overflow:hidden;text-align:left;color:var(--ds-fg);font-family:var(--ds-header-font)}
+:is(#xt742,#xtmentee) .xt-overlay-anchor div:has(+ .ob-choice-panel) {background:rgb(15 23 32 / .58);backdrop-filter:none}
+:is(#xt742,#xtmentee) .ob-choice-panel[role=dialog] h2 {display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0;text-align:left;color:var(--ds-fg);font:500 20px/28px var(--ds-header-font);letter-spacing:.02em}
+:is(#xt742,#xtmentee) .ob-choice-panel>button:last-child {display:grid;place-items:center;position:absolute;inset:16px 16px auto auto;min-width:0;width:40px;height:40px;min-height:0;border-radius:50%;margin:0;padding:0;background:transparent;color:var(--ds-fg-secondary);opacity:1}
+:is(#xt742,#xtmentee) .ob-choice-panel>button:last-child:hover {background:var(--ds-surface-subtle)}
+:is(#xt742,#xtmentee) .ob-choice-panel>button:last-child svg {width:18px;height:18px}
+:is(#xt742,#xtmentee) .ob-choice-list {display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid var(--ds-border);border-radius:12px}
+:is(#xt742,#xtmentee) .ob-choice-list>div:first-child {flex:none;padding:12px}
+:is(#xt742,#xtmentee) .ob-choice-list>div:first-child>div {border-radius:8px}
+:is(#xt742,#xtmentee) .ob-choice-list>div:first-child>div:focus-within {border-color:var(--ds-brand-ink);box-shadow:0 0 0 1px var(--ds-brand-ink)}
+:is(#xt742,#xtmentee) .ob-choice-list input {height:40px;min-height:40px;background:transparent;color:var(--ds-fg);font:400 14px/20px var(--ds-header-font);border:0;outline:none;box-shadow:none;letter-spacing:.02em}
+:is(#xt742,#xtmentee) .ob-choice-list>div:nth-child(2) {min-height:0;max-height:none;flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:4px}
+:is(#xt742,#xtmentee) .ob-choice-list>div:nth-child(3):empty {display:none}
+:is(#xt742,#xtmentee) .ob-choice-list li label {margin:0;min-height:40px;text-align:start}
+:is(#xt742,#xtmentee) .ob-choice-actions {display:flex;justify-content:flex-end}
+:is(#xt742,#xtmentee) .ob-choice-panel .ob-done {height:var(--ds-action-height);min-width:var(--ds-action-min-width);padding-inline:var(--ds-action-padding-x);border-radius:var(--ds-action-radius);font:400 14px/20px var(--ds-header-font);letter-spacing:0;color:var(--ds-action-primary-fg);background:var(--ds-action-primary-bg);border:0;cursor:pointer}
+:is(#xt742,#xtmentee) .ob-choice-panel .ob-done:hover {background:var(--ds-action-primary-hover)}
+:is(#xt742,#xtmentee) :is(.ob-choice,.ob-choice-panel) button:focus-visible {outline:2px solid var(--ds-focus);outline-offset:2px;box-shadow:none}
+@media(max-width:639.98px){
+  :is(#xt742,#xtmentee) .ob-choices {gap:28px}
+  :is(#xt742,#xtmentee) .ob-choice .ob-add {height:44px;font-size:16px}
+  :is(#xt742,#xtmentee) .ob-choice .ob-chip {min-height:36px}
+  :is(#xt742,#xtmentee) .ob-choice-panel[role=dialog] {inset:auto 0 var(--choice-bottom,0px);width:100%;max-width:none;max-height:calc(var(--choice-available,100dvh) - max(12px,env(safe-area-inset-top)));height:min(74dvh,660px);transform:none;translate:none;gap:16px;padding:22px 20px max(20px,env(safe-area-inset-bottom));border:0;border-radius:20px 20px 0 0}
+  :is(#xt742,#xtmentee) .ob-choice-panel[role=dialog]>button:last-child {inset:15px 10px auto auto;width:44px;height:44px}
+  :is(#xt742,#xtmentee) .ob-choice-list li label {min-height:44px;padding-inline:18px}
+  :is(#xt742,#xtmentee) .ob-choice-list input {height:44px;min-height:44px;font-size:16px}
+  :is(#xt742,#xtmentee) .ob-choice-panel .ob-done {height:48px;width:100%;font-size:16px}
+  @media(prefers-reduced-motion:no-preference){
+    :is(#xt742,#xtmentee) .ob-choice-panel[role=dialog][data-state=open]{animation:ob-rise 180ms ease-out}
+    @keyframes ob-rise{from{transform:translateY(100%)}to{transform:none}}
+  }
+}
+@media(max-height:520px){:is(#xt742,#xtmentee) .ob-choice-panel[role=dialog] {padding-block:12px;gap:10px;height:calc(100dvh - 16px)}}
+/* Keep the same metrics after mentor-editor's generic nonempty alert rules apply. */
+#xt742 .native-step-panel .onboarding-frame-content .ob-field-error[role=alert] {display:block;margin:4px 0 0;min-height:20px;color:#b23723;font:500 14px/20px var(--ds-header-font);letter-spacing:0}
+:is(#xt742,#xtmentee) .ob-choice-panel .ob-choice-list li label>span {font:400 16px/24px var(--ds-header-font);letter-spacing:0}
+:is(#xt742,#xtmentee) .ob-choice-panel .ob-choice-list>div:nth-child(2)>div>button {min-height:48px;line-height:24px}
+:is(#xt742,#xtmentee) .ob-choice-panel .ob-choice-list>div:nth-child(2)>div>button>span:last-child {font:400 14px/20px var(--ds-header-font)}
+#xtmentee #stepBody .ob-career .p3-select-trigger[aria-invalid=true] {color:var(--ds-fg-secondary)}
+@media(max-width:767.98px){#xtmentee #stepBody .ob-career .p3-select-trigger {height:48px;min-height:48px;font-size:16px}}
+
+/* Keep all tags visible at normal phone sizes. Allow only the body to scroll
+   on smaller displays; the action bar and the 44px controls keep their size. */
+@media(max-width:639.98px){
+  :is(#xt742,#xtmentee) .onboarding-frame-content:has(.ob-choices) {padding-block:10px}
+  :is(#xt742,#xtmentee) .ob-choice-controls {row-gap:6px}
+}
+@media(max-height:680px){
+  :is(#xt742,#xtmentee) .onboarding-frame-content:has(.ob-choices) {padding-block:4px}
+  :is(#xt742,#xtmentee) .ob-choices {gap:12px}
+  #xt742 .native-step-panel .onboarding-frame-content:has(.ob-choices) h1 {margin-block-end:8px}
+  #xt742 .native-step-panel .ob-choice .ob-choice-error[role=alert] {margin:0}
+  #xtmentee .wizard-wrap[data-step-id=preferences] .wizard-card .step-intro {margin-bottom:0}
+  #xtmentee .wizard-wrap[data-step-id=preferences] .wizard-card .step-feedback {margin-bottom:4px}
+  #xtmentee .ob-choice .ob-choice-controls {margin-block-start:6px}
+}

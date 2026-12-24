@@ -33,6 +33,9 @@
       const form=id==='onboarding'?window.HUB_LEARNER_FORM:window.HUB_MENTOR_FORM;
       const view={...original(s,k),version:form.label,date:form.date,note:s.note};delete view.commit;return view;
     }
+    if(id==='mentor-welcome'&&['welcome','card-back'].includes(k)){
+      return {...original(s,k),version:'導師站 v108 · 完成小卡',date:window.HUB_MENTOR_FORM.date,commit:window.HUB_MENTOR_FORM.revision};
+    }
     const alias=window.hubScenarioDestination(id,k);
     if(alias)return source(page(alias.screen),alias.scenario);
     if(id==='mentor-calendar'&&(k==='schedule'||k==='empty'))return source(page('mentor-plans'),k==='empty'?'plan-schedule-empty':'plan-schedule');
@@ -104,25 +107,34 @@
   // welcomeSample('multi') deliberately clears about. Use the filled card to inspect the two-line bio.
   get('mentee-card-intro').examples['mentee-card']='many';
   get('mentee-card-intro').selector='.xt-member-card--mentee .member-detail-scroll:has(.fr-member-about)';
-  // #1021 applies to onboarding only, not post-registration profile editing.
-  {
-    const updates={
-    "onboarding-fields": "學員第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。導師第 3 步的服務和專業能力也各至少選 1 項。每欄最多 10 項。",
-    "mentee-preferences": "第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。每欄分開計數，最多 10 項。標題下方預留一行說明，驗證時只提示未填項目。",
-    "mentor-expertise": "第 3 步的服務與專業能力各選 1 至 10 項。按「下一步」後，未填欄位的說明會在原位改成必填提示。"
-};
-    for(const [id,text] of Object.entries(updates)){
-      const c=get(id); rules(id,text); c.mapping='#1021 · '+(id==='mentor-expertise'?'MentorOnboardingWizard':id==='mentee-preferences'?'MenteeOnboardingWizard':'StepHeading · MenteeOnboardingWizard · MentorOnboardingWizard');
-      c.changes=[{date,ticket:'1021',text},...c.changes.filter(x=>x.ticket!=='1021')].slice(0,8);
-    }
-    page('onboarding').note=updates['mentee-preferences'];page('mentor-form').note=updates['mentor-expertise'];
+  // Onboarding-only rules. Keep personal profile editing separate.
+  const onboardingDate=window.HUB_MENTOR_FORM.date;
+  const updates={
+    'mentor-expertise':'第 2 步須上傳本人照片。第 3 步將服務與專業能力上下排列，各選 1 至 10 項。未選時只在該欄標題下顯示錯誤。',
+    'mentee-preferences':'第 3 步至少勾選 1 個職位。第 4 步將技能與主題上下排列，各選 1 至 10 項。漏選時只在標題下顯示一句提醒。',
+    'onboarding-fields':'服務、技能和主題各選 1 至 10 項。桌機和平板以對話框選取，手機從底部展開。標籤可逐項移除。'
+  };
+  for(const [id,text] of Object.entries(updates)){
+    const c=get(id);rules(id,text);
+    c.mapping='#1069 · '+(id==='mentor-expertise'?'MentorOnboardingWizard':id==='mentee-preferences'?'MenteeOnboardingWizard':'OnboardingChoice');
+    c.catalogDate=onboardingDate;
+    c.changes=[{date:onboardingDate,ticket:'1069',text},...c.changes.filter(x=>x.ticket!=='1069')].slice(0,8);
   }
-  const frame=get('onboarding-frame');
-  frame.mapping='#1020 · '+mentor.label+'、'+learner.label+' · 初次建立資料';
-  rules('onboarding-frame','導師六步、學員四步。進度列與操作列固定在內容區上下，表單內容可捲動。','建立資料時只顯示精簡頁尾「© X-Talent」，不顯示一般頁尾的連結。');
-  if(!frame.changes.some(x=>String(x.ticket)==='1020'))frame.changes.unshift({ticket:'1020',date,text:frame.rules[1]});
+  page('onboarding').note=updates['mentee-preferences'];page('mentor-form').note=updates['mentor-expertise'];
+  const frame=get('onboarding-frame');frame.catalogDate=onboardingDate;
+  frame.mapping='#1070 · 導師站 v108、學員站 v37 · 新手引導';
+  rules('onboarding-frame','導師六步、學員四步。進度列與操作列固定在內容區上下，表單內容可捲動。','全站頁尾位於步驟卡外，往下捲動頁面即可看到「關於」、「相關連結」、「XChange 社群連結」與「支持開發團隊」。');
+  frame.changes.unshift({ticket:'1070',date:onboardingDate,text:frame.rules[1]});
+  const footer=get('home-footer');
+  for(const id of ['mentor-form','onboarding']){
+    if(!footer.screens.includes(id))footer.screens.push(id);
+    if(!page(id).components.includes(footer.id))page(id).components.push(footer.id);
+    footer.examples[id]='step-1';
+  }
+  get('mentor-guidelines').mapping=window.HUB_MENTOR_FORM.label+' · MentorOnboardingFields.tsx';
+  get('compact-picker').selector+=',#wizardForm .ob-choice';
   // The exit dialog belongs to both wizards. It is not the discard-changes dialog in profile editing.
-  frame.rules.push('區塊內不放 Notification。事先為提示預留空間，出現、更新或清除時，卡片尺寸與操作位置不變。');
+  frame.rules.push('區塊內不放 Notification。提示出現、更新或清除時，卡片大小與操作位置不變。');
   frame.rules.push('內容超出卡片時才顯示淺灰圓角捲軸。桌機 4px、手機 3px，拖曳區寬 24px。滑過時加深，拖曳時顯示品牌色。');scope(frame);
   const exit=get('onboarding-exit');
   Object.assign(exit,{name:'OnboardingLeaveDialog',label:'離開資料建立確認',catalogDate:date,

@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-17T15:22:39.078Z",
-  "revision": "chatgpt-site-2026-12-17-v52",
+  "syncedAt": "2026-12-24T12:11:39.604Z",
+  "revision": "preview-1069-2026-12-24",
   "designHubProductionUrl": "https://x-talent-design-hub.x-talent.workers.dev",
   "designHubPreviewUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev",
   "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev",
@@ -11,7 +11,7 @@
     "commit": "f7b83efbff666d8a0c5f7eee376a1e6f100b7cda",
     "url": "https://xtalent-mentor-742.bonny80.chatgpt.site/"
   },
-  "storybookSyncedAt": "2026-12-17T16:13:18.154Z",
+  "storybookSyncedAt": "2026-12-24T12:12:14.620Z",
   "repository": "Xchange-Taiwan/X-Talent-Design-Hub",
   "frontendRepo": "https://github.com/Xchange-Taiwan/X-Talent-Frontend",
   "frontendBaselineCommit": "c6c3660ae6c89263b15135e36060f43f162c01db",
@@ -78,8 +78,8 @@
       "pattern": 126,
       "reference": 1
     },
-    "totalStorybookStories": 785,
-    "trackedTicketsCount": 74
+    "totalStorybookStories": 796,
+    "trackedTicketsCount": 77
   },
   "tickets": [
     {
@@ -433,6 +433,21 @@
       "id": "985",
       "name": "不同身分的未讀聊聊提醒",
       "date": "2026-12-17"
+    },
+    {
+      "id": "1008",
+      "name": "新手引導欄位與年資格式",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "1069",
+      "name": "服務、技能與主題的多選操作",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "1070",
+      "name": "新手引導使用全站頁尾",
+      "date": "2026-12-24"
     }
   ],
   "screenGroups": [
@@ -1357,6 +1372,9 @@
       "description": "FR-01 · 表單與主要狀態",
       "module": "742",
       "tickets": [
+        "1069",
+        "1070",
+        "1008",
         "830",
         "961",
         "959",
@@ -1374,15 +1392,15 @@
         "984",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "導師站 v106 · 新手引導",
+      "date": "2026-12-24",
+      "version": "導師站 v108 · 新手引導",
       "node": null,
       "scenarios": [
         {
           "key": "step-1",
           "label": "1 · 姓名與 LinkedIn",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=1&entry=existing&preview=1&mode=play",
-          "sourceVersion": "導師站 v106 · 新手引導",
+          "sourceVersion": "導師站 v108 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-form&scenario=step-1&mode=play"
         },
@@ -1390,7 +1408,7 @@
           "key": "step-2",
           "label": "2 · 基本資料",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=2&entry=existing&preview=1&mode=play",
-          "sourceVersion": "導師站 v106 · 新手引導",
+          "sourceVersion": "導師站 v108 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-form&scenario=step-2&mode=play"
         },
@@ -1398,7 +1416,7 @@
           "key": "step-3",
           "label": "3 · 服務與專長",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=3&entry=existing&preview=1&mode=play",
-          "sourceVersion": "導師站 v106 · 新手引導",
+          "sourceVersion": "導師站 v108 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-form&scenario=step-3&mode=play"
         },
@@ -1406,7 +1424,7 @@
           "key": "step-4",
           "label": "4 · 工作經驗",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=4&entry=existing&preview=1&mode=play",
-          "sourceVersion": "導師站 v106 · 新手引導",
+          "sourceVersion": "導師站 v108 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-form&scenario=step-4&mode=play"
         },
@@ -1414,7 +1432,7 @@
           "key": "step-5",
           "label": "5 · 教育經歷",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=5&entry=existing&preview=1&mode=play",
-          "sourceVersion": "導師站 v106 · 新手引導",
+          "sourceVersion": "導師站 v108 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-form&scenario=step-5&mode=play"
         },
@@ -1422,7 +1440,7 @@
           "key": "step-6",
           "label": "6 · 個人連結",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=6&entry=existing&preview=1&mode=play",
-          "sourceVersion": "導師站 v106 · 新手引導",
+          "sourceVersion": "導師站 v108 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-form&scenario=step-6&mode=play"
         },
@@ -1467,10 +1485,11 @@
         "onboarding-navigation",
         "onboarding-frame",
         "mentor-expertise",
+        "home-footer",
         "onboarding-exit",
         "inbox-entry"
       ],
-      "note": "第 3 步的服務與專業能力各選 1 至 10 項。按「下一步」後，未填欄位的說明會在原位改成必填提示。",
+      "note": "第 2 步須上傳本人照片。第 3 步將服務與專業能力上下排列，各選 1 至 10 項。未選時只在該欄標題下顯示錯誤。",
       "frontendCode": "src/app/profile/[pageUserId]/edit/page.tsx",
       "sourceKind": "design",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=1&entry=existing&preview=1&mode=play",
@@ -1490,18 +1509,19 @@
         "890",
         "1004",
         "992",
+        "1008",
         "1009",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "導師站 v106",
+      "date": "2026-12-24",
+      "version": "導師站 v108 · 完成小卡",
       "node": null,
       "scenarios": [
         {
           "key": "welcome",
           "label": "建立成功 · 小卡正面",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=welcome&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v108 · 完成小卡",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-welcome&scenario=welcome&mode=play"
         },
@@ -1509,7 +1529,7 @@
           "key": "card-back",
           "label": "導師小卡背面",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=card-back&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v108 · 完成小卡",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-welcome&scenario=card-back&mode=play"
         },
@@ -1852,6 +1872,9 @@
       "route": "/auth/onboarding",
       "icon": "list-checks",
       "tickets": [
+        "1069",
+        "1070",
+        "1008",
         "836",
         "1000",
         "993",
@@ -1865,14 +1888,14 @@
         "1022",
         "984"
       ],
-      "date": "2026-12-17",
-      "version": "學員站 v35 · 新手引導",
+      "date": "2026-12-24",
+      "version": "學員站 v37 · 新手引導",
       "scenarios": [
         {
           "key": "step-1",
           "label": "1 · 個人資料",
           "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=steps&step=1&entry=register&preview=1&mode=play",
-          "sourceVersion": "學員站 v35 · 新手引導",
+          "sourceVersion": "學員站 v37 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=onboarding&scenario=step-1&mode=play"
         },
@@ -1880,7 +1903,7 @@
           "key": "step-2",
           "label": "2 · 職涯背景",
           "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=steps&step=2&entry=register&preview=1&mode=play",
-          "sourceVersion": "學員站 v35 · 新手引導",
+          "sourceVersion": "學員站 v37 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=onboarding&scenario=step-2&mode=play"
         },
@@ -1888,7 +1911,7 @@
           "key": "step-3",
           "label": "3 · 探索職位",
           "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=steps&step=3&entry=register&preview=1&mode=play",
-          "sourceVersion": "學員站 v35 · 新手引導",
+          "sourceVersion": "學員站 v37 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=onboarding&scenario=step-3&mode=play"
         },
@@ -1896,7 +1919,7 @@
           "key": "step-4",
           "label": "4 · 交流偏好",
           "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=steps&step=4&entry=register&preview=1&mode=play",
-          "sourceVersion": "學員站 v35 · 新手引導",
+          "sourceVersion": "學員站 v37 · 新手引導",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=onboarding&scenario=step-4&mode=play"
         }
@@ -1914,9 +1937,10 @@
         "onboarding-navigation",
         "onboarding-frame",
         "mentee-preferences",
-        "onboarding-exit"
+        "onboarding-exit",
+        "home-footer"
       ],
-      "note": "第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。每欄分開計數，最多 10 項。標題下方預留一行說明，驗證時只提示未填項目。",
+      "note": "第 3 步至少勾選 1 個職位。第 4 步將技能與主題上下排列，各選 1 至 10 項。漏選時只在標題下顯示一句提醒。",
       "sourceKind": "design",
       "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=steps&step=1&entry=register&preview=1&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=onboarding&mode=play"
@@ -5880,7 +5904,7 @@
         "mentee-edit": "default",
         "onboarding": "step-4"
       },
-      "selector": ".xt-compact-field .xt-compact-chip,#wizardForm .p3-interest-chip:has(button)",
+      "selector": ".xt-compact-field .xt-compact-chip,#wizardForm .ob-chip,#wizardForm .p3-interest-chip:has(button)",
       "system": {
         "origin": "variant",
         "label": "延伸對照",
@@ -10525,7 +10549,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=2&entry=existing&preview=1&mode=play",
       "story": "MentorGuidelinesCard",
-      "mapping": "導師站 v106 · app/MentorOnboardingFields.tsx、app/onboarding/role.js",
+      "mapping": "導師站 v108 · 新手引導 · MentorOnboardingFields.tsx",
       "sourceFile": "MentorOnboardingFields.tsx",
       "system": {
         "origin": "existing",
@@ -10556,7 +10580,7 @@
       "id": "compact-picker",
       "name": "CompactPicker",
       "label": "分類多選與標籤",
-      "selector": ".xt-compact-field",
+      "selector": ".xt-compact-field,#wizardForm .ob-choice",
       "kind": "業務元件",
       "screens": [
         "mentor-form",
@@ -16832,12 +16856,17 @@
         "onboarding": "step-4"
       },
       "rules": [
-        "學員第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。導師第 3 步的服務和專業能力也各至少選 1 項。每欄最多 10 項。"
+        "服務、技能和主題各選 1 至 10 項。桌機和平板以對話框選取，手機從底部展開。標籤可逐項移除。"
       ],
       "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=steps&step=4&entry=register&preview=1&mode=play",
       "selector": ".onboarding-frame-content",
-      "catalogDate": "2026-12-17",
+      "catalogDate": "2026-12-24",
       "changes": [
+        {
+          "date": "2026-12-24",
+          "ticket": "1069",
+          "text": "服務、技能和主題各選 1 至 10 項。桌機和平板以對話框選取，手機從底部展開。標籤可逐項移除。"
+        },
         {
           "date": "2026-12-17",
           "ticket": "1021",
@@ -16849,7 +16878,7 @@
           "text": "學員第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。導師第 3 步的服務和專業能力也各至少選 1 項。每欄最多 10 項。"
         }
       ],
-      "mapping": "#1021 · StepHeading · MenteeOnboardingWizard · MentorOnboardingWizard",
+      "mapping": "#1069 · OnboardingChoice",
       "system": {
         "origin": "variant",
         "label": "延伸對照",
@@ -17371,7 +17400,9 @@
         "mentee-card",
         "mentee-growth",
         "milestones",
-        "growth-report"
+        "growth-report",
+        "mentor-form",
+        "onboarding"
       ],
       "selector": "footer.xt-shared-footer",
       "catalogDate": "2026-12-17",
@@ -17403,7 +17434,9 @@
         "mentee-card": "default",
         "mentee-growth": "growth",
         "milestones": "growth",
-        "growth-report": "report-owner"
+        "growth-report": "report-owner",
+        "mentor-form": "step-1",
+        "onboarding": "step-1"
       },
       "code": null,
       "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/",
@@ -17487,11 +17520,16 @@
       "kind": "組合元件",
       "rules": [
         "導師六步、學員四步。進度列與操作列固定在內容區上下，表單內容可捲動。",
-        "建立資料時只顯示精簡頁尾「© X-Talent」，不顯示一般頁尾的連結。",
-        "區塊內不放 Notification。事先為提示預留空間，出現、更新或清除時，卡片尺寸與操作位置不變。",
+        "全站頁尾位於步驟卡外，往下捲動頁面即可看到「關於」、「相關連結」、「XChange 社群連結」與「支持開發團隊」。",
+        "區塊內不放 Notification。提示出現、更新或清除時，卡片大小與操作位置不變。",
         "內容超出卡片時才顯示淺灰圓角捲軸。桌機 4px、手機 3px，拖曳區寬 24px。滑過時加深，拖曳時顯示品牌色。"
       ],
       "changes": [
+        {
+          "ticket": "1070",
+          "date": "2026-12-24",
+          "text": "全站頁尾位於步驟卡外，往下捲動頁面即可看到「關於」、「相關連結」、「XChange 社群連結」與「支持開發團隊」。"
+        },
         {
           "ticket": "1020",
           "date": "2026-12-17",
@@ -17513,8 +17551,8 @@
         "onboarding"
       ],
       "selector": ".onboarding-frame",
-      "catalogDate": "2026-12-17",
-      "mapping": "#1020 · 導師站 v106、學員站 v35 · 初次建立資料",
+      "catalogDate": "2026-12-24",
+      "mapping": "#1070 · 導師站 v108、學員站 v37 · 新手引導",
       "system": {
         "origin": "existing",
         "label": "有案例",
@@ -17587,9 +17625,14 @@
       "label": "學員職位、技能與交流主題",
       "kind": "組合元件",
       "rules": [
-        "第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。每欄分開計數，最多 10 項。標題下方預留一行說明，驗證時只提示未填項目。"
+        "第 3 步至少勾選 1 個職位。第 4 步將技能與主題上下排列，各選 1 至 10 項。漏選時只在標題下顯示一句提醒。"
       ],
       "changes": [
+        {
+          "date": "2026-12-24",
+          "ticket": "1069",
+          "text": "第 3 步至少勾選 1 個職位。第 4 步將技能與主題上下排列，各選 1 至 10 項。漏選時只在標題下顯示一句提醒。"
+        },
         {
           "date": "2026-12-17",
           "ticket": "1021",
@@ -17610,8 +17653,8 @@
         "onboarding"
       ],
       "selector": ".onboarding-frame-content:has([data-testid=\"mentee-preference-panel\"])",
-      "catalogDate": "2026-12-17",
-      "mapping": "#1021 · MenteeOnboardingWizard",
+      "catalogDate": "2026-12-24",
+      "mapping": "#1069 · MenteeOnboardingWizard",
       "system": {
         "origin": "variant",
         "label": "延伸對照",
@@ -17647,9 +17690,14 @@
       "label": "導師服務與專業能力",
       "kind": "組合元件",
       "rules": [
-        "第 3 步的服務與專業能力各選 1 至 10 項。按「下一步」後，未填欄位的說明會在原位改成必填提示。"
+        "第 2 步須上傳本人照片。第 3 步將服務與專業能力上下排列，各選 1 至 10 項。未選時只在該欄標題下顯示錯誤。"
       ],
       "changes": [
+        {
+          "date": "2026-12-24",
+          "ticket": "1069",
+          "text": "第 2 步須上傳本人照片。第 3 步將服務與專業能力上下排列，各選 1 至 10 項。未選時只在該欄標題下顯示錯誤。"
+        },
         {
           "date": "2026-12-17",
           "ticket": "1021",
@@ -17665,8 +17713,8 @@
         "mentor-form"
       ],
       "selector": ".native-onboarding-fields:has([data-field=\"have_topic\"]):has([data-field=\"have_skill\"])",
-      "catalogDate": "2026-12-17",
-      "mapping": "#1021 · MentorOnboardingWizard",
+      "catalogDate": "2026-12-24",
+      "mapping": "#1069 · MentorOnboardingWizard",
       "system": {
         "origin": "variant",
         "label": "延伸對照",
@@ -21086,7 +21134,7 @@
       },
       "onboarding-fields": {
         "level": "組合元件",
-        "scope": "學員第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。導師第 3 步的服務和專業能力也各至少選 1 項。每欄最多 10 項。",
+        "scope": "服務、技能和主題各選 1 至 10 項。桌機和平板以對話框選取，手機從底部展開。標籤可逐項移除。",
         "reuse": []
       },
       "onboarding-navigation": {
@@ -21530,6 +21578,18 @@
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
       "date": "2026-12-17",
       "commit": "63fff9983b3339f65320ee223fbadd0bdd43cc1b"
+    },
+    "mentorOnboarding": {
+      "version": 108,
+      "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/",
+      "date": "2026-12-24",
+      "commit": "a4542bbbb40d1dedd24cd8181445d0b55c7ba960"
+    },
+    "menteeOnboarding": {
+      "version": 37,
+      "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/",
+      "date": "2026-12-24",
+      "commit": "6367d3c366bbe44eda55c6935bb1ca016a3d14f9"
     }
   },
   "legacyMentorRelease": {

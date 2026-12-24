@@ -2,9 +2,9 @@ import {welcomeSample} from './welcome-samples.js?v=a689975bc8d4';
 import {memberUrl} from './member-routes.js?v=e15a16313499';
 import {learnerFromAccount,withLearnerProfile} from './member-account.js?v=917fa339359d';
 import {readRoleAccount,saveRoleAccount,startRoleAccount,clearRoleAccount} from './role-account.js?v=f939149531ce';
-import {previewLearner} from './native-controls.js?v=e69ceb188620';
+import {previewLearner} from './native-controls.js?v=74ec6a49c8ac';
 import {startWizardVisit} from './wizard-visit.mjs?v=0b57ad108084';
-import {createHeader, mountCardInterests, mountStepFields, mountStepProgress, mountWizardScrollArea, openAvatarEditor} from './native-controls.js?v=e69ceb188620';
+import {createHeader, mountCardInterests, mountStepFields, mountStepProgress, mountWizardScrollArea, openAvatarEditor} from './native-controls.js?v=74ec6a49c8ac';
 import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.js?v=28fe20e74bdc';
 
 (async () => {
@@ -18,7 +18,14 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
   }
   const updateHeader=createHeader(header);
   function ensureWelcomeFooter(){
-    const node=document.querySelector('footer.auth-footer');if(node){const wrapper=document.createElement('div');node.replaceWith(wrapper);window.XTChrome.mount(wrapper,{footer:true,onSupport:()=>window.hubProduct.assign(memberUrl('mentor','?mode=play&scene=support'))})}
+    const node=document.querySelector('footer.auth-footer');
+    if(node){
+      const wrapper=document.createElement('div');wrapper.className='ob-footer';node.replaceWith(wrapper);
+      window.XTChrome.mount(wrapper,{footer:true,onSupport:()=>{
+        const href=memberUrl('mentor','?mode=play&scene='+(entry==='existing'?'support':'support-guest'));
+        if(view==='steps')openExit(href);else window.hubProduct.assign(href);
+      }});
+    }
   }
   const dialog = document.getElementById('exitDialog');
   const cfg = window.XTOnboardingRole || {role:'mentor',home:'/',guestHome:'/',steps:[]};
@@ -268,7 +275,7 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     </div>`;
     unmountProgress=mountStepProgress(form.querySelector('[data-step-progress]'),step.id,currentStep,steps.map(stepTitle),step.progressLabel||step.label);
     mountStep();
-    if(step.id==='directions'||step.id==='preferences')syncStepFeedback(form);
+    if(step.id==='directions')syncStepFeedback(form);
     scrollport.scrollTop=0;
   }
   function nextLink(kind){
@@ -299,8 +306,8 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     }
     unbindMemberCard?.();
     unbindMemberCard = undefined;
-    if(view==='complete')ensureWelcomeFooter();
     renderHeader();submitted=false;
+    if(view==='steps'||view==='complete')ensureWelcomeFooter();
     document.body.dataset.authView=view==='complete'&&completion&&completion.variant==='member'?'complete-member':view;
     main.classList.toggle('onboarding-frame-stage',view==='steps');
     document.title=view==='complete'?'學員資料建立完成 · X-Talent':view==='steps'?`${roles[role].name}資料建立 · X-Talent`:view==='login'?'登入 X-Talent':view==='choose'?'選擇身分 · X-Talent':'加入 X-Talent';
@@ -344,7 +351,11 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     saveDraft();
   }
   function makeCtx(){
-    return {openAvatarEditor,learner:learnerFromAccount(account),saveLearner,role,entry,method,track,home,guestHome,exitHome:entry==='existing'?existingExitHome():guestHome,data,form:formEl(),stepIndex:currentStep,
+    return {errors:()=>{
+        const step=steps[currentStep];
+        if(!['background','preferences'].includes(step?.id)||!formEl()?.querySelector('#stepBody[data-validated]'))return {};
+        return step.validate(data)||{};
+      },openAvatarEditor,learner:learnerFromAccount(account),saveLearner,role,entry,method,track,home,guestHome,exitHome:entry==='existing'?existingExitHome():guestHome,data,form:formEl(),stepIndex:currentStep,
       esc,attr:esc,get:key=>data[key],set:(key,value)=>{data[key]=value;saveDraft();updateSelectionError(key);return value;},error:(name,message)=>setFieldError(formEl(),name,message),
       refresh:refreshStep,render:refreshStep,go:index=>goStep(index),
       complete:opts=>completePage(typeof opts==='string'?{html:opts}:opts||{})};
@@ -372,41 +383,30 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     }catch(err){console.error('X-Talent onboarding step error',err);body.innerHTML='<p class="form-message">此步驟暫時無法載入。</p>';}
   }
   function groupByName(form,name){if(!form)return[];return Array.from(form.elements).filter(el=>el.name===name);}
-  // A reserved, unboxed line for guidance and validation. Preserve control associations.
-  const selectionKeys=['directions','want_skill','want_topic'];
+  // Keep one stable, accessible error line directly below the step title.
   function syncStepFeedback(form,errors={}){
     const step=steps[currentStep]?.id;
     if(!form||!['directions','preferences'].includes(step))return;
-    const msg=form.querySelector('#stepFeedback, .form-message');
-    if(!msg)return;
-    const names=selectionKeys.filter(key=>errors?.[key]);
-    const error=names.length>0;
-    const description=step==='directions'
-      ? (error?(errors.directions.includes('至少')?'請至少選 1 個職位，可複選':errors.directions):'至少選 1 個職位，可複選')
-      : names.length===2 && names.every(k=>errors[k].includes('至少'))
+    const msg=form.querySelector('#stepFeedback');if(!msg)return;
+    const missing=['want_skill','want_topic'].filter(key=>errors[key]);
+    const message=step==='directions' ? errors.directions||''
+      : missing.length===2 && missing.every(key=>errors[key].includes('至少'))
         ? '請至少選 1 個技能和 1 個主題'
-        : error ? names.map(k=>errors[k]).join('，')
-        : steps[currentStep].validate(data) ? '技能和主題各至少選 1 項' : '';
-    msg.dataset.tone=error?'error':'hint';
-    msg.dataset.invalidFields=names.join(' ');
-    if(msg.textContent!==description)msg.textContent=description;
-    for(const key of selectionKeys){
-      const targets=key==='directions'?groupByName(form,key):Array.from(form.querySelectorAll('[data-field="'+key+'"] .p3-picker > button'));
-      for(const el of targets){
-        if(names.includes(key)){
-          el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',msg.id);
-        }else if(el.getAttribute('aria-describedby')===msg.id){
-          el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');
-        }
-      }
+        : missing.map(key=>errors[key]).join('，');
+    msg.dataset.tone=message?'error':'';
+    if(message!==msg.textContent)msg.textContent=message;
+    if(step!=='directions')return;
+    for(const el of groupByName(form,'directions')){
+      if(errors.directions){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',msg.id)}
+      else {el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')}
     }
   }
   function updateSelectionError(name){
     const form=formEl(),step=steps[currentStep];
-    if(!form?.querySelector('#stepBody')||!selectionKeys.includes(name))return;
-    if(!form.querySelector('#stepBody[data-validated]')){syncStepFeedback(form);return;}
-    if(form.querySelector('#stepFeedback button')&&!step.validate(data))return;
-    syncStepFeedback(form,step.validate(data)||{});
+    if(!form?.querySelector('#stepBody[data-validated]')||!['directions','want_skill','want_topic'].includes(name))return;
+    const errors=step.validate(data);
+    if(!errors&&form.querySelector('#stepFeedback button'))return;
+    syncStepFeedback(form,errors||{});
   }
   function clearFieldError(form,name){
     const trigger=form?.querySelector('[data-xt-native-error="'+name+'"]');
@@ -415,6 +415,8 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     form?.querySelectorAll('.field-error').forEach(el=>{if(el.dataset.field===name)el.remove();});
   }
   function clearErrors(form){if(!form)return;
+    // Field-level feedback is owned by React in these two steps; do not remove its ARIA state.
+    if(form.id==='wizardForm'&&['background','preferences'].includes(steps[currentStep]?.id)){form.querySelector('#stepFeedback').replaceChildren();return;}
     for(const el of form.querySelectorAll('[aria-invalid=true]')){
       if(el.dataset.xtNativeError){el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');delete el.dataset.xtNativeError;}
       else clearFieldError(form,el.name);
@@ -491,9 +493,19 @@ const msg=form.querySelector('#stepFeedback, .form-message');if(msg)msg.innerHTM
   }
   function validateStep(form){
     clearErrors(form);capture(form);let err=nativeErrors(form), result=null;
-    if(['directions','preferences'].includes(steps[currentStep].id))form.querySelector('#stepBody').dataset.validated='';
+    if(['background','directions','preferences'].includes(steps[currentStep].id))form.querySelector('#stepBody').dataset.validated='';
     try{const step=steps[currentStep];if(typeof step.validate==='function')result=step.validate(data,form,makeCtx());}catch(e){console.error(e);result='請確認這個步驟的資料';}
-    if(['directions','preferences'].includes(steps[currentStep].id)&&!err&&(!result||typeof result==='object')&&result!==false){
+    if(['background','preferences'].includes(steps[currentStep].id)&&!err&&(!result||typeof result==='object')){
+      if(steps[currentStep].id==='preferences')syncStepFeedback(form,result||{});
+      form.querySelector('#stepBody').dispatchEvent(new Event('wizard-validate'));
+      if(result&&Object.values(result).some(Boolean)){
+        focusError(form);
+        if(steps[currentStep].id==='preferences')form.querySelector('.onboarding-frame-scroll').scrollTop=0;
+        return false;
+      }
+      return true;
+    }
+    if(steps[currentStep].id==='directions'&&!err&&(!result||typeof result==='object')&&result!==false){
       syncStepFeedback(form,result||{});
       if(result&&Object.values(result).some(Boolean)){
         focusError(form);const scroll=form.querySelector('.onboarding-frame-scroll');if(scroll)scroll.scrollTop=0;

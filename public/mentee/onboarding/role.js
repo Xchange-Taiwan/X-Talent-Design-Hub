@@ -39,8 +39,7 @@
   const steps=[
     {id:'identity',progressLabel:'頭像與姓名',label:'個人資料',title:'個人資料',subtitle:'',
       render(data,ctx) {
-        const guidance='可選 6 款預設頭像或上傳照片';
-        return `<div class="mt-identity"><div class="mt-avatar-section"><button type="button" class="mt-avatar-leading" id="mt-avatar-edit" aria-label="編輯頭像" aria-haspopup="dialog" aria-describedby="mt-avatar-hint"><img id="mt-avatar-preview" src="${ctx.attr(avatar(data))}" alt=""><span class="mt-avatar-controls"><strong>個人頭像</strong><span class="mt-upload-button">${camera}<span>編輯頭像</span></span><span id="mt-avatar-hint" class="mt-avatar-hint">${guidance}</span></span></button><div id="mt-avatar-error" class="mt-inline-error" role="status"></div></div>
+        return `<div class="mt-identity"><div class="mt-avatar-section"><button type="button" class="mt-avatar-leading" id="mt-avatar-edit" aria-label="編輯頭像" aria-haspopup="dialog"><img id="mt-avatar-preview" src="${ctx.attr(avatar(data))}" alt=""><span class="mt-avatar-controls"><strong>個人頭像</strong><span class="mt-upload-button">${camera}<span>編輯頭像</span></span></span></button><div id="mt-avatar-error" class="mt-inline-error" role="status"></div></div>
         <div class="xt-field field"><div class="mt-name-heading"><label for="name"><span class="mt-required" aria-hidden="true">*</span>姓名</label><span class="mt-count" id="mt-name-count">${Array.from(data.name||'').length} / 20</span></div>
           <input type="text" name="name" id="name" value="${ctx.attr(data.name||'')}" autocomplete="name" maxlength="20" placeholder="請輸入姓名" required aria-describedby="mt-name-count">
         </div></div>`;
@@ -77,8 +76,14 @@
       },
       validate(data){return !safeName(data.name)||Array.from(safeName(data.name)).length>20?{name:'請填寫 1–20 字的姓名'}:null;}
     },
-    {id:'background',progressLabel:'年資與產業',label:'職涯背景',title:'職涯背景',subtitle:'',optional:true,
-      nativeFields:true
+    {id:'background',progressLabel:'年資與產業',label:'職涯背景',title:'職涯背景',subtitle:'',
+      nativeFields:true,
+      validate(data){
+        const errors={};
+        if(!safeName(data.region))errors.region='請選擇地區';
+        if(!safeName(data.years))errors.years='請選擇工作年資';
+        return Object.keys(errors).length?errors:null;
+      }
     },
     {id:'directions',progressLabel:'目標職位',label:'探索方向',title:'探索職位',heading:'你想探索什麼職位？',subtitle:'',nativeFields:true,
       validate(data){
@@ -92,8 +97,8 @@
         const errors={};
         for(const [field,label] of [['want_skill','技能'],['want_topic','主題']]){
           const choices=array(data[field]);
-          if(!choices.some(safeName))errors[field]='請至少選擇一個'+label;
-          else if(choices.length>10)errors[field]='最多選擇 10 個'+label;
+          if(!choices.some(safeName))errors[field]='請至少選擇一項'+label;
+          else if(choices.length>10)errors[field]='最多選擇 10 項'+label;
         }
         return Object.keys(errors).length ? errors : null;
       },

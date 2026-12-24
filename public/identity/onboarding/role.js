@@ -5,7 +5,7 @@
   const resultKey = 'xtalent-onboarding-mentor-result-v1';
   const seedKey = 'xtalent-onboarding-mentor-seed-v1';
   const industries = [['software','軟體及網路相關業'],['design','設計及創意相關業']];
-  const locations = [['TWN','臺灣']];
+  const locations = [['TWN','台灣']];
   const seniority = [['BELOW_ONE_YEAR','1 年以下'],['ONE_TO_THREE','1–3 年'],['THREE_TO_FIVE','3–5 年'],['FIVE_TO_TEN','5–10 年'],['OVER_TEN_YEAR','10 年以上']];
   const topics = [['resume','履歷健檢'],['portfolio','作品集檢視'],['career','職涯規劃'],['interview','模擬面試'],['architecture','前端架構設計']];
   const skills = [['ui','UI Design'],['ux','UX Research'],['design','設計系統'],['figma','Figma'],['strategy','產品策略'],['collaboration','跨部門協作'],['react','React'],['typescript','TypeScript'],['next','Next.js'],['javascript','JavaScript'],['testing','軟體測試'],['system-design','系統設計']];
@@ -44,6 +44,13 @@
     const index=d.photoPreset;
     return {kind:'default',defaultIndex:Number.isInteger(index)&&index>=0&&index<6?index:0};
   }
+  // Only a photo accepted by the onboarding upload/crop control can be
+  // used for a new mentor. Social account pictures and presets are previews.
+  function uploadedPhoto(d){
+    if(d.photoUploaded!==true||typeof d.photo!=='string'||d.photo==='google-existing')return false;
+    if(/(?:mentor-google-demo|known-mentor\.jpg|default-avatar-|mentor-avatar-|avatars\/default_|googleusercontent\.com)/i.test(d.photo.slice(0,256)))return false;
+    return /^(?:data:image\/(?:jpeg|png|webp);base64,.+|https?:\/\/[^\s]+)$/i.test(d.photo);
+  }
   const steps=[
     {
       id:'identity',cue:'姓名與 LinkedIn',label:'歡迎註冊成為導師',title:'歡迎註冊成為導師',
@@ -51,11 +58,11 @@
     },
     {
       id:'profile',cue:'頭像與個人簡介',label:'基本資料',title:'基本資料',
-      validate:d=>{const errs=requireFields(d,[['location','請選擇地區'],['years_of_experience','請選擇工作年資'],['industry','請選擇產業'],['about','請填寫關於我']]);if(!d.guidelinesAccepted)errs.guidelinesAccepted='請同意導師規範';return Object.keys(errs).length?errs:null;}
+      validate:d=>{const errs=requireFields(d,[['location','請選擇地區'],['years_of_experience','請選擇工作年資'],['industry','請選擇產業'],['about','請填寫關於我']]);if(!uploadedPhoto(d))errs.photo='請上傳本人照片';if(!d.guidelinesAccepted)errs.guidelinesAccepted='請閱讀並勾選同意導師規範';return Object.keys(errs).length?errs:null;}
     },
     {
       id:'expertise',cue:'交流主題與技能',label:'服務與專長',title:'服務與專長',
-      validate:d=>{const errs={};if(list(d.have_topic).length<1)errs.have_topic='請至少選擇一個主題';if(list(d.have_topic).length>10)errs.have_topic='最多選擇 10 項服務';if(list(d.have_skill).length<1)errs.have_skill='請至少選擇一個技能';if(list(d.have_skill).length>10)errs.have_skill='最多選擇 10 項專業能力';return Object.keys(errs).length?errs:null;}
+      validate:d=>{const errs={};if(list(d.have_topic).length<1)errs.have_topic='請至少選擇一項服務';if(list(d.have_topic).length>10)errs.have_topic='最多選擇 10 項服務';if(list(d.have_skill).length<1)errs.have_skill='請至少選擇一項技能';if(list(d.have_skill).length>10)errs.have_skill='最多選擇 10 項技能';return Object.keys(errs).length?errs:null;}
     },
     {id:'work',cue:'職稱與公司',label:'工作經驗',title:'工作經驗',validate:d=>validateRecords(d,'work')},
     {id:'education',cue:'學校與科系',label:'教育經歷',title:'教育經歷',validate:d=>validateRecords(d,'edu')},
@@ -77,8 +84,9 @@
       }
     }
     const links=Object.fromEntries(['linkedin',...social.map(([key])=>key)].map((key,i)=>{let value=text(d[key]);const def=social.find(([k])=>k===key);if(def&&value&&!(key==='github'?githubOk(value):linkOk(value,def[3])))value='';if(key==='github'&&value&&!/^https?:\/\//i.test(value))value='https://'+value;return [key,{id:i+1,platform:key,url:value}];}));
+    if(!uploadedPhoto(d))return;
     const avatarSelection=draftAvatar(d);
-    const avatar=avatarSelection.kind==='uploaded'?avatarSelection.url:new URL('/identity/onboarding/assets/mentor-avatar-'+(avatarSelection.defaultIndex+1)+'.webp',location.href).href;
+    const avatar=avatarSelection.url;
     const profile={is_mentor:true,onboardingEntry:ctx?.entry||'existing',externalMentee:new URLSearchParams(location.search).get('from')==='mentee',name:text(d.name),avatar,avatarKind:avatarSelection.kind,avatarSelection,location:d.location,years_of_experience:d.years_of_experience,industry:d.industry,about:d.about,guidelinesAccepted:true,statement:'',have_topic:list(d.have_topic),have_skill:list(d.have_skill),work_experiences:mappedRecords(d,'work'),educations:mappedRecords(d,'edu'),...links};
     try{sessionStorage.setItem(resultKey,JSON.stringify(profile));sessionStorage.removeItem(seedKey);}catch{}
     return profile;
@@ -89,7 +97,7 @@
       if(params.get('entry')!=='existing')return params.get('method')==='google'?{photo:'google-existing'}:{};
       try {return JSON.parse(sessionStorage.getItem(seedKey)||'null')||{};}catch{return {};}
     },
-    draftAvatar,
+    draftAvatar, uploadedPhoto,
     fieldOptions:{industries,locations,seniority,topics,skills,social,rules},
     steps, finish
   };

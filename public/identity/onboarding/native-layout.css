@@ -110,3 +110,20 @@ body[data-auth-view=native-steps] #mentor-product.native-product>footer.auth-foo
 
 #xt742 .native-step-panel .mentor-guidelines:not(:has([role=alert])) {padding-block-end:calc(1.5rem + 2px)}
 #xt742 .native-step-panel .mentor-guidelines>.xt-inline-error {grid-column:1/-1}
+
+#xt742 .native-step-panel .ob-photo {display:flex;align-items:center;gap:20px;min-width:0}
+#xt742 .ob-photo .fr-portrait {flex:none;margin:0}
+#xt742 .ob-photo .ob-photo-copy {min-width:0;flex:1;display:block}
+#xt742 .ob-photo .ob-photo-heading {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#xt742 .ob-photo .ob-photo-heading strong {font:500 16px/24px var(--ds-header-font);white-space:nowrap}
+#xt742 .ob-photo .ob-photo-action {height:36px;min-height:36px;border-radius:16px;padding:0 14px;border:1px solid var(--ds-action-outline-border);color:var(--ds-action-outline-fg);background:white;font:400 14px/20px var(--ds-header-font)}
+#xt742 .ob-photo .ob-photo-action:hover {background:var(--ds-brand-subtle)}
+#xt742 .ob-photo .ob-photo-action[aria-invalid=true] {border-color:var(--ds-danger);color:#b23723}
+#xt742 .ob-photo-dialog .xt-avatar-editor-actions button:disabled {opacity:.45;cursor:not-allowed}
+#xt742 .ob-photo-dialog .xt-avatar-editor-actions {margin-block-start:8px}
+@media(max-width:639.98px){
+ #xt742 .native-step-panel .ob-photo {gap:14px;align-items:flex-start}
+ #xt742 .ob-photo .fr-portrait,#xt742 .ob-photo .fr-portrait .xt-editable-avatar {width:64px;height:64px;min-width:64px;min-height:64px}
+ #xt742 .ob-photo .ob-photo-heading {gap:8px}
+ #xt742 .ob-photo .ob-photo-action {height:40px;padding:0 12px}
+}
