@@ -57,7 +57,7 @@
       validate:d=>{const errs={};if(!text(d.name))errs.name='請輸入姓名';else if(Array.from(text(d.name)).length>20)errs.name='姓名最多 20 字';if(!text(d.linkedin))errs.linkedin='請輸入 LinkedIn 連結';else if(!linkedinOk(text(d.linkedin)))errs.linkedin='請輸入 LinkedIn 個人頁連結';return Object.keys(errs).length?errs:null;}
     },
     {
-      id:'profile',cue:'頭像與個人簡介',label:'基本資料',title:'基本資料',
+      id:'profile',cue:'基本資料',label:'基本資料',title:'基本資料',
       validate:d=>{const errs=requireFields(d,[['location','請選擇地區'],['years_of_experience','請選擇工作年資'],['industry','請選擇產業'],['about','請填寫關於我']]);if(!uploadedPhoto(d))errs.photo='請上傳本人照片';if(!d.guidelinesAccepted)errs.guidelinesAccepted='請閱讀並勾選同意導師規範';return Object.keys(errs).length?errs:null;}
     },
     {

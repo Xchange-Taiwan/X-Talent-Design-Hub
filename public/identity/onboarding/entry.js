@@ -4,7 +4,7 @@ if(learner){
   // The Hub serves both learner steps and the completion card under the same origin.
   window.hubProduct.replace('/mentee/onboarding/'+location.search+location.hash);
 }else{
-  const {mountMentorSteps,mountGuestHeader,mountGuestFooter}=await import('./native-mentor.js?v=ae90c3073f77');
+  const {mountMentorSteps,mountGuestHeader,mountGuestFooter}=await import('./native-mentor.js?v=caa1aec517fc');
   const product=document.getElementById('mentor-product');
   const steps=params.get('view')==='steps';
   if(steps && params.get('role')!=='mentee'){

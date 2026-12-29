@@ -860,8 +860,7 @@ body#xtmentee[data-auth-view=steps]>.ob-footer {grid-area:4/1;min-width:0;width:
 :is(#xt742,#xtmentee) .ob-choice-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;color:var(--ds-fg);font:500 16px/24px var(--ds-header-font);letter-spacing:0}
 :is(#xt742,#xtmentee) .ob-star {margin-inline-end:4px;color:var(--ds-danger);font-weight:500}
 :is(#xt742,#xtmentee) .ob-choice-count {font:400 14px/20px var(--ds-header-font);white-space:nowrap;letter-spacing:0;color:var(--ds-fg-secondary);font-variant-numeric:tabular-nums}
-#xt742 .native-step-panel .ob-choice .ob-choice-error[role=alert] {display:block;min-block-size:20px;margin:2px 0 4px;padding:0;font:500 14px/20px var(--ds-header-font);letter-spacing:0;color:#b23723}
-#xtmentee .ob-choice .ob-choice-controls {margin-block-start:12px}
+:is(#xt742 .native-step-panel,#xtmentee) .ob-choice .ob-choice-error[role=alert] {display:block;min-block-size:20px;margin:2px 0 4px;padding:0;font:500 14px/20px var(--ds-header-font);letter-spacing:0;color:#b23723}
 :is(#xt742,#xtmentee) .ob-choice-controls {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 :is(#xt742,#xtmentee) .ob-choice .ob-chip {display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ds-brand-ink);background:var(--ds-brand-subtle);font:400 14px/20px var(--ds-header-font);border-radius:var(--ds-radius-pill);padding:6px 10px;min-height:32px;max-width:100%;border:0;cursor:pointer;overflow-wrap:anywhere}
 :is(#xt742,#xtmentee) .ob-choice .ob-chip:hover {background:var(--ds-brand-weak)}
@@ -920,8 +919,6 @@ body#xtmentee[data-auth-view=steps]>.ob-footer {grid-area:4/1;min-width:0;width:
   :is(#xt742,#xtmentee) .onboarding-frame-content:has(.ob-choices) {padding-block:4px}
   :is(#xt742,#xtmentee) .ob-choices {gap:12px}
   #xt742 .native-step-panel .onboarding-frame-content:has(.ob-choices) h1 {margin-block-end:8px}
-  #xt742 .native-step-panel .ob-choice .ob-choice-error[role=alert] {margin:0}
-  #xtmentee .wizard-wrap[data-step-id=preferences] .wizard-card .step-intro {margin-bottom:0}
-  #xtmentee .wizard-wrap[data-step-id=preferences] .wizard-card .step-feedback {margin-bottom:4px}
-  #xtmentee .ob-choice .ob-choice-controls {margin-block-start:6px}
+  :is(#xt742 .native-step-panel,#xtmentee) .ob-choice .ob-choice-error[role=alert] {margin:0}
+  #xtmentee .wizard-wrap[data-step-id=preferences] .wizard-card .step-intro {margin-bottom:8px}
 }

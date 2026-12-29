@@ -248,12 +248,12 @@
   #xtmentee .wizard-card .step-body #name {height:48px;min-height:48px;font-size:16px}
 }
 
-/* The title, guidance and controls are three stable rows. No inline alerts or banners. */
+/* Only the position checklist has a shared validation message. */
 #xtmentee .step-feedback {margin:0;color:var(--ds-fg-secondary);font:400 1rem/1.5 var(--ds-header-font);letter-spacing:normal;text-align:start}
 #xtmentee .step-feedback:empty {display:none}
 #xtmentee .wizard-wrap:is([data-step-id=directions],[data-step-id=preferences]) .step-intro {margin-block-end:var(--ds-space-2)}
-#xtmentee .wizard-wrap:is([data-step-id=directions],[data-step-id=preferences]) .step-feedback {
-  display:block;min-block-size:1.5em;margin:0 0 var(--ds-space-6);text-wrap:pretty;
+#xtmentee .wizard-wrap[data-step-id=directions] .step-feedback {
+  display:block;min-block-size:1.5em;margin:0 0 12px;text-wrap:pretty;
 }
 #xtmentee .step-feedback[data-tone=error] {color:#b23723;font-weight:500}
 #xtmentee .step-feedback .text-action {font:inherit;min-block-size:1.5em;padding:0;margin-inline-start:.5em;text-decoration:underline}
@@ -289,9 +289,8 @@
   #xtmentee .wizard-wrap:is([data-step-id=directions],[data-step-id=preferences]) .onboarding-frame {--frame-inset:1rem}
 }
 
-/* Reserve a single error line even while empty. No second per-field message. */
-#xtmentee .wizard-wrap:is([data-step-id=preferences],[data-step-id=directions]) .step-feedback {display:block;min-block-size:1.5em;margin:0 0 12px}
-#xtmentee .wizard-wrap:is([data-step-id=preferences],[data-step-id=directions]) .step-intro {margin-bottom:4px}
+#xtmentee .wizard-wrap[data-step-id=directions] .step-intro {margin-bottom:4px}
+#xtmentee .wizard-wrap[data-step-id=preferences] .step-intro {margin-bottom:var(--ds-space-6)}
 #xtmentee .wizard-wrap[data-step-id=preferences] #stepTitle {font-weight:500;letter-spacing:.035em}
 #xtmentee #stepBody .ob-career {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
 #xtmentee #stepBody .ob-career>[data-field=industry] {grid-column:1/-1}

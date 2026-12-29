@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-24T12:12:14.620Z",
+  "syncedAt": "2026-12-29T06:24:20.724Z",
   "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev",
-  "totalStories": 796,
+  "totalStories": 799,
   "stories": [
     {
       "id": "業務模組元件-會員驗證-auth-authoperationlayout--credentials-surface",
@@ -317,6 +317,13 @@
       "name": "Mentee Completed View",
       "importPath": "./src/app/profile/card/ui.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilecardui--mentee-completed-view&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-profilecardui--mentee-completed-mobile-view",
+      "title": "業務模組元件/個人檔案(Profile)/ProfileCardUI",
+      "name": "學員完成頁手機版（按鈕上下排，#1002）",
+      "importPath": "./src/app/profile/card/ui.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-profilecardui--mentee-completed-mobile-view&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-profilecardui--fresh-mentee-preset-avatar-completed-view",
@@ -814,6 +821,13 @@
       "name": "最後一步（完成建立）",
       "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--last-step&viewMode=story"
+    },
+    {
+      "id": "基礎元件-表單-stepformshell--with-step-click-analytics",
+      "title": "基礎元件/表單/StepFormShell",
+      "name": "中間步驟：上一步／下一步送 GA 點擊（#1032）",
+      "importPath": "./src/components/form-stepper/StepFormShell.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E5%9F%BA%E7%A4%8E%E5%85%83%E4%BB%B6-%E8%A1%A8%E5%96%AE-stepformshell--with-step-click-analytics&viewMode=story"
     },
     {
       "id": "基礎元件-表單-stepformshell--submitting",
@@ -3460,6 +3474,13 @@
       "name": "Profile Size",
       "importPath": "./src/components/profile/reservation/ScheduleCalendar.stories.tsx",
       "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-schedulecalendar--profile-size&viewMode=story"
+    },
+    {
+      "id": "業務模組元件-個人檔案-profile-reservation-schedulecalendar--profile-booking-with-analytics",
+      "title": "業務模組元件/個人檔案(Profile)/Reservation/ScheduleCalendar",
+      "name": "Profile Booking With Analytics",
+      "importPath": "./src/components/profile/reservation/ScheduleCalendar.stories.tsx",
+      "iframeUrl": "https://x-talent-storybook.x-talent.workers.dev/iframe.html?id=%E6%A5%AD%E5%8B%99%E6%A8%A1%E7%B5%84%E5%85%83%E4%BB%B6-%E5%80%8B%E4%BA%BA%E6%AA%94%E6%A1%88-profile-reservation-schedulecalendar--profile-booking-with-analytics&viewMode=story"
     },
     {
       "id": "業務模組元件-個人檔案-profile-reservation-schedulecalendar--loading",

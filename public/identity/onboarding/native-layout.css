@@ -116,6 +116,13 @@ body[data-auth-view=native-steps] #mentor-product.native-product>footer.auth-foo
 #xt742 .ob-photo .ob-photo-copy {min-width:0;flex:1;display:block}
 #xt742 .ob-photo .ob-photo-heading {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #xt742 .ob-photo .ob-photo-heading strong {font:500 16px/24px var(--ds-header-font);white-space:nowrap}
+#xt742 .ob-photo .ob-photo-note {
+  display:block;
+  margin-block-start:6px;
+  font:400 14px/1.6 var(--ds-header-font);
+  color:var(--ds-fg-secondary);
+  text-wrap:balance;
+}
 #xt742 .ob-photo .ob-photo-action {height:36px;min-height:36px;border-radius:16px;padding:0 14px;border:1px solid var(--ds-action-outline-border);color:var(--ds-action-outline-fg);background:white;font:400 14px/20px var(--ds-header-font)}
 #xt742 .ob-photo .ob-photo-action:hover {background:var(--ds-brand-subtle)}
 #xt742 .ob-photo .ob-photo-action[aria-invalid=true] {border-color:var(--ds-danger);color:#b23723}

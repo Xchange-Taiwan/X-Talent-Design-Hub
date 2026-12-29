@@ -2,9 +2,9 @@ import {welcomeSample} from './welcome-samples.js?v=a689975bc8d4';
 import {memberUrl} from './member-routes.js?v=e15a16313499';
 import {learnerFromAccount,withLearnerProfile} from './member-account.js?v=917fa339359d';
 import {readRoleAccount,saveRoleAccount,startRoleAccount,clearRoleAccount} from './role-account.js?v=f939149531ce';
-import {previewLearner} from './native-controls.js?v=74ec6a49c8ac';
+import {previewLearner} from './native-controls.js?v=db9b98aba2ad';
 import {startWizardVisit} from './wizard-visit.mjs?v=0b57ad108084';
-import {createHeader, mountCardInterests, mountStepFields, mountStepProgress, mountWizardScrollArea, openAvatarEditor} from './native-controls.js?v=74ec6a49c8ac';
+import {createHeader, mountCardInterests, mountStepFields, mountStepProgress, mountWizardScrollArea, openAvatarEditor} from './native-controls.js?v=db9b98aba2ad';
 import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.js?v=28fe20e74bdc';
 
 (async () => {
@@ -188,7 +188,7 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     const saved=view==='complete'?completion?.member:null;
     header.dataset.memberNav=String(member&&active==='mentee');
     updateHeader({
-      auth:member,previewSession:!account||requested.get('preview')==='1',role:active,avatar:saved?.avatar||(existing&&data.avatarPhoto)||'./assets/header-'+active+(active==='mentor'?'.jpg':'.webp'),
+      auth:member,inboxIdentity:requested.get('preview')==='1'?{}:account?.identity||{},inboxId:account?.id,previewSession:!account||requested.get('preview')==='1',role:active,avatar:saved?.avatar||(existing&&data.avatarPhoto)||'./assets/header-'+active+(active==='mentor'?'.jpg':'.webp'),
       onNavigate:checkLeave,onHome:()=>checkLeave('https://xtalent-explore-proposal.bonny80.chatgpt.site/?role='+(member?'mentee':'guest')),
       onSearch:()=>checkLeave(view==='complete'?nextLink('search'):mentor(member?'?account=1&destination=search&mode=play':'?scene=auth-guest&mode=play')),
       onProfile:()=>checkLeave(memberProfile),onGrowth:()=>checkLeave(student('?scene=growth')),
@@ -275,7 +275,7 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     </div>`;
     unmountProgress=mountStepProgress(form.querySelector('[data-step-progress]'),step.id,currentStep,steps.map(stepTitle),step.progressLabel||step.label);
     mountStep();
-    if(step.id==='directions')syncStepFeedback(form);
+    if(step.id==='directions')syncDirectionFeedback(form);
     scrollport.scrollTop=0;
   }
   function nextLink(kind){
@@ -383,19 +383,11 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
     }catch(err){console.error('X-Talent onboarding step error',err);body.innerHTML='<p class="form-message">此步驟暫時無法載入。</p>';}
   }
   function groupByName(form,name){if(!form)return[];return Array.from(form.elements).filter(el=>el.name===name);}
-  // Keep one stable, accessible error line directly below the step title.
-  function syncStepFeedback(form,errors={}){
-    const step=steps[currentStep]?.id;
-    if(!form||!['directions','preferences'].includes(step))return;
+  function syncDirectionFeedback(form,errors={}){
     const msg=form.querySelector('#stepFeedback');if(!msg)return;
-    const missing=['want_skill','want_topic'].filter(key=>errors[key]);
-    const message=step==='directions' ? errors.directions||''
-      : missing.length===2 && missing.every(key=>errors[key].includes('至少'))
-        ? '請至少選 1 個技能和 1 個主題'
-        : missing.map(key=>errors[key]).join('，');
+    const message=errors.directions||'';
     msg.dataset.tone=message?'error':'';
     if(message!==msg.textContent)msg.textContent=message;
-    if(step!=='directions')return;
     for(const el of groupByName(form,'directions')){
       if(errors.directions){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',msg.id)}
       else {el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')}
@@ -403,10 +395,8 @@ import {bindMemberCard, memberCardFaces, memberNextAction} from './member-card.j
   }
   function updateSelectionError(name){
     const form=formEl(),step=steps[currentStep];
-    if(!form?.querySelector('#stepBody[data-validated]')||!['directions','want_skill','want_topic'].includes(name))return;
-    const errors=step.validate(data);
-    if(!errors&&form.querySelector('#stepFeedback button'))return;
-    syncStepFeedback(form,errors||{});
+    if(name!=='directions'||step.id!=='directions'||!form?.querySelector('#stepBody[data-validated]'))return;
+    syncDirectionFeedback(form,step.validate(data)||{});
   }
   function clearFieldError(form,name){
     const trigger=form?.querySelector('[data-xt-native-error="'+name+'"]');
@@ -496,17 +486,15 @@ const msg=form.querySelector('#stepFeedback, .form-message');if(msg)msg.innerHTM
     if(['background','directions','preferences'].includes(steps[currentStep].id))form.querySelector('#stepBody').dataset.validated='';
     try{const step=steps[currentStep];if(typeof step.validate==='function')result=step.validate(data,form,makeCtx());}catch(e){console.error(e);result='請確認這個步驟的資料';}
     if(['background','preferences'].includes(steps[currentStep].id)&&!err&&(!result||typeof result==='object')){
-      if(steps[currentStep].id==='preferences')syncStepFeedback(form,result||{});
       form.querySelector('#stepBody').dispatchEvent(new Event('wizard-validate'));
       if(result&&Object.values(result).some(Boolean)){
         focusError(form);
-        if(steps[currentStep].id==='preferences')form.querySelector('.onboarding-frame-scroll').scrollTop=0;
         return false;
       }
       return true;
     }
     if(steps[currentStep].id==='directions'&&!err&&(!result||typeof result==='object')&&result!==false){
-      syncStepFeedback(form,result||{});
+      syncDirectionFeedback(form,result||{});
       if(result&&Object.values(result).some(Boolean)){
         focusError(form);const scroll=form.querySelector('.onboarding-frame-scroll');if(scroll)scroll.scrollTop=0;
         return false;

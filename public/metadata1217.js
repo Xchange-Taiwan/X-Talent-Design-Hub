@@ -33,8 +33,11 @@
       const form=id==='onboarding'?window.HUB_LEARNER_FORM:window.HUB_MENTOR_FORM;
       const view={...original(s,k),version:form.label,date:form.date,note:s.note};delete view.commit;return view;
     }
+    if(id==='mentee-card'){
+      return {...original(s,k),version:'學員站 v39 · 完成小卡',date:window.HUB_LEARNER_FORM.date,commit:window.HUB_LEARNER_FORM.revision,note:s.note};
+    }
     if(id==='mentor-welcome'&&['welcome','card-back'].includes(k)){
-      return {...original(s,k),version:'導師站 v108 · 完成小卡',date:window.HUB_MENTOR_FORM.date,commit:window.HUB_MENTOR_FORM.revision};
+      return {...original(s,k),version:'導師站 v110 · 完成小卡',date:window.HUB_MENTOR_FORM.date,commit:window.HUB_MENTOR_FORM.revision,note:s.note};
     }
     const alias=window.hubScenarioDestination(id,k);
     if(alias)return source(page(alias.screen),alias.scenario);
@@ -109,9 +112,12 @@
   get('mentee-card-intro').selector='.xt-member-card--mentee .member-detail-scroll:has(.fr-member-about)';
   // Onboarding-only rules. Keep personal profile editing separate.
   const onboardingDate=window.HUB_MENTOR_FORM.date;
+  const cardMotion='觸控滑動時小卡維持 −1.5° 傾斜，點按可翻面。桌機滑鼠移入時轉正，移開後恢復傾斜。';
+  for(const id of ['mentor-welcome','mentee-card'])page(id).note=page(id).note.replace(/。?$/, '。')+cardMotion;
+  for(const id of ['member','mentee-welcome-brand-card'])get(id).rules.push(cardMotion);
   const updates={
-    'mentor-expertise':'第 2 步須上傳本人照片。第 3 步將服務與專業能力上下排列，各選 1 至 10 項。未選時只在該欄標題下顯示錯誤。',
-    'mentee-preferences':'第 3 步至少勾選 1 個職位。第 4 步將技能與主題上下排列，各選 1 至 10 項。漏選時只在標題下顯示一句提醒。',
+    'mentor-expertise':'第 2 步「基本資料」在上傳前顯示「預覽頭像不能代替本人照片」。未上傳時提示「請上傳本人照片」。第 3 步的服務與專業能力各選 1 至 10 項，漏選時各自提示。',
+    'mentee-preferences':'第 3 步至少勾選 1 個職位。第 4 步的技能與主題各選 1 至 10 項。按「完成建立」後，漏選的欄位分別顯示「請至少選擇一項技能」「請至少選擇一項主題」。每欄預留一行，補選後只清除該欄提示。',
     'onboarding-fields':'服務、技能和主題各選 1 至 10 項。桌機和平板以對話框選取，手機從底部展開。標籤可逐項移除。'
   };
   for(const [id,text] of Object.entries(updates)){
@@ -122,7 +128,7 @@
   }
   page('onboarding').note=updates['mentee-preferences'];page('mentor-form').note=updates['mentor-expertise'];
   const frame=get('onboarding-frame');frame.catalogDate=onboardingDate;
-  frame.mapping='#1070 · 導師站 v108、學員站 v37 · 新手引導';
+  frame.mapping='#1070 · 導師站 v110、學員站 v39 · 新手引導';
   rules('onboarding-frame','導師六步、學員四步。進度列與操作列固定在內容區上下，表單內容可捲動。','全站頁尾位於步驟卡外，往下捲動頁面即可看到「關於」、「相關連結」、「XChange 社群連結」與「支持開發團隊」。');
   frame.changes.unshift({ticket:'1070',date:onboardingDate,text:frame.rules[1]});
   const footer=get('home-footer');
