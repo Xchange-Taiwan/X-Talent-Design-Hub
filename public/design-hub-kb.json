@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-17T15:22:39.078Z",
-  "revision": "chatgpt-site-2026-12-17-v52",
+  "syncedAt": "2026-12-29T09:48:47.521Z",
+  "revision": "chatgpt-site-2026-12-17-v52-chat-v31",
   "designHubProductionUrl": "https://x-talent-design-hub.x-talent.workers.dev",
   "designHubPreviewUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev",
   "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev",
@@ -888,7 +888,7 @@
             "890",
             "985"
           ],
-          "version": "聊聊站 v30",
+          "version": "聊聊站 v31",
           "scenariosCount": 60,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&mode=play"
         }
@@ -2988,7 +2988,7 @@
       "id": "chat",
       "name": "站內聊聊",
       "group": "訊息與聯絡",
-      "description": "站內聊聊 v26 · 60 個完整互動情境",
+      "description": "站內聊聊 v31 · 60 個完整互動情境",
       "module": "chat",
       "tickets": [
         "654",
@@ -3005,14 +3005,14 @@
         "890",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "聊聊站 v30",
+      "date": "2026-12-29",
+      "version": "聊聊站 v31",
       "scenarios": [
         {
           "key": "list",
           "label": "雙欄／未選取對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/?scene=list",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=list&mode=play"
         },
@@ -3130,7 +3130,7 @@
           "key": "deleted-mentor",
           "label": "導師帳號已刪除",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=deleted-mentor",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=deleted-mentor&mode=play"
         },
@@ -3138,7 +3138,7 @@
           "key": "deleted-mentee",
           "label": "學員帳號已刪除",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=deleted-mentee",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=deleted-mentee&mode=play"
         },
@@ -3146,7 +3146,7 @@
           "key": "conversation",
           "label": "雙向對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=conversation",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=conversation&mode=play"
         },
@@ -3154,7 +3154,7 @@
           "key": "sending",
           "label": "傳送中",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=sending",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=sending&mode=play"
         },
@@ -3162,7 +3162,7 @@
           "key": "attachment-limit",
           "label": "10 個附件預覽",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachment-limit",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachment-limit&mode=play"
         },
@@ -3170,7 +3170,7 @@
           "key": "attachments-1",
           "label": "已送出 · 1 個附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments-1",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments-1&mode=play"
         },
@@ -3178,7 +3178,7 @@
           "key": "attachments-3",
           "label": "已送出 · 3 個附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments-3",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments-3&mode=play"
         },
@@ -3186,7 +3186,7 @@
           "key": "attachments-10",
           "label": "已送出 · 10 個附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments-10",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments-10&mode=play"
         },
@@ -3194,7 +3194,7 @@
           "key": "attachments",
           "label": "圖片與文件附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments&mode=play"
         },
@@ -3202,7 +3202,7 @@
           "key": "failure",
           "label": "文字傳送失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=failure&mode=play"
         },
@@ -3210,7 +3210,7 @@
           "key": "attachment-failure",
           "label": "附件上傳失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachment-failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachment-failure&mode=play"
         },
@@ -3218,7 +3218,7 @@
           "key": "drafts",
           "label": "文字與附件草稿",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=drafts",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=drafts&mode=play"
         },
@@ -3226,7 +3226,7 @@
           "key": "history-loading",
           "label": "向上載入歷史訊息",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=history-loading",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=history-loading&mode=play"
         },
@@ -3234,7 +3234,7 @@
           "key": "previews",
           "label": "預覽類型／跨年時間",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=previews",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=previews&mode=play"
         },
@@ -3242,7 +3242,7 @@
           "key": "empty",
           "label": "沒有對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=empty",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=empty&mode=play"
         },
@@ -3250,7 +3250,7 @@
           "key": "list-failure",
           "label": "列表載入失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=list-failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=list-failure&mode=play"
         },
@@ -3258,7 +3258,7 @@
           "key": "invalid-link",
           "label": "無效對話連結",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=invalid-link",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=invalid-link&mode=play"
         },
@@ -3266,7 +3266,7 @@
           "key": "forbidden-link",
           "label": "無權限對話連結",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=forbidden-link",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=forbidden-link&mode=play"
         },
@@ -3274,7 +3274,7 @@
           "key": "unread",
           "label": "未讀篩選",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=unread",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=unread&mode=play"
         },
@@ -3282,7 +3282,7 @@
           "key": "empty-unread",
           "label": "沒有未讀訊息",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=empty-unread",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=empty-unread&mode=play"
         },
@@ -3290,7 +3290,7 @@
           "key": "unread-99",
           "label": "99+ 未讀對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=unread-99",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=unread-99&mode=play"
         },
@@ -3298,7 +3298,7 @@
           "key": "search",
           "label": "搜尋姓名",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search&mode=play"
         },
@@ -3306,7 +3306,7 @@
           "key": "search-content",
           "label": "搜尋訊息內容",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search-content",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search-content&mode=play"
         },
@@ -3314,7 +3314,7 @@
           "key": "search-file",
           "label": "搜尋附件檔名／最早命中",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search-file",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search-file&mode=play"
         },
@@ -3322,7 +3322,7 @@
           "key": "search-short",
           "label": "搜尋不足 2 個字元",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search-short",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search-short&mode=play"
         },
@@ -3330,7 +3330,7 @@
           "key": "new",
           "label": "首次對話建議",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=new",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=new&mode=play"
         },
@@ -3338,7 +3338,7 @@
           "key": "first-failure",
           "label": "首次傳送失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=first-failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v31",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=first-failure&mode=play"
         },
@@ -21526,10 +21526,10 @@
       "commit": "a95041ac02b632176bec2ae5b1bb046be21f592f"
     },
     "chat": {
-      "version": 30,
+      "version": 31,
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
-      "date": "2026-12-17",
-      "commit": "63fff9983b3339f65320ee223fbadd0bdd43cc1b"
+      "date": "2026-12-29",
+      "commit": "5e56aaa397c6adaf44ccef8938b7c018ef3bb116"
     }
   },
   "legacyMentorRelease": {

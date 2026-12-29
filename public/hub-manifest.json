@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:22:39.078Z",
+  "updatedAt": "2026-12-29T09:48:47.521Z",
   "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev",
   "figmaSourceOfTruthUrl": "https://www.figma.com/design/caZJl0JBnxn0KZunPev0fX/",
   "devSiteUrl": "https://xtalentdev.vercel.app",
@@ -1028,11 +1028,11 @@
       "ticket": "#654 / #727 / #729 / #771 / #772 / #773 / #774 / #775 / #776 / #777 / #847 / #890 / #985",
       "status": "Approved",
       "author": "Bonny (@bonny8000)",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-29",
       "path": "./?view=screens&screen=chat&scenario=list&mode=play",
       "notes": "切換身分或開啟清單都不會標為已讀。只有開啟對話才會清除該筆未讀，另一個身分不受影響。一般預約和導師公開頁使用目前的產品畫面。過渡版、首次聯絡、權限限制及錯誤處理保留聊聊專用示範。",
-      "sourceCommit": "e46fc8354d8ae995b4022cf74eb3eac28f6da67f",
-      "sourceVersion": "聊聊站 v30",
+      "sourceCommit": "5e56aaa397c6adaf44ccef8938b7c018ef3bb116",
+      "sourceVersion": "聊聊站 v31",
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/?scene=list",
       "scenarios": [
         {
@@ -2097,6 +2097,12 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-29",
+      "ticket": "#654",
+      "title": "站內聊聊共用同一份程式與樣式",
+      "notes": "導師與學員分開保留未讀和草稿。桌機可直接返回原頁，手機先返回對話列表。"
+    },
+    {
       "date": "2026-12-17",
       "ticket": "#985",
       "title": "聊聊清單的返回提示",
@@ -2152,7 +2158,7 @@
     }
   ],
   "siteUrl": "https://x-talent-design-hub.x-talent.workers.dev",
-  "revision": "chatgpt-site-2026-12-17-v52",
+  "revision": "chatgpt-site-2026-12-17-v52-chat-v31",
   "summary": {
     "totalScreens": 38,
     "registeredScreenIds": 39,
@@ -2258,10 +2264,10 @@
       "commit": "a95041ac02b632176bec2ae5b1bb046be21f592f"
     },
     "chat": {
-      "version": 30,
+      "version": 31,
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
-      "date": "2026-12-17",
-      "commit": "63fff9983b3339f65320ee223fbadd0bdd43cc1b"
+      "date": "2026-12-29",
+      "commit": "5e56aaa397c6adaf44ccef8938b7c018ef3bb116"
     }
   }
 }

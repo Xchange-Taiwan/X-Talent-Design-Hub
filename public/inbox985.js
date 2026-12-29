@@ -14,9 +14,21 @@
   if(x.id==='identity-trigger'||x.id==='identity-switch'){x.examples['role-switch']=both;x.sourceUrl=source;x.rules=[rules[1],rules[2]];x.mapping='導師站 v106 · app/MentorHeader.tsx ／ #985';M.newDesigns[x.id].scope=x.rules.join(' ');if(x.id==='identity-switch')M.newDesigns[x.id].reuse=reuse.slice(2)}
  }
  role.note=role.note+'。'+rules.join('');chat.note=rules[2]+chat.note;
+ chat.version='聊聊站 v'+chat.version;
+ chat.sourceKind='design';
  const prev=window.hubScreenSource;
- const rev=s=>typeof s==='string'?s.replace(/導師站 v10[345]/g,'導師站 v106').replace(/學員站 v3[234]/g,'學員站 v35').replace(/首頁 v2[123]/g,'首頁 v24').replace(/三站共用 · v10[345]/g,'三站共用 · v106').replace(/聊聊站 v2[789]/g,'聊聊站 v30'):s;
- window.hubScreenSource=(s,k)=>{const info=prev(s,k);const r={...info,version:s.id==='chat'&&info.version===26?'聊聊站 v30':rev(info.version),note:rev(info.note)};if(s.id==='role-switch'&&k===both)return {...r,version:'導師站 v106',source,sourceKind:'design',note:role.note,date};if(s.id==='chat'&&k==='list')return {...r,source:'https://xtalent-chat-654.bonny80.chatgpt.site/?scene=list',version:'聊聊站 v30',date,note:chat.note};return r};
+ const rev=s=>typeof s==='string'?s.replace(/導師站 v10[345]/g,'導師站 v106').replace(/學員站 v3[234]/g,'學員站 v35').replace(/首頁 v2[123]/g,'首頁 v24').replace(/三站共用 · v10[345]/g,'三站共用 · v106'):s;
+ window.hubScreenSource=(s,k)=>{
+   const info=prev(s,k);
+   const r={...info,version:rev(info.version),note:rev(info.note)};
+   if(s.id==='role-switch'&&k===both)return {...r,version:'導師站 v106',source,sourceKind:'design',note:role.note,date};
+   if(s.id==='chat' && info.source?.startsWith('https://xtalent-chat-654.bonny80.chatgpt.site/')){
+     r.version=chat.version;
+     r.date=chat.date;
+     if(k==='list')return {...r,source:'https://xtalent-chat-654.bonny80.chatgpt.site/?scene=list',note:chat.note};
+   }
+   return r;
+ };
  for(const p of D.screens){p.version=rev(p.version);p.note=rev(p.note)}for(const c of D.components){c.mapping=rev(c.mapping)}
 })();
 (()=>{
