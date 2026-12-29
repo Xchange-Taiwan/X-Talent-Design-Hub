@@ -42,7 +42,7 @@
   group('public-profile','840',mentor,[
     ['BookingPlanCard','會談方案卡','.xc-plan-option .xc-plan-card','default','公開頁與本人頁共用時長、名稱、費用和說明。公開頁可選擇方案。本人頁採一致的中性卡面，從方案欄管理時段。'],
     ['CalendarSlots','日期與可預約時段','.xc-calendar-slots','booking-paid','選取日期後顯示對應時段。'],
-    ['QuestionnaireFields','方案事前問卷','.xc-questionnaire','booking-paid','只列導師自訂題目，未設定題目時省略。'],
+    ['QuestionnaireFields','方案事前問卷','.xc-questionnaire','booking-paid','只列文字題與單選題，連結可貼在文字題。沒有題目時省略問卷。'],
     ['BookingSelection','預約視窗與方案摘要','.xc-booking-dialog','booking-free','同一視窗選擇時段、作答並送出。'],
     ['RoleBookingNotice','預約身分提醒','.xc-booking-role-toast','public-mentor','導師嘗試預約時停留原頁，以可關閉浮動通知提醒切換身分。'],
     ['LevelPopover','等級徽章與說明','.mp-level-group','default','點擊等級旁圖示查看級距。'],
@@ -67,7 +67,7 @@
     ['PlanListRow','方案管理列','.xm-plan-row','plans-filled','查看價格、狀態，進入編輯。'],
     ['PlanEditor','方案編輯與預覽','.xm-plan-editor-layout','plan-paid','編輯內容與側欄方案預覽連動。'],
     ['PlanQuestions','自訂問卷編輯器','.fr-plan-question','plan-paid','支援文字題、單選題及選項。'],
-    ['PlanSchedule','開放時段類型','.xm-schedule-choice','plan-paid','選擇共用或自訂開放時段。'],
+    ['PlanSchedule','開放時段類型','.xm-schedule-choice','plan-paid','只顯示「套用可預約時段」。單選框在左、文字在右，垂直置中。免費方案至少須提前 48 小時。'],
     ['AvailabilityGrid','每週開放時段表','.fr-time-grid','plan-schedule','依星期與時間調整可預約區段。'],
     ['AvailabilityOverrides','指定日期時段','.xm-date-fields','plan-schedule','日期設定與一般週時段分開維護。'],
     ['BankRequired','收費方案收款提示','.fr-plan-bank-dialog','plan-paid-no-bank','收款帳戶未完成時提供設定入口。']
@@ -103,7 +103,7 @@
     ['MentorRecommendations','同職能導師推薦','.p2-recommendations','mentee-history','從歷史紀錄開啟推薦導師的公開頁。']
   ]);
   group('mentee-profile','828',mentor,[
-    ['DirectionTabs','學員交流偏好','[data-mentee-preferences]','default','職位、技能與主題分別多選，移除職位仍保留已選的技能與主題','MenteePreferenceSection'],
+    ['DirectionTabs','學員交流偏好','[data-mentee-preferences]','default','職位可清空，最多 10 個。每個職位的技能和主題各選 1–10 項。移除職位並儲存時清除該職位的選擇。','MenteePreferenceSection'],
     ['WatchedPositions','關注的職位','.mentee-position-list','default','顯示學員關注的職位，技能與主題分開呈現','MenteeWatchedPositionsCard'],
     ['MenteeSummary','學員摘要列','.mp-summary','default','依已填欄位呈現經驗、地點與方向數量。','MenteeSummaryBar'],
     ['SocialLinks','個人連結圖示列','.xt-social-links','default','顯示已設定之社群與個人網站。','PersonalLinksGrid'],
@@ -249,7 +249,7 @@
   group('mentor-plans','837',mentor,[
     ['PlanPreview','方案編輯即時摘要','.xm-plan-summary','plan-paid','依目前輸入呈現方案名稱、時長、價格等資料。'],
     ['ScheduleLegend','預約時段圖例','.xm-availability-legend','plan-schedule','已預約時段以斜線標示，調整開放時段只影響新預約。'],
-    ['QuestionType','問卷回答類型','.fr-questionnaire-trigger','plan-paid','方案編輯時可選擇文字、單選或連結題。']
+    ['QuestionType','問卷回答類型','.fr-questionnaire-trigger','plan-paid','只提供文字題與單選題。文字題可直接貼上連結。']
   ]);
   group('team-support','829',mentor,[
     ['ContributionSummary','捐贈與贊助明細','.p2-contribution-summary','support-checkout','列出此筆收款對象與金額。'],
@@ -259,7 +259,7 @@
   group('mentor-search','839',mentor,[
     ['PoolSearch','導師關鍵字搜尋','.p2-search-bar','mentor-search','搜尋職位、公司或領域，送出後更新導師清單。'],
     ['PoolPopularJobs','熱門職位快捷篩選','.p2-popular','mentor-search','點職位更新關鍵字與符合條件的導師。'],
-    ['PoolFilters','導師技能、主題及產業篩選','.p2-filter-dialog','mentor-search-filters','技能、主題可複選，產業單選；套用後回到導師列表。'],
+    ['PoolFilters','導師技能、主題及產業篩選','.p2-filter-dialog','mentor-search-filters','技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。'],
     ['MentorCardTag','導師卡主題標籤','.p2-card-tags > span,.f753-tags > span','default','主題名稱以淺灰底、深色字的無框膠囊呈現。標籤依空間換行，剩餘數量以 +N 顯示。','Tag'],
     ['PoolCard','搜尋結果導師卡','.p2-mentor-card,.f753-card','mentor-search','顯示職稱、公司、擅長方向與收藏狀態，可開啟同一位導師的公開頁。'],
     ['PoolEmpty','導師搜尋無符合結果','.p2-empty','mentor-search-empty','保留搜尋條件，提供清除篩選的入口。']
@@ -438,7 +438,7 @@
   const directoryContracts={
     'favorites-header':{ticket:'890',scene:'mentor-search',rules:['訪客顯示登入與註冊。會員顯示聊聊、通知及帳號選單。','寬度不足時，次要導覽收進選單。']},
     'account-menu':{ticket:'890',scene:'role-shared',rules:['帳號選單底部分隔線下方顯示目前身分與切換操作。','共用頁可原地切換，選單持續顯示。我的收藏顯示筆數並連至收藏清單。']},
-    'mentor-filter':{ticket:'839',scene:'mentor-search-filters',rules:['技能與主題可複選，產業單選。套用後顯示符合任一選取條件的導師。','可單獨移除已套用條件，或清除全部。']}
+    'mentor-filter':{ticket:'839',scene:'mentor-search-filters',rules:['技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。','可單獨移除已套用條件，或清除全部。']}
   };
   for(const [id,details] of Object.entries(directoryContracts)){
     const c=D.components.find(c=>c.id===id);
@@ -487,7 +487,7 @@
     ['level-progress', 'mentor-level-progress', 'MentorLevelProgress', 'GrowthComponents.tsx', [746], ['growth-l1','growth-l2','growth-l5','growth-refund','growth-boundary','growth-promoted']],
     ['level-roadmap', 'mentor-level-milestones', 'LevelMilestones', 'GrowthComponents.tsx', [746], ['growth-l2','growth-l5']],
     ['shared-availability-editor', 'shared-availability', 'SharedAvailabilityEditor', 'SharedAvailability.tsx', [837], ['plans-filled','plans-empty','plans-migrated','components']],
-    ['plan-schedule', 'plan-schedule-choice', 'PlanScheduleChoice', 'PlanSchedule.tsx', [837], ['plan-new','plan-edit','plan-custom']],
+    ['plan-schedule', 'plan-schedule-choice', 'PlanScheduleChoice', 'PlanSchedule.tsx', [837], ['plan-new','plan-edit']],
     ['threshold-card', 'payout-threshold', 'ThresholdCard', 'CommerceUI.tsx', [843], ['income-empty','income-below-threshold','income','income-above-ceiling']],
     ['revenue-trend', 'income-chart', 'IncomeChart', 'IncomeVisuals.tsx', [843], ['income','income-empty']],
     ['revenue-metrics', 'income-summary', 'IncomeSummary', 'RevenueOverview.tsx', [843], ['income','income-empty','components']],

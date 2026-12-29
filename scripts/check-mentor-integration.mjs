@@ -23,6 +23,8 @@ for (const screen of original) {
   for(const [key,label] of screen.scenarios)assert.equal(current.scenarios.find(([k])=>k===key)?.[1],label);
   if(!routes[screen.id])assert.deepEqual(JSON.parse(JSON.stringify(current)),screen);
 }
+// Ticket ownership follows the page. A mentee can also use search, favorites and history.
+const pages={favorites:'#753',history:'#834','mentor-reservations':'#842','mentee-reservations':'#834','mentor-search':'#839','public-profile':'#840','mentee-profile':'#828','mentee-edit':'#828','mentor-form':'#830','mentor-calendar':'#830','mentor-welcome':'#830'};
 for(const [id,entry] of Object.entries(routes)){
   const screen=data.screens.find(s=>s.id===id);
   for(const key of Object.keys(entry.scenes)){
@@ -30,7 +32,7 @@ for(const [id,entry] of Object.entries(routes)){
     const page=context.window.mentorEntryPath(id,key)+'index.html';
     assert.ok(existsSync(new URL(page,root)),page);
   }
-  assert.equal(entry.ticket,flows[id]??(id==='public-profile'?'#840':entry.role==='mentee'?'#828':'#830'));
+  assert.equal(entry.ticket,flows[id]??pages[id],id);
 }
 assert.equal(routes['mentor-form'].scenes['owner-edit'],'owner-edit');
 assert.equal(routes['mentee-edit'].scenes.default,'mentee-edit');
@@ -39,6 +41,9 @@ assert.equal(data.screens.find(s=>s.id==='mentor-calendar').name,'我的導師�
 assert.equal(routes['mentor-plans'].scenes['plan-schedule'],'plan-schedule');
 assert.equal(routes['mentor-calendar'].sourceScreen,'public-profile');
 assert.equal(routes['public-profile'].scenes.default,'public-plans');
+assert.ok(!Object.hasOwn(routes['mentor-plans'].scenes,'plan-custom'));
+for(const scene of ['plan-new','plan-edit','plans-migrated'])assert.equal(routes['mentor-plans'].scenes[scene],scene);
+for(const scene of ['booking-paid','public-no-plans','public-unavailable'])assert.equal(routes['public-profile'].scenes[scene],scene);
 const {hashes} = JSON.parse(read('mentor/source.json'));
 for(const [file,expected] of Object.entries(hashes))assert.equal(createHash('sha256').update(read('mentor/'+file)).digest('hex'),expected);
 console.log('Mentor integration passed: unique routes, role contracts, legacy scenarios and imported assets.');
