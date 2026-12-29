@@ -1,7 +1,7 @@
 {
   "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
   "hashes": {
-    "app.js": "37925de55a5f276b608e42fbb277b5beae3651c19e8587bcb402fe5ea550eb5c",
+    "app.js": "b570c416a1a60711842ab3ee8cbd19dd23cec425ddd3d5d6ddcfb85cb399a3b8",
     "app.css": "198ee42f999b0867f62679a2d157816aa7edf2120631e6d2aea39fa145da7806"
   },
   "overlay": "scripts/mentor-hub.patch",
