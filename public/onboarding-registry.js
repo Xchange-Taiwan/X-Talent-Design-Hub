@@ -39,7 +39,7 @@
   };
   flatPreferences.rules.push('每項標題旁顯示自己的「已選 X / 10」','可移除的已選標籤使用 CompactCategoryPicker 的 brand-100 底色與 brand-700 文字');
   map.newDesigns[flatPreferences.id]={
-    level:'既有延伸',scope:'標題與各自的已選數量並列，職位、技能與主題可分別編輯',
+    level:'既有延伸',scope:'技能和主題依職位分組，各自顯示已選數量和漏選提醒。',
     reuse:[
       story('MenteePreferenceSection','editor-counts-and-required','個人頁編輯'),
       story('MenteePreferenceSection','wizard-positions-only','引導中的職位選擇'),
@@ -85,8 +85,8 @@
   mentorCard.note = 'D-2 導師完成小卡可翻面，並提供設定時段和前往導師頁';
   menteeForm.note = '第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。每欄分開計數，最多 10 項。';
   menteeCard.note = '完成頁標題下方顯示「接下來，找一位導師聊聊吧」，完成卡可翻面並提供編輯入口，下方依序為「開始尋找導師」及「前往個人頁」';
-  screen('mentee-profile').note='關注職位與交流偏好取自同一位學員，職位、技能與主題各自獨立';
-  screen('mentee-edit').note='編輯三份學員清單，刪除職位會保留已選技能與主題';
+  screen('mentee-profile').note='個人頁彙整各職位的技能與主題。清空職位並儲存後顯示「尚未選擇職位」。';
+  screen('mentee-edit').note='編輯時地區和工作年資必填，漏填會在各欄下提示。職位可選 0–10 個，每個職位各選 1–10 項技能與主題。儲存時一併移除已刪職位的選擇。';
   screen('role-switch').note='學員首次切換為導師時先說明完成必填資料後即為 L1 並公開於搜尋，關閉提醒可稍後建立';
 
   window.hubOnboardingEntry = (id, scenario) => {
