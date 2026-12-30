@@ -69,7 +69,6 @@
    ["plan-paid","新增方案 · 收費／問卷"],
    ["plan-paid-no-bank","收費上架 · 未設定收款帳戶"],
    ["plan-edit","原地編輯方案"],
-   ["plan-custom","指定開放時段 · 後續版本設計預覽"],
    ["plans-migrated","原有時段 · 一般預約"],
    ["plan-schedule","設定可預約時段"],
    ["plan-schedule-empty","尚未設定可預約時段"],

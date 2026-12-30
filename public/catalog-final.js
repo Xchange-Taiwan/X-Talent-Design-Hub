@@ -18,7 +18,7 @@
  sample('avatar','onboarding','step-1');sample('chip','onboarding','step-4');
  c('checkbox').selector=c('checkbox').selector.replace('input[type="checkbox"]:not(', 'input[type="checkbox"]:not(.mt-job-option input,');
  add('checkbox','.mt-job-option input[type="checkbox"] + .mt-job-mark');
- add('chip','#wizardForm .p3-interest-chip:has(button)');
+ add('chip','#wizardForm .ob-chip,#wizardForm .p3-interest-chip:has(button)');
  add('textarea','.xt-card[role="dialog"] textarea[data-field="comment"]');
  const owner='.mp-owner-actions button.mp-action[aria-label="編輯資料"],:is(.mp-owner-actions,.mp-actions) button.mp-backend-action';
  add('button',owner);add('context-action',owner+',.mp-actions .mp-action[aria-label="聯絡導師"]');
@@ -34,7 +34,7 @@
    return {target,prepare(d){if(target(d))return true;const yes=first(d,'.xt-card input[data-field="answer"][value="yes"]');if(!yes)return false;if(!yes.checked){yes.click();return false;}first(d,'.xt-card [data-action="next"]:not(:disabled)')?.click();return false;}};
   }
   if(screen==='onboarding'&&id==='chip'&&scenario==='step-4'){
-   const target=d=>first(d,'#wizardForm .p3-interest-chip:has(button)');let started=false;
+   const target=d=>first(d,'#wizardForm .ob-chip,#wizardForm .p3-interest-chip:has(button)');let started=false;
    return {target,prepare(d){const modal=first(d,'[role=dialog][data-state=open]');if(modal){const checked=first(modal,'[role=checkbox][aria-checked=true]');if(!checked)first(modal,'[role=checkbox]:not(:disabled)')?.click();else first(modal,'button','完成')?.click();return false;}
     if(first(d,'[role=dialog]'))return false;if(target(d))return true;const open=first(d,'button','新增技能');if(open&&!started){started=true;open.click();}return false;}};
   }

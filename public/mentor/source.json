@@ -1,7 +1,7 @@
 {
   "sourceCommit": "dbc28b1984955a6f3f1b8686e7555c9b3cc01259",
   "hashes": {
-    "app.js": "b570c416a1a60711842ab3ee8cbd19dd23cec425ddd3d5d6ddcfb85cb399a3b8",
+    "app.js": "c70793e571e46d508a96782dff0e609e03e9c2153d694443675e21328f2dfa59",
     "app.css": "198ee42f999b0867f62679a2d157816aa7edf2120631e6d2aea39fa145da7806"
   },
   "overlay": "scripts/mentor-hub.patch",
@@ -22,5 +22,15 @@
     ],
     "sourceIndexSha256": "84ef8646a5da49cd401f6ab4187c52ecad5a8409b031ab5c442bf43d347294b1",
     "cssSha256": "17e8e66ccd06f65be1f2dadcddc53121a82d6ea8dcce6e0b89da6d5ba344403c"
+  },
+  "questionnaire": {
+    "ticket": 840,
+    "sourceVersion": 111,
+    "sourceCommit": "dd8d4bd757298e212d36f6dae03193ee90884a02",
+    "files": [
+      "CommerceUI.tsx",
+      "commerce-model.ts",
+      "profile-fixture.ts"
+    ]
   }
 }

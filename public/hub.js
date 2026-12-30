@@ -24,12 +24,13 @@
  }
  const linkedComponent=D.components.find(component=>component.id===q.get('component'));
  const S={view:(q.get('view')==='library'||linkedComponent)?'library':'screens',ticket:validTicket(q.get('ticket'))?q.get('ticket'):'all',screen:q.get('screen')||linkedComponent?.screens[0]||(q.get('scene')==='landing'?'home':'history'),device:['desktop','tablet','mobile'].includes(q.get('device'))?q.get('device'):(innerWidth<620?'mobile':'desktop'),mode:q.get('mode')==='inspect'?'inspect':'play',scenario:q.get('scenario'),component:null,available:[],ready:false};
+ if(S.screen==='mentor-plans'&&S.scenario==='plan-custom')S.scenario='plan-new';
  if(S.screen==='mentor-audit'){S.screen='mentor-form';S.scenario='fresh';S.ticket='all';}
  if(S.screen==='onboarding'&&/^step[1-5]$/.test(S.scenario))S.scenario='step-'+Math.min(4,Number(S.scenario.slice(4)));
  // Old product-only links may have a scene but no Hub catalog key.
  if(!q.has('screen')&&!linkedComponent&&q.has('scene')){
   const key=q.get('scene');
-  const fixed={'public-plans':['public-profile','default'],'auth-guest':['mentor-search','guest'],'mentor-search':['mentor-search','default'],'plans-availability':['mentor-plans','plan-schedule'],'owner-filled':['mentor-calendar','owner'],'owner-edit':['mentor-form','owner-edit'],'profile':['mentee-profile','default'],'profile-edit':['mentee-edit','default'],'profile-empty':['mentee-profile','empty'],'mentee-profile':['mentee-profile','default'],'mentee-edit':['mentee-edit','default'],'mentee-profile-empty':['mentee-profile','empty'],'mentee-avatar':['mentee-edit','avatar'],'growth':['mentee-growth','growth'],'card-back':['mentor-welcome','card-back'],'landing':['home','default']};
+  const fixed={'plan-custom':['mentor-plans','plan-new'],'public-plans':['public-profile','default'],'auth-guest':['mentor-search','guest'],'mentor-search':['mentor-search','default'],'plans-availability':['mentor-plans','plan-schedule'],'owner-filled':['mentor-calendar','owner'],'owner-edit':['mentor-form','owner-edit'],'profile':['mentee-profile','default'],'profile-edit':['mentee-edit','default'],'profile-empty':['mentee-profile','empty'],'mentee-profile':['mentee-profile','default'],'mentee-edit':['mentee-edit','default'],'mentee-profile-empty':['mentee-profile','empty'],'mentee-avatar':['mentee-edit','avatar'],'growth':['mentee-growth','growth'],'card-back':['mentor-welcome','card-back'],'landing':['home','default']};
   const found=D.screens.find(x=>x.id!=='chat'&&x.scenarios.some(([k])=>k===key));
   if(Object.hasOwn(fixed,key))[S.screen,S.scenario]=fixed[key];else if(found&&key!=='default'){S.screen=found.id;S.scenario=key}
  }
@@ -549,7 +550,7 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
  if(frameModule==='chat'&&m.type?.startsWith('inbox-')&&mail.receive(m))return;
  if(frameModule==='pool'&&m.type==='pool-state'){
   searchTerm=String(m.q||'').trim().slice(0,160);memberRole=validRole(m.role);filters=new URLSearchParams();
-  for(let k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));if(m.industry)filters.set('industry',m.industry);
+  for(let k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));for(const v of [].concat(m.industry||[]))if(v)filters.append('industry',String(v));
   if(S.screen==='mentor-search'&&S.scenario!==m.scenario&&screen().scenarios.some(([v])=>v===m.scenario)){S.scenario=m.scenario;renderControls()}syncURL();return;
  }
  if(m.type==='home-account-switch'&&S.screen==='home'&&validRole(m.role)){
@@ -659,7 +660,7 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
    }
   }
   if(!D.screens.some(s=>s.id===m.screen))return;
-  if(m.screen==='mentor-search'){searchTerm=typeof m.q==='string'?m.q.trim().slice(0,160):'';filters=new URLSearchParams();for(const k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));if(m.industry)filters.set('industry',String(m.industry))}
+  if(m.screen==='mentor-search'){searchTerm=typeof m.q==='string'?m.q.trim().slice(0,160):'';filters=new URLSearchParams();for(const k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));for(const v of [].concat(m.industry||[]))if(v)filters.append('industry',String(v))}
   if(m.screen==='public-profile')publicPerson=['zahra','alex','sarah','emily','jamie'].includes(m.person)?m.person:'zahra';
   if(m.role==='guest')mail.reset();
   memberRole=m.role==='guest'?null:validRole(m.role)||activeFrameRole();chatContext=new URLSearchParams();

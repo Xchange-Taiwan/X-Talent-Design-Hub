@@ -68,6 +68,9 @@ assert.equal(data.screens.find(s=>s.id==='mentor-calendar').name,'我的導師�
 assert.equal(routes['mentor-plans'].scenes['plan-schedule'],'plan-schedule');
 assert.equal(routes['mentor-calendar'].sourceScreen,'public-profile');
 assert.equal(routes['public-profile'].scenes.default,'public-plans');
+assert.ok(!Object.hasOwn(routes['mentor-plans'].scenes,'plan-custom'));
+for(const scene of ['plan-new','plan-edit','plans-migrated'])assert.equal(routes['mentor-plans'].scenes[scene],scene);
+for(const scene of ['booking-paid','public-no-plans','public-unavailable'])assert.equal(routes['public-profile'].scenes[scene],scene);
 const {hashes} = JSON.parse(read('mentor/source.json'));
 for (const file of ['app.js', 'app.css']) assert.ok(hashes[file], 'Missing mentor digest for ' + file);
 for (const [file, expected] of Object.entries(hashes)) {

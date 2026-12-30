@@ -1,0 +1,12 @@
+/* The Hub toolbar reduces the space available to the product's portalled account menu. */
+[data-radix-popper-content-wrapper] > .identity-menu[role="dialog"]:has(> .identity-options) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  max-block-size: calc(var(--radix-popover-content-available-height) - 8px);
+}
+
+[data-radix-popper-content-wrapper] > .identity-menu[role="dialog"]:has(> .identity-options) > nav {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
