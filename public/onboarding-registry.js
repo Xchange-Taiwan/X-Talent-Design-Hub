@@ -53,7 +53,13 @@
   signup.scenarios=[['default','註冊帳號'],['choose','選擇起始身分']];
   signup.note='完成帳號註冊後先選學員或導師，再建立該身分的資料';
   addTickets(mentorForm, '992');
-  addTickets(mentorCard, '992');
+  addTickets(mentorCard, '992', '1008');
+  for(const [id,name] of [['1008','新手引導欄位與年資格式'],['1069','服務、技能與主題的多選操作'],['1070','新手引導使用全站頁尾']]){
+    if(!tickets.some(t=>t.id===id)) tickets.push({id,name,date:'2026-12-24'});
+  }
+  for (const form of [mentorForm,menteeForm]) {
+    form.tickets=[...new Set(['1069','1070','1008',...form.tickets])];
+  }
   addTickets(menteeForm, '993', '972');
   addTickets(menteeCard, '993');
 

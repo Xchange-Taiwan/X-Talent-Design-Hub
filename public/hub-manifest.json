@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:22:39.078Z",
+  "updatedAt": "2026-12-29T06:24:20.724Z",
   "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev",
   "figmaSourceOfTruthUrl": "https://www.figma.com/design/caZJl0JBnxn0KZunPev0fX/",
   "devSiteUrl": "https://xtalentdev.vercel.app",
@@ -161,12 +161,12 @@
       "id": "mentor-form",
       "hubScreenId": "mentor-form",
       "title": "導師資料建立",
-      "ticket": "#830 / #961 / #959 / #750 / #742 / #890 / #992 / #1005 / #1009 / #1010 / #996 / #1021 / #1020 / #1022 / #984 / #985",
-      "updatedAt": "2026-12-17",
+      "ticket": "#1069 / #1070 / #1008 / #830 / #961 / #959 / #750 / #742 / #890 / #992 / #1005 / #1009 / #1010 / #996 / #1021 / #1020 / #1022 / #984 / #985",
+      "updatedAt": "2026-12-29",
       "path": "./?view=screens&screen=mentor-form&scenario=step-1&mode=play",
-      "sourceVersion": "導師站 v106 · 新手引導",
+      "sourceVersion": "導師站 v110 · 新手引導",
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?role=mentor&view=steps&step=1&entry=existing&preview=1&mode=play",
-      "notes": "第 3 步的服務與專業能力各選 1 至 10 項。按「下一步」後，未填欄位的說明會在原位改成必填提示。",
+      "notes": "第 2 步「基本資料」在上傳前顯示「預覽頭像不能代替本人照片」。未上傳時提示「請上傳本人照片」。第 3 步的服務與專業能力各選 1 至 10 項，漏選時各自提示。",
       "scenarios": [
         {
           "key": "step-1",
@@ -216,12 +216,12 @@
       "id": "mentor-welcome",
       "hubScreenId": "mentor-welcome",
       "title": "導師建立完成",
-      "ticket": "#830 / #961 / #747 / #742 / #890 / #1004 / #992 / #1009 / #985",
-      "updatedAt": "2026-12-17",
+      "ticket": "#830 / #961 / #747 / #742 / #890 / #1004 / #992 / #1008 / #1009 / #985",
+      "updatedAt": "2026-12-29",
       "path": "./?view=screens&screen=mentor-welcome&scenario=welcome&mode=play",
-      "sourceVersion": "導師站 v106",
+      "sourceVersion": "導師站 v110 · 完成小卡",
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=welcome&mode=play",
-      "notes": "D-2 導師完成小卡可翻面，並提供設定時段和前往導師頁",
+      "notes": "D-2 導師完成小卡可翻面，並提供設定時段和前往導師頁。觸控滑動時小卡維持 −1.5° 傾斜，點按可翻面。桌機滑鼠移入時轉正，移開後恢復傾斜。",
       "scenarios": [
         {
           "key": "welcome",
@@ -418,12 +418,12 @@
       "id": "onboarding",
       "hubScreenId": "onboarding",
       "title": "學員新手引導",
-      "ticket": "#836 / #1000 / #993 / #972 / #1005 / #1009 / #1010 / #996 / #1021 / #1020 / #1022 / #984",
-      "updatedAt": "2026-12-17",
+      "ticket": "#1069 / #1070 / #1008 / #836 / #1000 / #993 / #972 / #1005 / #1009 / #1010 / #996 / #1021 / #1020 / #1022 / #984",
+      "updatedAt": "2026-12-29",
       "path": "./?view=screens&screen=onboarding&scenario=step-1&mode=play",
-      "sourceVersion": "學員站 v35 · 新手引導",
+      "sourceVersion": "學員站 v39 · 新手引導",
       "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=steps&step=1&entry=register&preview=1&mode=play",
-      "notes": "第 3 步至少選 1 個職位，第 4 步至少選 1 個技能和 1 個主題。每欄分開計數，最多 10 項。標題下方預留一行說明，驗證時只提示未填項目。",
+      "notes": "第 3 步至少勾選 1 個職位。第 4 步的技能與主題各選 1 至 10 項。按「完成建立」後，漏選的欄位分別顯示「請至少選擇一項技能」「請至少選擇一項主題」。每欄預留一行，補選後只清除該欄提示。",
       "scenarios": [
         {
           "key": "step-1",
@@ -792,11 +792,11 @@
       "hubScreenId": "mentee-card",
       "title": "學員建立完成",
       "ticket": "#890 / #972 / #1000 / #1002 / #1004 / #993 / #1009 / #997 / #984 / #985",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-29",
       "path": "./?view=screens&screen=mentee-card&scenario=default&mode=play",
-      "sourceVersion": "學員站 v35",
+      "sourceVersion": "學員站 v39 · 完成小卡",
       "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/?role=mentee&view=complete&face=front&entry=register&preview=1&mode=play",
-      "notes": "卡高 490px。自介最多兩行，僅摘要一列技能，顯示不下的技能合併為 +N。未填的欄位不留空列，完整資料可由「編輯資料」查看。",
+      "notes": "卡高 490px。自介最多兩行，僅摘要一列技能，顯示不下的技能合併為 +N。未填的欄位不留空列，完整資料可由「編輯資料」查看。觸控滑動時小卡維持 −1.5° 傾斜，點按可翻面。桌機滑鼠移入時轉正，移開後恢復傾斜。",
       "scenarios": [
         {
           "key": "default",
@@ -2097,6 +2097,30 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-29",
+      "ticket": "#830 / #1069 / #1008 / #1009",
+      "title": "新手引導的照片說明、逐欄提示與完成小卡",
+      "notes": "導師第 2 步統一顯示「基本資料」及照片說明。學員第 4 步分別提示漏選的技能與主題。觸控滑動時小卡維持 −1.5° 傾斜，點按可翻面。桌機滑鼠移入時轉正，移開後恢復傾斜。"
+    },
+    {
+      "date": "2026-12-24",
+      "ticket": "#1069",
+      "title": "服務、技能與主題的多選操作",
+      "notes": "導師第 3 步、學員第 4 步的兩組多選欄位上下排列。必填錯誤顯示在預留位置，不推動操作列。"
+    },
+    {
+      "date": "2026-12-24",
+      "ticket": "#1070",
+      "title": "新手引導使用全站頁尾",
+      "notes": "新手引導的共用頁尾在步驟卡下方。選擇「支持開發團隊」時會先確認是否離開。"
+    },
+    {
+      "date": "2026-12-24",
+      "ticket": "#1008",
+      "title": "新手引導欄位與年資格式",
+      "notes": "導師本人照片必填，學員可使用六款預設頭像。表單與導師完成小卡的年資格式一致。"
+    },
+    {
       "date": "2026-12-17",
       "ticket": "#985",
       "title": "聊聊清單的返回提示",
@@ -2152,7 +2176,7 @@
     }
   ],
   "siteUrl": "https://x-talent-design-hub.x-talent.workers.dev",
-  "revision": "chatgpt-site-2026-12-17-v52",
+  "revision": "design-hub-2026-12-29-onboarding-1069",
   "summary": {
     "totalScreens": 38,
     "registeredScreenIds": 39,
@@ -2169,8 +2193,8 @@
       "pattern": 126,
       "reference": 1
     },
-    "totalStorybookStories": 785,
-    "trackedTicketsCount": 74
+    "totalStorybookStories": 799,
+    "trackedTicketsCount": 77
   },
   "screenAliases": [
     {
@@ -2262,6 +2286,18 @@
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
       "date": "2026-12-17",
       "commit": "63fff9983b3339f65320ee223fbadd0bdd43cc1b"
+    },
+    "mentorOnboarding": {
+      "version": 110,
+      "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/",
+      "date": "2026-12-29",
+      "commit": "10737bcdad17f3e3abf9f877db0e8b428ba016af"
+    },
+    "menteeOnboarding": {
+      "version": 39,
+      "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/",
+      "date": "2026-12-29",
+      "commit": "0b58c104ef0593972b5d169d67c190b94231d61e"
     }
   }
 }
