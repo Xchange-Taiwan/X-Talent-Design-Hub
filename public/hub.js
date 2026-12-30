@@ -101,7 +101,7 @@ const mail=(()=>{
   if(S.screen==='role-switch'){
    const k=S.scenario;if(/-clear$|^role-(own|missing-mentor|missing-mentee)$/.test(k)){mentor=0;mentee=0}
    if(k==='role-mentor-unread')mentor=0;if(k==='role-mentee-unread')mentee=0;
-   if(k!=='role-both-unread'&&!k.endsWith('-unread')&&k!=='role-mentor-only')mentee=0;
+   if(k!=='role-both-unread'&&!k.startsWith('role-alerts-')&&!k.endsWith('-unread')&&k!=='role-mentor-only')mentee=0;
   }
   if(auth49.isWelcome?.()||['mentor-welcome','mentee-card'].includes(S.screen)){mentor=0;mentee=0}
   v={run:'review985-'+crypto.randomUUID(),counts:{mentor,mentee},role};save();return v}
@@ -161,7 +161,28 @@ const mail=(()=>{
  return {listParams,attach,receive,reset,visit};
 })();
 
- function resetAccountContext(){if(history.state?.contact985)contactOrigin985(null);focusAfterContact=null;mail.reset();resetPanel();plansFixture=incompleteFixture=false;auth49.clear();pendingGuestBooking=null;resumePlan=null;memberRole=null;reopenAccount=false;chatContext=new URLSearchParams();}
+ // Notification receipts follow an individual Hub walkthrough, independently of mail.
+ let notificationRun=history.state?.xtBellRun;
+ function resetNotifications(){notificationRun=crypto.randomUUID();history.replaceState({...history.state,xtBellRun:notificationRun},'')}
+ if(!notificationRun)resetNotifications();
+ function attachNotifications(doc){
+   if(!doc.head||!doc.defaultView||doc.URL==='about:blank')return;
+   const options={scope:()=>notificationRun,onCount:(role,count)=>{
+     if(doc!==$('#product').contentDocument||S.screen!=='role-switch'||!S.scenario?.startsWith('role-alerts-'))return;
+     const key='role-alerts-'+role;
+     if(S.scenario!==key){S.scenario=key;memberRole=role;renderControls();syncURL()}
+     const selected=$('#scenario').selectedOptions[0];
+     if(selected&&selected.value===key)selected.textContent='站內通知 · '+(role==='mentor'?'導師':'學員')+(count?' '+count+' 則未讀':'已全部讀取');
+   },enabled:()=>S.mode==='play',navigate:({role,tab})=>{
+     if(doc!==$('#product').contentDocument||activeFrameRole()!==role)return;
+     memberRole=role;reopenAccount=false;chatContext=new URLSearchParams();
+     if(role==='mentor')navigateScreen('mentor-bookings','bookings-'+tab);
+     else navigateScreen('mentee-reservations',tab==='upcoming'?'default':tab);
+   }};
+   const bell=window.XTNotifications.attach(doc,options);
+   if(doc.location.pathname.includes('/onboarding/'))bell?.account('',true);
+ }
+ function resetAccountContext(){resetNotifications();if(history.state?.contact985)contactOrigin985(null);focusAfterContact=null;mail.reset();resetPanel();plansFixture=incompleteFixture=false;auth49.clear();pendingGuestBooking=null;resumePlan=null;memberRole=null;reopenAccount=false;chatContext=new URLSearchParams();}
  function activeFrameRole(){
   const doc=$('#product').contentDocument;
   const header=doc?.querySelector('.identity-header[data-role]') || doc?.querySelector('.hub-account-host')?.shadowRoot?.querySelector('.identity-header[data-role]');
@@ -233,7 +254,7 @@ const mail=(()=>{
  let inspector,noticeTimer,frameModule='',frameToken=0;
  let requestedEntry=null,stopPresentation=null,presentingEntry=false;
  const screen=()=>D.screens.find(s=>s.id===S.screen)||D.screens[1],filtered=()=>D.screens.filter(s=>S.ticket==='all'||s.tickets.includes(S.ticket));
- function normalize(){if(S.ticket==='731'&&S.screen==='history'&&S.scenario==='rating')S.scenario='edit-feedback';S.scenario=window.hubCurrentScenario(S.screen,S.scenario);if(!filtered().some(s=>s.id===S.screen))S.screen=filtered()[0]?.id||'history';if(!screen().scenarios.some(s=>s[0]===S.scenario))S.scenario=screen().scenarios[0][0];}
+ function normalize(){if(S.ticket==='731'&&S.screen==='history'&&S.scenario==='rating')S.scenario='edit-feedback';if(S.ticket==='985'&&!S.scenario){S.screen='role-switch';S.scenario='role-alerts-mentor'}S.scenario=window.hubCurrentScenario(S.screen,S.scenario);if(!filtered().some(s=>s.id===S.screen))S.screen=filtered()[0]?.id||'history';if(!screen().scenarios.some(s=>s[0]===S.scenario))S.scenario=screen().scenarios[0][0];}
  function syncURL(){const p=new URLSearchParams({view:S.view,screen:S.screen,ticket:S.ticket,device:S.device,scenario:S.scenario,mode:S.mode});if(S.view==='library'&&S.component)p.set('component',S.component);if(S.view==='library' && S.catalog==='mentor')p.set('catalog','mentor');if(memberRole)p.set('memberRole',memberRole);if(S.screen==='mentor-search'){if(searchTerm)p.set('q',searchTerm);filters.forEach((v,k)=>p.append(k,v))}if(S.screen==='chat')chatContext.forEach((value,key)=>p.set(key,value));if(S.screen==='public-profile'&&publicPerson!=='zahra')p.set('person',publicPerson);if(S.screen==='mentor-plans'&&S.scenario==='plan-schedule'&&plansFixture)p.set('plans','filled');if(S.screen==='mentor-growth'&&incompleteFixture)p.set('mentorSetup','incomplete');panelParams(p);auth49.serialize(p);history.replaceState(history.state,'','?'+p);}
  function notify(message){$('#notice').textContent=message;$('#notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,3200);}
  function send(type,payload={}){if(S.ready)$('#product').contentWindow.postMessage({channel:'xt-hub',type,...payload},location.origin);}
@@ -354,7 +375,7 @@ const mail=(()=>{
   if(!id||id===S.screen)return;
   navigateScreen(id,id==='mentor-welcome'?'welcome':'complete');
  }
- function changeTicket(id){if(!validTicket(id))return;const old=S.screen;S.ticket=id;normalize();render();if(S.screen!==old){resetAccountContext();loadFrame(true);syncURL();}else if(S.view==='screens'&&S.screen==='home'&&id==='710'){S.scenario='quotes';renderControls();loadFrame(true);syncURL();}}
+ function changeTicket(id){if(!validTicket(id))return;if(id==='985'){S.ticket=id;changePage('role-switch','role-alerts-mentor');return}const old=S.screen;S.ticket=id;normalize();render();if(S.screen!==old){resetAccountContext();loadFrame(true);syncURL();}else if(S.view==='screens'&&S.screen==='home'&&id==='710'){S.scenario='quotes';renderControls();loadFrame(true);syncURL();}}
  function render(){normalize();renderNav();renderControls();renderLibrary();renderInspector();syncURL();iconRefresh();}
  function componentURL(c){return c.code?D.repo+'/blob/'+(c.commit||D.commit)+'/'+c.code:null;}
  function componentPreview(c,primary=false){
@@ -491,7 +512,7 @@ const mail=(()=>{
    target.focus({preventScroll:true});const r=target.getBoundingClientRect();if(r.bottom<70||r.top>=d.documentElement.clientHeight)target.scrollIntoView({block:'center',behavior:'instant'});
   };requestAnimationFrame(restore);
  }
- function connectChatLinks(){try{const doc=$('#product').contentDocument;if(!doc||linkedDocuments.has(doc))return;linkedDocuments.add(doc);mail.attach(doc);
+ function connectChatLinks(){try{const doc=$('#product').contentDocument;if(!doc||linkedDocuments.has(doc))return;linkedDocuments.add(doc);mail.attach(doc);attachNotifications(doc);
  if(S.screen==='chat'&&history.state?.contact985){
   doc.defaultView.addEventListener('click',e=>{if(!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.button===0&&e.target.closest?.('.list-back')&&contactBack985(doc)){e.preventDefault();e.stopImmediatePropagation()}},true);
   doc.defaultView.addEventListener('popstate',e=>{if(e.state?.chatRun===new URL(doc.URL).searchParams.get('run')&&['profile','bookings'].includes(e.state?.route?.view)&&contactBack985(doc))e.stopImmediatePropagation()},true);
@@ -672,7 +693,7 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
   if(!D.screens.some(s=>s.id===m.screen))return;
   if(m.screen==='mentor-search'){searchTerm=typeof m.q==='string'?m.q.trim().slice(0,160):'';filters=new URLSearchParams();for(const k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));for(const v of [].concat(m.industry||[]))if(v)filters.append('industry',String(v))}
   if(m.screen==='public-profile')publicPerson=['zahra','alex','sarah','emily','jamie'].includes(m.person)?m.person:'zahra';
-  if(m.role==='guest')mail.reset();
+  if(m.role==='guest'){mail.reset();resetNotifications()}
   memberRole=m.role==='guest'?null:validRole(m.role)||activeFrameRole();chatContext=new URLSearchParams();
   reopenAccount=m.keepMenu===true;
   const editingOwner=frameModule==='frontend'&&S.screen==='mentor-calendar'&&m.screen==='mentor-form'&&m.scenario==='complete';

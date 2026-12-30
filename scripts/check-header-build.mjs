@@ -38,4 +38,14 @@ const styles=sharedRules(compiled,chrome)
 for (const file of ['identity/product.css','identity/onboarding/native-site.css','pool/directory.css','mentor/frame.css']) {
   assert.equal(sharedRules(source(file),file),styles,file+' diverges from '+chrome)
 }
+// A rendered bell is not sufficient. The Hub must also load and attach its notification handler.
+const indexPage=source('index.html')
+const router=source('hub.js')
+for (const file of ['notification-center.js','notification-registry.js','hub.js']) {
+  const url=file+'?v='+signature(source(file)).slice(0,12)
+  assert.ok(indexPage.includes('src="'+url+'"'),'Missing or stale script '+file)
+}
+assert.ok(indexPage.indexOf('notification-center.js?')<indexPage.indexOf('src="hub.js?'),'Load the notification center before the router')
+assert.match(router,/XTNotifications\.attach\(doc,options\)/)
+assert.match(router,/mail\.attach\(doc\);attachNotifications\(doc\)/)
 console.log('Verified shared header',release,'shell',signature(compiled).slice(0,12),'styles',styles.slice(0,12))

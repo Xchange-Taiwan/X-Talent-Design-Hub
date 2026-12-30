@@ -1915,11 +1915,11 @@
       "hubScreenId": "role-switch",
       "title": "身分切換",
       "ticket": "#890 / #985",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-28",
       "path": "./?view=screens&screen=role-switch&scenario=role-shared&mode=play",
       "sourceVersion": "導師站 v113",
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-shared&mode=play",
-      "notes": "學員首次切換為導師時先說明完成必填資料後即為 L1 並公開於搜尋，關閉提醒可稍後建立。聊聊按鈕只顯示目前身分的未讀對話數，超過 99 顯示 99+。通知鈴鐺不顯示這個數字。另一個身分有未讀聊聊時，只在頭像和身分切換鈕旁顯示紅點。切換身分或開啟清單都不會標為已讀。只有開啟對話才會清除該筆未讀，另一個身分不受影響。",
+      "notes": "導師有 3 則未讀通知，學員有 2 則，將導師通知全部標為已讀後，從頭像切換為學員，鈴鐺仍顯示 2，切回導師後不顯示數字\n學員首次切換為導師時先說明完成必填資料後即為 L1 並公開於搜尋，關閉提醒可稍後建立。聊聊按鈕只顯示目前身分的未讀對話數，超過 99 顯示 99+。通知鈴鐺不顯示這個數字。另一個身分有未讀聊聊時，只在頭像和身分切換鈕旁顯示紅點。切換身分或開啟清單都不會標為已讀。只有開啟對話才會清除該筆未讀，另一個身分不受影響。",
       "scenarios": [
         {
           "key": "role-shared",
@@ -1958,14 +1958,26 @@
           "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-mentee-only&mode=play"
         },
         {
+          "key": "role-alerts-mentor",
+          "label": "站內通知 · 導師 3 則未讀",
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&ticket=985&scenario=role-alerts-mentor&mode=play",
+          "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-alerts-mentor&mode=play"
+        },
+        {
+          "key": "role-alerts-mentee",
+          "label": "站內通知 · 學員 2 則未讀",
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&ticket=985&scenario=role-alerts-mentee&mode=play",
+          "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-alerts-mentee&mode=play"
+        },
+        {
           "key": "role-notice-mentor",
-          "label": "通知 · 導師待回覆",
+          "label": "外部通知連結 · 導師待回覆的預約",
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-notice-mentor&mode=play",
           "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-notice-mentor&mode=play"
         },
         {
           "key": "role-notice-mentee",
-          "label": "通知 · 學員預約",
+          "label": "外部通知連結 · 學員即將到來的預約",
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-notice-mentee&mode=play",
           "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-notice-mentee&mode=play"
         },
@@ -2121,6 +2133,12 @@
       "notes": "導師第 2 步統一顯示「基本資料」及照片說明。學員第 4 步分別提示漏選的技能與主題。觸控滑動時小卡維持 −1.5° 傾斜，點按可翻面。桌機滑鼠移入時轉正，移開後恢復傾斜。"
     },
     {
+      "date": "2026-12-28",
+      "ticket": "#985",
+      "title": "站內通知依目前身分顯示",
+      "notes": "導師有 3 則未讀通知，學員有 2 則，將導師通知全部標為已讀後，從頭像切換為學員，鈴鐺仍顯示 2，切回導師後不顯示數字"
+    },
+    {
       "date": "2026-12-24",
       "ticket": "#1069",
       "title": "服務、技能與主題的多選操作",
@@ -2194,11 +2212,11 @@
     }
   ],
   "siteUrl": "https://x-talent-design-hub.x-talent.workers.dev",
-  "revision": "design-hub-2026-12-29-828-837-839-840-839-history-v113-chat-v31-731",
+  "revision": "design-hub-2026-12-29-828-837-839-840-839-history-v113-chat-v31-731-985",
   "summary": {
     "totalScreens": 38,
     "registeredScreenIds": 39,
-    "registeredScenarios": 262,
+    "registeredScenarios": 264,
     "totalComponents": 250,
     "totalDesignReferences": 1,
     "existingStorybookMappedCount": 46,
