@@ -16,6 +16,12 @@ export function chatDocument(root, file, html, reverse = false) {
   const script = name => '<script src="' + url(name) + '"></script>';
   const design = css('/shared/design-system.css');
   const end = css('/shared/context-actions.css') + '\n' + css('/shared/control-shapes.css');
+  // The standalone preview ships the same navigation with different callbacks.
+  // Retain its exact entry tags in the import record for lossless verification.
+  const original = JSON.parse(fs.readFileSync(path.join(root,'chat/integration.json'),'utf8'));
+  const standalone = original.previewHeader;
+  const slot = '<div id="guest-chrome"></div>';
+  const scriptSlot = '<script type="module"';
   let edits;
   if (file === 'preview.html') {
     const key = createHash('sha256');
@@ -40,6 +46,12 @@ export function chatDocument(root, file, html, reverse = false) {
       ['</body>', end + '</body>'],
     ];
   }
+  if (file==='preview.html' && standalone) {
+    const {css, scripts} = standalone;
+    const remove = [[css+'</head>', '</head>'],[slot+'<div id="root">','<div id="root">'],[scripts+scriptSlot, scriptSlot]];
+    edits = remove.concat(edits);
+  }
+  if(reverse) edits.reverse();
   for (const [source, adapted] of edits) {
     const [from, to] = reverse ? [adapted, source] : [source, adapted];
     assert.equal(html.split(from).length, 2, file + ': expected exactly one ' + from.slice(0,64));

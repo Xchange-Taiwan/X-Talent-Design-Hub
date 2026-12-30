@@ -101,8 +101,9 @@ const mail=(()=>{
   if(S.screen==='role-switch'){
    const k=S.scenario;if(/-clear$|^role-(own|missing-mentor|missing-mentee)$/.test(k)){mentor=0;mentee=0}
    if(k==='role-mentor-unread')mentor=0;if(k==='role-mentee-unread')mentee=0;
-   if(k!=='role-both-unread'&&!k.startsWith('role-alerts-')&&!k.endsWith('-unread')&&k!=='role-mentor-only')mentee=0;
+   // Other shared scenarios use the product's returning dual-role inbox.
   }
+  if(['mentee-profile','mentee-edit'].includes(S.screen)&&!auth49.isWelcome?.())mentor=0;
   if(auth49.isWelcome?.()||['mentor-welcome','mentee-card'].includes(S.screen)){mentor=0;mentee=0}
   v={run:'review985-'+crypto.randomUUID(),counts:{mentor,mentee},role};save();return v}
  const roleOf=doc=>doc?.querySelector('.identity-trigger[data-role]')?.dataset.role||doc?.querySelector('header.identity-header')?.dataset.role||memberRole||'mentee';
@@ -255,7 +256,15 @@ const mail=(()=>{
  let requestedEntry=null,stopPresentation=null,presentingEntry=false;
  const screen=()=>D.screens.find(s=>s.id===S.screen)||D.screens[1],filtered=()=>D.screens.filter(s=>S.ticket==='all'||s.tickets.includes(S.ticket));
  function normalize(){if(S.ticket==='731'&&S.screen==='history'&&S.scenario==='rating')S.scenario='edit-feedback';if(S.ticket==='985'&&!S.scenario){S.screen='role-switch';S.scenario='role-alerts-mentor'}S.scenario=window.hubCurrentScenario(S.screen,S.scenario);if(!filtered().some(s=>s.id===S.screen))S.screen=filtered()[0]?.id||'history';if(!screen().scenarios.some(s=>s[0]===S.scenario))S.scenario=screen().scenarios[0][0];}
- function syncURL(){const p=new URLSearchParams({view:S.view,screen:S.screen,ticket:S.ticket,device:S.device,scenario:S.scenario,mode:S.mode});if(S.view==='library'&&S.component)p.set('component',S.component);if(S.view==='library' && S.catalog==='mentor')p.set('catalog','mentor');if(memberRole)p.set('memberRole',memberRole);if(S.screen==='mentor-search'){if(searchTerm)p.set('q',searchTerm);filters.forEach((v,k)=>p.append(k,v))}if(S.screen==='chat')chatContext.forEach((value,key)=>p.set(key,value));if(S.screen==='public-profile'&&publicPerson!=='zahra')p.set('person',publicPerson);if(S.screen==='mentor-plans'&&S.scenario==='plan-schedule'&&plansFixture)p.set('plans','filled');if(S.screen==='mentor-growth'&&incompleteFixture)p.set('mentorSetup','incomplete');panelParams(p);auth49.serialize(p);history.replaceState(history.state,'','?'+p);}
+ // #1079 Carry only the reservation target on the original notice and its destination.
+ function reservationParams(params,id,key){
+  const source=q.get('scenario');
+  const entry=id==='role-switch'&&key===source;
+  const destination=source==='role-notice-mentor'?id==='mentor-bookings'&&key==='bookings-pending':id==='mentee-reservations'&&key==='default';
+  if(q.get('screen')!=='role-switch'||!['role-notice-mentor','role-notice-mentee'].includes(source)||!(entry||destination))return;
+  for(const k of ['reservation','reservationId','bookingId'])if(q.has(k))params.set(k,q.get(k));
+ }
+ function syncURL(){const p=new URLSearchParams({view:S.view,screen:S.screen,ticket:S.ticket,device:S.device,scenario:S.scenario,mode:S.mode});if(S.view==='library'&&S.component)p.set('component',S.component);if(S.view==='library' && S.catalog==='mentor')p.set('catalog','mentor');if(memberRole)p.set('memberRole',memberRole);if(S.screen==='mentor-search'){if(searchTerm)p.set('q',searchTerm);filters.forEach((v,k)=>p.append(k,v))}if(S.screen==='chat')chatContext.forEach((value,key)=>p.set(key,value));if(S.screen==='public-profile'&&publicPerson!=='zahra')p.set('person',publicPerson);if(S.screen==='mentor-plans'&&S.scenario==='plan-schedule'&&plansFixture)p.set('plans','filled');if(S.screen==='mentor-growth'&&incompleteFixture)p.set('mentorSetup','incomplete');panelParams(p);reservationParams(p,S.screen,S.scenario);auth49.serialize(p);history.replaceState(history.state,'','?'+p);}
  function notify(message){$('#notice').textContent=message;$('#notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,3200);}
  function send(type,payload={}){if(S.ready)$('#product').contentWindow.postMessage({channel:'xt-hub',type,...payload},location.origin);}
 
@@ -325,6 +334,7 @@ const mail=(()=>{
     }
    }
   }
+  reservationParams(params,p.id,S.scenario);
   const roleProduct=(p.id==='signin'&&pendingGuestBooking)?null:liveRoleEntry||window.hubRoleProductEntry(p.id,S.scenario);
   if(p.id==='mentor-plans'&&S.scenario==='plan-schedule'&&plansFixture&&!liveRoleEntry)params.set('plans','filled');
   if(p.id==='mentor-growth'&&incompleteFixture&&!liveRoleEntry)params.set('mentorSetup','incomplete');
@@ -468,7 +478,9 @@ const mail=(()=>{
   if(S.screen==='mentor-welcome'&&S.scenario==='card-back'&&auth49.isSelf())frame.contentDocument.querySelector('.xt-member-card__rotator[data-back="false"] .xt-member-card__flip-area')?.click();
   connectChatLinks();S.ready=true;restoreContact985();
   send('device',{device:S.device});
-  const entry=requestedEntry;
+  // A resumed first-switch example must leave the completion notice visible.
+  const entry=frame.contentWindow.xtIdentityMount?.resumedSetup && requestedEntry?.screen==='role-switch'
+    ? null : requestedEntry;
   if(!entry && presentingEntry)return;
   requestedEntry=null;
   function resumeInspection(){

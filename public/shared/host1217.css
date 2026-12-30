@@ -8,5 +8,4 @@
 .hub-chat-header .hub-chat-account{height:70px;}
 .hub-account-host .identity-header button,xt-guest-header .identity-header button{cursor:pointer}
 .hub-account-host .identity-header a,xt-guest-header .identity-header a {text-decoration:none}
-body .identity-menu.xm-account-menu button{cursor:pointer;background:transparent;border:0}body .identity-menu.xm-account-menu a{text-decoration:none}
-body .identity-menu.xm-account-menu .identity-options button{border:revert-layer}
+body .identity-menu.xm-account-menu button{cursor:pointer}body .identity-menu.xm-account-menu a{text-decoration:none}

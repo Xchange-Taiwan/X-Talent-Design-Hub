@@ -374,7 +374,7 @@ body[data-xt-device] .identity-menu[role=dialog] {
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon{display:grid;place-items:center;box-sizing:border-box;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:1px solid #e6e8ea;border-radius:50%;background:transparent;color:#1d1f25;cursor:pointer}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon:hover{background:#f5f5f5}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon[aria-label="開啟導覽"]{width:40px;height:40px;border:0}
-:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-trigger{border:0;background:none;display:flex;align-items:center;gap:8px;min-height:30px;height:30px;width:auto;padding:0;cursor:pointer;color:#1e2026}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-trigger{--identity-ink:inherit;--identity-tint:inherit;--identity-ring:inherit;border:0;border-radius:16px;background:none;display:flex;align-items:center;gap:8px;min-height:30px;height:30px;width:auto;padding:0;cursor:pointer;color:#1e2026}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-portrait{position:relative;flex:none;width:30px;height:30px;overflow:visible;border-radius:50%}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-role-label{display:inline-flex;align-items:center;position:static;color:var(--identity-ink);background:var(--identity-tint);text-transform:uppercase;box-shadow:none;border:none;font:600 10px/16px 'Noto Sans TC',sans-serif;letter-spacing:1px;border-radius:20px;padding:4px 8px}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true]{gap:10px}
@@ -387,5 +387,12 @@ body[data-xt-device] .identity-menu[role=dialog] {
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon svg{width:20px;height:20px}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-header-actions .fr-message-entry .xt-inbox-count{font:600 12px/15px system-ui,sans-serif;font-variant-numeric:tabular-nums}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-dot{top:-3px;right:-3px}
+/* Radix positions the outer wrapper. Reset offsets from legacy host dialogs. */
+body .identity-menu.xm-account-menu[role=dialog]{position:relative;inset:auto;max-height:min(calc(100dvh - 72px),var(--radix-popover-content-available-height,100dvh));overflow-y:auto;overscroll-behavior:contain;--menu-row-inset:12px;box-sizing:border-box;z-index:120;width:min(300px,calc(100vw - 32px));padding:8px;border:1px solid #e4e6e8;border-radius:16px;box-shadow:0 2px 5px #1e202617,0 12px 32px -5px #1e20263b;background:#fff;color:#1d1f25;font:400 14px/20px 'Noto Sans TC',system-ui,sans-serif}
+body .identity-menu.xm-account-menu[role=dialog]:has(.identity-options){padding-bottom:0}
+body .identity-menu.xm-account-menu nav{display:grid;gap:4px}body .identity-menu.xm-account-menu nav :is(a,button){font:inherit;display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:10px 12px;border-radius:6px;background:none;color:#1d1f25;border:none;cursor:pointer;text-decoration:none}
+body .identity-menu.xm-account-menu nav :is(a,button):hover{background:#eef8f6;color:#236d67}body .identity-menu.xm-account-menu :is(a,button):focus-visible{outline:2px solid #236d67;outline-offset:0}
+body .identity-menu.xm-account-menu *{box-sizing:border-box}body .identity-menu.xm-account-menu svg{display:block;flex:none}
+/* #984 04: keep guest actions visible on narrow screens. */
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true] .fr-header-actions:has(.xt-guest-action){gap:8px}
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true] .xt-guest-action{display:inline-flex;min-width:52px;padding-inline:10px;white-space:nowrap}

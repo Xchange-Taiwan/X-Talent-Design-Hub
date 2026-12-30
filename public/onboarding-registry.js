@@ -87,7 +87,7 @@
   menteeCard.note = '完成頁標題下方顯示「接下來，找一位導師聊聊吧」，完成卡可翻面並提供編輯入口，下方依序為「開始尋找導師」及「前往個人頁」';
   screen('mentee-profile').note='個人頁彙整各職位的技能與主題。清空職位並儲存後顯示「尚未選擇職位」。';
   screen('mentee-edit').note='編輯時地區和工作年資必填，漏填會在各欄下提示。職位可選 0–10 個，每個職位各選 1–10 項技能與主題。儲存時一併移除已刪職位的選擇。';
-  screen('role-switch').note='學員首次切換為導師時先說明完成必填資料後即為 L1 並公開於搜尋，關閉提醒可稍後建立';
+  screen('role-switch').note='導師資料尚未完成時顯示「補齊必填資料後即成為導師，並公開在導師搜尋」。關閉後若仍未完成，重整或登入時再次提醒。學員可略過，之後從選單編輯學員資料。';
 
   window.hubOnboardingEntry = (id, scenario) => {
     const match = /^step-([1-6])$/.exec(scenario);

@@ -18,12 +18,25 @@ const target = path.join(root,'chat');
 const assets = fs.readdirSync(path.join(dist,'assets')).sort().map(name => 'assets/' + name);
 const files = ['app.css','app.js',...assets,...documents];
 const sourceFiles = {};
+const preview = fs.readFileSync(path.join(dist,'preview.html'),'utf8');
+const standaloneTag = name => {
+  const prefix = name.endsWith('css') ? '<link rel="stylesheet" href="./' : '<script src="./';
+  const url = name+'?v='+digest(fs.readFileSync(path.join(dist,name))).slice(0,12);
+  const tag = prefix+url+(name.endsWith('css') ? '">' : '"></script>');
+  assert.ok(preview.includes(tag), 'Unexpected standalone header asset '+name);
+  return tag;
+};
+const previewHeader = preview.includes('./preview-header.js') ? {
+  css:standaloneTag('preview-header.css'),
+  scripts:standaloneTag('chrome.js')+standaloneTag('preview-header.js')
+} : undefined;
 for (const file of files) {
   const data = fs.readFileSync(path.join(dist,file));
   sourceFiles[file] = digest(data);
-  fs.writeFileSync(path.join(target,file), documents.includes(file) ? chatDocument(root,file,data.toString()) : data);
+  if(!documents.includes(file))fs.writeFileSync(path.join(target,file),data);
 }
 const provenance = {
+  previewHeader,
   sourceCommit:release.commit, sourceVersion:release.version, sourceFiles,
   adaptations:[
     'The shared app.js, app.css and assets are unchanged from the chat Site build.',
@@ -32,6 +45,11 @@ const provenance = {
   ],
 };
 fs.writeFileSync(path.join(target,'integration.json'),JSON.stringify(provenance,null,2)+'\n');
+
+for(const file of documents){
+  const data = fs.readFileSync(path.join(dist,file),'utf8');
+  fs.writeFileSync(path.join(target,file),chatDocument(root,file,data));
+}
 
 // Keep the catalog, runtime source labels and the legacy handoff link in sync
 // with the same release pin. Booking scenarios can point to other products.

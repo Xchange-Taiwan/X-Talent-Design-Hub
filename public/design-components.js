@@ -122,7 +122,7 @@
   group('role-switch','890',mentor,[
     ['IdentitySwitch','雙身分切換滑桿','.identity-options','role-shared','展開帳號選單；切換完成後保留選單位置與新身分。'],
     ['IdentityTrigger','身分頭像與跨信箱紅點','.identity-trigger','role-mentee-unread','紅點代表另一個身分有未讀訊息。'],
-    ['ProfileCompletionNotice','身分資料未完成提醒','[data-notice$="-profile-incomplete"]','role-missing-mentee','切換成導師時，提醒先說明完成必填資料後成為 L1 並公開在導師搜尋；切換成學員時可開啟「編輯學員資料」或稍後再填','Toast'],
+    ['ProfileCompletionNotice','身分資料未完成提醒','[data-notice$="-profile-incomplete"]','role-missing-mentee','導師資料尚未完成時顯示「補齊必填資料後即成為導師，並公開在導師搜尋」。關閉後若仍未完成，重整或登入時再次提醒。學員可略過，之後從選單編輯學員資料。','Toast'],
     ['IdentityConfirmation','跨身分通知確認','[role=alertdialog],[role=dialog]','role-notice-mentor','開啟通知後確認是否切換至另一身分。']
   ]);
   group('chat','654',chat,[

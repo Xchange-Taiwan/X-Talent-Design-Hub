@@ -15,7 +15,7 @@
     ['github','GitHub','github.com/yourname',['github.com']],
     ['website','個人網站','https://example.com',[]]
   ];
-  const rules = [['真實身分','使用真人照片與真實經歷。'],['準時出席','無法出席時，請於開始前 24 小時取消。'],['尊重隱私','未經學員許可，不公開對談細節到社群媒體。'],['成長計畫','成為導師即為 L1，累積服務時數可升級至 L5。']];
+  const rules = [['真實身分','使用真人照片與真實經歷。'],['準時出席','無法出席時，請於開始前 24 小時取消。'],['尊重隱私','未經學員許可，不公開對談細節到社群媒體。']];
   const text = v => typeof v === 'string' ? v.trim() : '';
   const selected = (v, item) => (Array.isArray(v) ? v : typeof v === 'string' ? [v] : []).includes(item);
   const list = v => Array.isArray(v) ? v : typeof v === 'string' && v ? [v] : [];

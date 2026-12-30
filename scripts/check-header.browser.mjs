@@ -120,6 +120,27 @@ function validate(g, width, role) {
   near(last.x+last.w,width-20,'right inset')
   if(g.otherUnread)assert.match(g.trigger.label||'',/未讀/,'avatar unread dot needs a label')
 }
+// Test the portalled menu after the actual host CSS and role tokens are loaded.
+async function checkSwitch(track,role) {
+  const result=await track.evaluate(async el=>{
+    const panel=el.closest('.identity-menu')
+    const transitions=panel.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations!==Infinity)
+    await Promise.allSettled(transitions.map(a=>a.finished))
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    const s=getComputedStyle(el)
+    const box=el.getBoundingClientRect()
+    return {background:s.backgroundColor,ink:s.color,border:s.borderWidth,
+      current:getComputedStyle(panel.querySelector('.identity-current')).color,
+      radius:s.borderRadius,menu:getComputedStyle(panel).borderRadius,
+      width:Math.round(box.width),height:Math.round(box.height),
+      version:s.getPropertyValue('--xt-switch-version').trim()}
+  })
+  assert.equal(result.version,'1')
+  assert.equal(result.background,role==='mentor'?'rgb(235, 230, 255)':'rgb(214, 245, 245)')
+  assert.equal(result.ink,result.current)
+  assert.deepEqual([result.border,result.radius,result.menu,result.width,result.height],['0px','24px','16px',154,44])
+  return result
+}
 async function test(browser, [screen, scenario, role, ticket='all', action], width) {
   const name=[screen,scenario,width].join('-')
   const device=width<=390?'mobile':width===768?'tablet':'desktop'
@@ -157,6 +178,7 @@ async function test(browser, [screen, scenario, role, ticket='all', action], wid
     if(await trigger.getAttribute('aria-expanded')!=='true'&&!await menu.isVisible()) await trigger.click()
     const track=menu.locator('.identity-track')
     await track.waitFor()
+    record.menu=await checkSwitch(track,role)
     assert.match(await track.innerText(),role==='mentor'?/切換為學員/:/切換為導師/)
     assert.equal(await track.locator('.identity-dot:visible').count(),0,'duplicate unread dot on role switch')
     if(record.geometry.otherUnread)assert.match(await track.getAttribute('aria-label')||'',/未讀/)
@@ -170,6 +192,10 @@ async function test(browser, [screen, scenario, role, ticket='all', action], wid
       await bar.locator('.identity-trigger[data-role="'+next+'"]').waitFor()
       await bar.locator('.identity-role-label').filter({hasText:new RegExp(next,'i')}).waitFor()
       record.switchedTo=next
+      if(screen==='chat'){
+        await track.evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished))})
+        record.switchedMenu=await checkSwitch(track,next)
+      }
       const switched=await bar.evaluate(geometry)
       assert.notEqual(switched.role.background,record.geometry.role.background,'role color did not change')
     }

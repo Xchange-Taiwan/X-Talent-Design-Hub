@@ -14,7 +14,7 @@
     screen.reviewDecision = {text:decision.text, ticket:decision.ticket,
       url:'https://github.com/Xchange-Taiwan/X-Talent-Tracker/issues/'+(decision.issue||decision.ticket)+'#issuecomment-'+decision.comment};
   }
-  window.hubFirstSwitchScene = (screen,key) => screen === 'role-switch' && ['role-missing-mentee','role-missing-mentor','role-own'].includes(key);
+  window.hubFirstSwitchScene = (screen,key) => screen === 'role-switch' && ['role-missing-mentee','role-missing-mentor','role-own','role-notice-mentor','role-notice-mentee'].includes(key);
   const menteeScenes = {
     'mentee-profile': {default:'mentee-profile', empty:'mentee-profile-empty'},
     'mentee-edit': {default:'mentee-edit', empty:'mentee-profile-empty', avatar:'mentee-avatar'},
