@@ -7422,9 +7422,6 @@ var CalendarDays = createLucideIcon("CalendarDays", [
   ["path", { d: "M16 18h.01", key: "kzsmim" }]
 ]);
 
-// node_modules/lucide-react/dist/esm/icons/check.js
-var Check = createLucideIcon("Check", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
-
 // node_modules/lucide-react/dist/esm/icons/chevron-down.js
 var ChevronDown = createLucideIcon("ChevronDown", [
   ["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]
@@ -7443,6 +7440,18 @@ var ChevronRight = createLucideIcon("ChevronRight", [
 // node_modules/lucide-react/dist/esm/icons/chevron-up.js
 var ChevronUp = createLucideIcon("ChevronUp", [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]]);
 
+// node_modules/lucide-react/dist/esm/icons/chevrons-left.js
+var ChevronsLeft = createLucideIcon("ChevronsLeft", [
+  ["path", { d: "m11 17-5-5 5-5", key: "13zhaf" }],
+  ["path", { d: "m18 17-5-5 5-5", key: "h8a8et" }]
+]);
+
+// node_modules/lucide-react/dist/esm/icons/chevrons-right.js
+var ChevronsRight = createLucideIcon("ChevronsRight", [
+  ["path", { d: "m6 17 5-5-5-5", key: "xnjwq" }],
+  ["path", { d: "m13 17 5-5-5-5", key: "17xmmf" }]
+]);
+
 // node_modules/lucide-react/dist/esm/icons/circle-alert.js
 var CircleAlert = createLucideIcon("CircleAlert", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
@@ -7460,6 +7469,18 @@ var Clock3 = createLucideIcon("Clock3", [
 var Clock = createLucideIcon("Clock", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["polyline", { points: "12 6 12 12 16 14", key: "68esgv" }]
+]);
+
+// node_modules/lucide-react/dist/esm/icons/compass.js
+var Compass = createLucideIcon("Compass", [
+  [
+    "path",
+    {
+      d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z",
+      key: "9ktpf1"
+    }
+  ],
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]
 ]);
 
 // node_modules/lucide-react/dist/esm/icons/download.js
@@ -7631,6 +7652,13 @@ var Pencil = createLucideIcon("Pencil", [
     }
   ],
   ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
+]);
+
+// node_modules/lucide-react/dist/esm/icons/presentation.js
+var Presentation = createLucideIcon("Presentation", [
+  ["path", { d: "M2 3h20", key: "91anmk" }],
+  ["path", { d: "M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3", key: "2k9sn8" }],
+  ["path", { d: "m7 21 5-5 5 5", key: "bip4we" }]
 ]);
 
 // node_modules/lucide-react/dist/esm/icons/rotate-ccw.js
@@ -13528,18 +13556,6 @@ var MenuContentImpl = /* @__PURE__ */ React33.forwardRef(
     );
   }, "MenuContentImpl")
 );
-var MenuGroup = /* @__PURE__ */ React33.forwardRef(
-  /* @__PURE__ */ __name21(function MenuGroup2(props, forwardedRef) {
-    const { __scopeMenu, ...groupProps } = props;
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Primitive.div, { role: "group", ...groupProps, ref: forwardedRef });
-  }, "MenuGroup")
-);
-var MenuLabel = /* @__PURE__ */ React33.forwardRef(
-  /* @__PURE__ */ __name21(function MenuLabel2(props, forwardedRef) {
-    const { __scopeMenu, ...labelProps } = props;
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Primitive.div, { ...labelProps, ref: forwardedRef });
-  }, "MenuLabel")
-);
 var ITEM_NAME2 = "MenuItem";
 var ITEM_SELECT = "menu.itemSelect";
 var MenuItem = /* @__PURE__ */ React33.forwardRef(
@@ -13657,75 +13673,10 @@ var [RadioGroupProvider, useRadioGroupContext] = createMenuContext(
   { value: void 0, onValueChange: /* @__PURE__ */ __name21(() => {
   }, "onValueChange") }
 );
-var MenuRadioGroup = /* @__PURE__ */ React33.forwardRef(
-  /* @__PURE__ */ __name21(function MenuRadioGroup2(props, forwardedRef) {
-    const { value, onValueChange, ...groupProps } = props;
-    const handleValueChange = useCallbackRef(onValueChange);
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(RadioGroupProvider, { scope: props.__scopeMenu, value, onValueChange: handleValueChange, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(MenuGroup, { ...groupProps, ref: forwardedRef }) });
-  }, "MenuRadioGroup")
-);
-var RADIO_ITEM_NAME = "MenuRadioItem";
-var MenuRadioItem = /* @__PURE__ */ React33.forwardRef(
-  /* @__PURE__ */ __name21(function MenuRadioItem2(props, forwardedRef) {
-    const { value, ...radioItemProps } = props;
-    const context = useRadioGroupContext(RADIO_ITEM_NAME, props.__scopeMenu);
-    const checked = value === context.value;
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ItemIndicatorProvider, { scope: props.__scopeMenu, checked, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-      MenuItem,
-      {
-        role: "menuitemradio",
-        "aria-checked": checked,
-        ...radioItemProps,
-        ref: forwardedRef,
-        "data-state": getCheckedState(checked),
-        onSelect: composeEventHandlers(
-          radioItemProps.onSelect,
-          () => context.onValueChange?.(value),
-          { checkForDefaultPrevented: false }
-        )
-      }
-    ) });
-  }, "MenuRadioItem")
-);
 var ITEM_INDICATOR_NAME = "MenuItemIndicator";
 var [ItemIndicatorProvider, useItemIndicatorContext] = createMenuContext(
   ITEM_INDICATOR_NAME,
   { checked: false }
-);
-var MenuItemIndicator = /* @__PURE__ */ React33.forwardRef(
-  // blank line to reduce diff noise
-  /* @__PURE__ */ __name21(function MenuItemIndicator2(props, forwardedRef) {
-    const { __scopeMenu, forceMount, ...itemIndicatorProps } = props;
-    const indicatorContext = useItemIndicatorContext(ITEM_INDICATOR_NAME, __scopeMenu);
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-      Presence,
-      {
-        present: forceMount || isIndeterminate(indicatorContext.checked) || indicatorContext.checked === true,
-        children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-          Primitive.span,
-          {
-            ...itemIndicatorProps,
-            ref: forwardedRef,
-            "data-state": getCheckedState(indicatorContext.checked)
-          }
-        )
-      }
-    );
-  }, "MenuItemIndicator")
-);
-var MenuSeparator = /* @__PURE__ */ React33.forwardRef(
-  /* @__PURE__ */ __name21(function MenuSeparator2(props, forwardedRef) {
-    const { __scopeMenu, ...separatorProps } = props;
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-      Primitive.div,
-      {
-        role: "separator",
-        "aria-orientation": "horizontal",
-        ...separatorProps,
-        ref: forwardedRef
-      }
-    );
-  }, "MenuSeparator")
 );
 var SUB_NAME = "MenuSub";
 var [MenuSubProvider, useMenuSubContext] = createMenuContext(SUB_NAME);
@@ -13922,14 +13873,6 @@ var DropdownMenuContent = /* @__PURE__ */ React34.forwardRef(
     );
   }, "DropdownMenuContent")
 );
-var DropdownMenuLabel = /* @__PURE__ */ React34.forwardRef(
-  // blank line to reduce diff noise
-  /* @__PURE__ */ __name22(function DropdownMenuLabel2(props, forwardedRef) {
-    const { __scopeDropdownMenu, ...labelProps } = props;
-    const menuScope = useMenuScope(__scopeDropdownMenu);
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MenuLabel, { ...menuScope, ...labelProps, ref: forwardedRef });
-  }, "DropdownMenuLabel")
-);
 var DropdownMenuItem = /* @__PURE__ */ React34.forwardRef(
   // blank line to reduce diff noise
   /* @__PURE__ */ __name22(function DropdownMenuItem2(props, forwardedRef) {
@@ -13938,26 +13881,6 @@ var DropdownMenuItem = /* @__PURE__ */ React34.forwardRef(
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MenuItem, { ...menuScope, ...itemProps, ref: forwardedRef });
   }, "DropdownMenuItem")
 );
-var DropdownMenuRadioGroup = /* @__PURE__ */ React34.forwardRef(/* @__PURE__ */ __name22(function DropdownMenuRadioGroup2(props, forwardedRef) {
-  const { __scopeDropdownMenu, ...radioGroupProps } = props;
-  const menuScope = useMenuScope(__scopeDropdownMenu);
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MenuRadioGroup, { ...menuScope, ...radioGroupProps, ref: forwardedRef });
-}, "DropdownMenuRadioGroup"));
-var DropdownMenuRadioItem = /* @__PURE__ */ React34.forwardRef(/* @__PURE__ */ __name22(function DropdownMenuRadioItem2(props, forwardedRef) {
-  const { __scopeDropdownMenu, ...radioItemProps } = props;
-  const menuScope = useMenuScope(__scopeDropdownMenu);
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MenuRadioItem, { ...menuScope, ...radioItemProps, ref: forwardedRef });
-}, "DropdownMenuRadioItem"));
-var DropdownMenuItemIndicator = /* @__PURE__ */ React34.forwardRef(/* @__PURE__ */ __name22(function DropdownMenuItemIndicator2(props, forwardedRef) {
-  const { __scopeDropdownMenu, ...itemIndicatorProps } = props;
-  const menuScope = useMenuScope(__scopeDropdownMenu);
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MenuItemIndicator, { ...menuScope, ...itemIndicatorProps, ref: forwardedRef });
-}, "DropdownMenuItemIndicator"));
-var DropdownMenuSeparator = /* @__PURE__ */ React34.forwardRef(/* @__PURE__ */ __name22(function DropdownMenuSeparator2(props, forwardedRef) {
-  const { __scopeDropdownMenu, ...separatorProps } = props;
-  const menuScope = useMenuScope(__scopeDropdownMenu);
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MenuSeparator, { ...menuScope, ...separatorProps, ref: forwardedRef });
-}, "DropdownMenuSeparator"));
 
 // node_modules/@radix-ui/react-dialog/dist/index.mjs
 var React35 = __toESM(require_react(), 1);
@@ -14010,6 +13933,27 @@ var Dialog = /* @__PURE__ */ __name23((props) => {
     }
   );
 }, "Dialog");
+var TRIGGER_NAME2 = "DialogTrigger";
+var DialogTrigger = /* @__PURE__ */ React35.forwardRef(
+  /* @__PURE__ */ __name23(function DialogTrigger2(props, forwardedRef) {
+    const { __scopeDialog, ...triggerProps } = props;
+    const context = useDialogContext(TRIGGER_NAME2, __scopeDialog);
+    const composedTriggerRef = useComposedRefs(forwardedRef, context.triggerRef);
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+      Primitive.button,
+      {
+        type: "button",
+        "aria-haspopup": "dialog",
+        "aria-expanded": context.open,
+        "aria-controls": context.open ? context.contentId : void 0,
+        "data-state": getState(context.open),
+        ...triggerProps,
+        ref: composedTriggerRef,
+        onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
+      }
+    );
+  }, "DialogTrigger")
+);
 var PORTAL_NAME2 = "DialogPortal";
 var [PortalProvider2, usePortalContext2] = createDialogContext(PORTAL_NAME2, {
   forceMount: void 0
@@ -14306,6 +14250,51 @@ function DeleteConfirmation({ open, onClose, onConfirm }) {
   ] }) });
 }
 
+// src/inbox-host.ts
+var productInbox = document.documentElement.hasAttribute("data-product-inbox");
+var account = window.HubChatAccount;
+var query = new URLSearchParams(location.search);
+var hubInbox = !!account && query.get("scene") === "list" && query.get("roleInbox") === "1";
+var hosted = productInbox || hubInbox;
+var returnToHost = productInbox || hubInbox && query.has("fromInbox");
+var origin = location.origin;
+function restoreInbox(state, restored2) {
+  if (!hosted) return;
+  state.route = { view: "chat", active: null, origin: "profile" };
+  state.search = "";
+  state.filter = "all";
+  if (!restored2 && query.has("unread")) {
+    const unread = Number(query.get("unread"));
+    const ids = state.role === "mentor" ? ["emily", "alex"] : ["sarah", "zahra"];
+    ids.forEach((id, i) => {
+      state.threads[id].unread = i < unread;
+    });
+  }
+}
+function reportInbox(role, run2, count3, thread) {
+  if (productInbox) parent.postMessage({ type: "xt985-inbox", role, run: run2, count: count3, thread }, origin);
+  if (hubInbox) parent.postMessage({ channel: "xt-hub", type: "inbox-count", role, run: run2, count: count3 }, origin);
+}
+function exitInbox(role, run2) {
+  if (productInbox) parent.postMessage({ type: "xt985-exit", role, run: run2 }, origin);
+  else if (hubInbox) parent.postMessage({ channel: "xt-hub", type: "inbox-exit" }, origin);
+}
+function listenForOverview(open) {
+  const overview = () => {
+    open();
+    requestAnimationFrame(() => document.querySelector(".list-back")?.focus({ preventScroll: true }));
+  };
+  const message = (e) => {
+    if (e.origin === origin && e.source === parent && e.data?.type === "xt985-list") overview();
+  };
+  if (productInbox) window.addEventListener("message", message);
+  if (hubInbox) window.addEventListener("xt985-overview", overview);
+  return () => {
+    window.removeEventListener("message", message);
+    window.removeEventListener("xt985-overview", overview);
+  };
+}
+
 // src/Header.tsx
 var import_react6 = __toESM(require_react(), 1);
 
@@ -14347,10 +14336,48 @@ var initialThreads = () => ({
   alex: { ...emptyThread(), messages: [msg("a1", false, "\u53EF\u4EE5\u5148\u6E96\u5099\u4E00\u500B\u4F60\u6700\u719F\u6089\u7684\u5C08\u6848\uFF0C\u6211\u5011\u4E00\u8D77\u8A0E\u8AD6\u67B6\u69CB\u548C\u6280\u8853\u9078\u64C7\u3002", days(2, 16, 20)), msg("a2", true, "\u8B1D\u8B1D\u4F60\u7684\u5EFA\u8B70\uFF0C\u4E0B\u6B21\u6703\u8AC7\u898B\uFF01", days(2, 16, 23))] },
   sarah: { ...emptyThread(), messages: [msg("s1", false, "\u5F88\u958B\u5FC3\u9019\u6B21\u7684\u4EA4\u6D41\u5C0D\u4F60\u6709\u5E6B\u52A9 \u{1F60A}", days(5, 19, 6))] }
 });
-function initialState(scene2) {
+var inboxCases = {
+  "list": ["mentee", 2, 1],
+  "role-both-unread": ["mentor", 2, 1],
+  "role-mentor-unread": ["mentor", 0, 1],
+  "role-mentee-unread": ["mentee", 2, 0],
+  "role-mentor-clear": ["mentor", 0, 0],
+  "role-mentee-clear": ["mentee", 0, 0]
+};
+var samples = {
+  mentor: [["emily", "\u60F3\u8ACB\u4F60\u5E6B\u6211\u770B\u770B\u4F5C\u54C1\u96C6\u7684\u5C08\u6848\u6392\u5E8F\uFF0C\u6703\u8AC7\u524D\u9700\u8981\u5148\u6E96\u5099\u4EC0\u9EBC\uFF1F", "\u53EF\u4EE5\u5148\u6311\u5169\u500B\u6700\u60F3\u8A0E\u8AD6\u7684\u6848\u4F8B\u3002", "\u597D\uFF0C\u6211\u628A\u6848\u4F8B\u6574\u7406\u597D\u4E86\uFF0C\u8B1D\u8B1D\uFF01"], ["alex", "\u4E0B\u9031\u7684\u6A21\u64EC\u9762\u8A66\u53EF\u4EE5\u7528\u82F1\u6587\u9032\u884C\u55CE\uFF1F", "\u53EF\u4EE5\uFF0C\u5148\u5F9E\u81EA\u6211\u4ECB\u7D39\u958B\u59CB\u3002", "\u6C92\u554F\u984C\uFF0C\u6211\u6703\u5148\u6E96\u5099\u4E00\u6BB5\u81EA\u6211\u4ECB\u7D39\u3002"]],
+  mentee: [["sarah", "\u4F60\u597D\uFF0C\u6211\u60F3\u8ACB\u6559\u8F49\u8077\u6642\u8A72\u600E\u9EBC\u4ECB\u7D39\u904E\u53BB\u7684\u5C08\u6848\u3002", "\u53EF\u4EE5\u5148\u6E96\u5099\u4E00\u500B\u6700\u80FD\u8AAA\u660E\u4F60\u5982\u4F55\u505A\u6C7A\u7B56\u7684\u6848\u4F8B\u3002"], ["zahra", "\u4E0B\u6B21\u6703\u8AC7\u6211\u60F3\u8A0E\u8AD6\u4F5C\u54C1\u96C6\u3002", "\u597D\uFF0C\u6211\u5011\u5F9E\u4F60\u6700\u8FD1\u7684\u4E00\u500B\u5C08\u6848\u958B\u59CB\u3002"]]
+};
+function demoInbox(role, count3) {
+  const threads = Object.fromEntries(basePeople.map((p) => [p.id, emptyThread()]));
+  samples[role].forEach(([id, ...rows], index2) => {
+    threads[id] = { ...emptyThread(), unread: index2 < count3, messages: rows.map((text, i) => msg(id + i, role === "mentor" ? i % 2 === 1 : i % 2 === 0, text, Date.now() - (index2 * 1440 + 12 + 3 * (rows.length - i)) * 6e4)) };
+  });
+  return { role, people: basePeople.map((p) => ({ ...p })), threads, filter: "all", search: "", scroll: 0, listError: false, reservationChatAccess: {} };
+}
+function unreadCount(inbox) {
+  return inbox?.people.filter((p) => inbox.threads[p.id]?.unread && isEstablished(inbox.threads[p.id])).length || 0;
+}
+function swapInbox(s) {
+  if (!s.otherInbox) return s;
+  const { role, threads, people, filter, search, scroll, listError, reservationChatAccess } = s;
+  return { ...s, ...s.otherInbox, ...s.productScope ? { bookingRecords: s.otherInbox.bookingRecords || productCards(s.otherInbox.role, s.productScope) } : {}, otherInbox: { role, threads, people, filter, search, scroll, listError, reservationChatAccess, ...s.productScope ? { bookingRecords: s.bookingRecords } : {} }, route: { ...s.route, active: null } };
+}
+function updateInbox(s, role, edit) {
+  if (s.role === role) return { ...s, ...edit(s) };
+  return s.otherInbox?.role === role ? { ...s, otherInbox: edit(s.otherInbox) } : s;
+}
+function initialState(scene2, requestedRole2) {
   const profileScenes = ["favorite-login", "favorite-self", "profile-v2", "profile", "guest", "login-failure", "self-profile", "paused", "open-failure", "missing-profile", "mentor-profile", "role-switch", "mobile-entry", "profile-no-reviews", "reservation-message", "reservation-existing", "reservation-failure"];
   const booking = scene2.startsWith("booking-") || scene2 === "feedback-unlisted";
   const s = { threads: initialThreads(), people: basePeople.map((p) => ({ ...p })), route: { view: profileScenes.includes(scene2) ? "profile" : booking ? "bookings" : "chat", active: ["list", "empty", "list-failure", "search", "unread", "unread-99", "notifications", "empty-unread", "search-short", "search-content"].includes(scene2) ? null : ["invalid-link", "forbidden-link"].includes(scene2) ? "invalid" : "zahra", origin: booking ? "bookings" : "profile" }, member: !["guest", "login-failure", "favorite-login", "favorite-self"].includes(scene2), role: ["self-profile", "mentor-profile", "role-switch"].includes(scene2) || scene2.startsWith("booking-mentor") ? "mentor" : "mentee", search: "", filter: scene2.startsWith("unread") || scene2 === "empty-unread" ? "unread" : "all", scroll: 0, offset: 0, listError: scene2 === "list-failure", profileMode: scene2 === "self-profile" ? "self" : scene2 === "paused" ? "paused" : scene2 === "missing-profile" ? "missing" : "normal", bookingTab: scene2.includes("history") || scene2.endsWith("-reasons") || scene2 === "feedback-unlisted" ? "history" : scene2.includes("pending") ? "pending" : "upcoming" };
+  const fixture = Object.hasOwn(inboxCases, scene2) ? inboxCases[scene2] : null;
+  if (fixture) {
+    const [fallback, mentor, mentee] = fixture, role = requestedRole2 || fallback;
+    const inbox = (r) => demoInbox(r, r === "mentor" ? mentor : mentee);
+    return { ...s, ...inbox(role), otherInbox: inbox(role === "mentor" ? "mentee" : "mentor"), route: { ...s.route, active: null } };
+  }
+  if (requestedRole2 && !booking && s.member && !["self-profile", "mentor-profile", "role-switch"].includes(scene2)) s.role = requestedRole2;
   if (scene2 === "booking-mentor-empty" || scene2 === "booking-mentee-empty") s.bookingRecords = [];
   if (profileScenes.includes(scene2) && scene2 !== "reservation-existing" || ["new", "first-failure", "drafts"].includes(scene2)) s.threads.zahra = emptyThread();
   if (scene2 === "guest") s.route = { view: "login", active: null, origin: "profile" };
@@ -14413,6 +14440,13 @@ function initialState(scene2) {
     }
   }
   if (scene2 === "notifications") s.threads.zahra.unread = true;
+  const other = demoInbox(s.role === "mentor" ? "mentee" : "mentor", s.role === "mentor" ? 1 : 2);
+  for (const p of other.people) {
+    const original = s.people.find((person) => person.id === p.id);
+    if (original?.deleted) Object.assign(p, original);
+    if (original?.deleted || !isEstablished(s.threads[p.id])) other.threads[p.id] = emptyThread();
+  }
+  s.otherInbox = other;
   return s;
 }
 var sampleImage = { name: "\u4F5C\u54C1\u96C6\u5C01\u9762.png", url: "./assets/sample-portfolio.png", image: true, type: "PNG" };
@@ -14433,8 +14467,21 @@ function listTime(at2, reference = Date.now()) {
 }
 var MAX_ATTACHMENTS = 10;
 var HISTORY_PAGE_SIZE = 20;
+function productCards(role, scope) {
+  if (scope === "auto-free") return role === "mentee" ? [{ id: "auto-free", person: "sarah", tab: "history", date: "2026/11/12", time: "19:00\u201319:30", status: "\u5DF2\u81EA\u52D5\u53D6\u6D88" }] : [];
+  const cards = bookingSeeds.map((b) => {
+    if (b.id === "h1") return { ...b, person: role === "mentor" ? "sarah" : "zahra" };
+    if (b.id === "h2") return { ...b, person: role === "mentor" ? "emily" : "zahra" };
+    if (b.id === "u1") return { ...b, date: "2026/11/18", time: "07:00 PM \u2013 07:45 PM" };
+    if (b.id === "u2") return { ...b, time: "08:00 PM \u2013 08:45 PM" };
+    return { ...b };
+  });
+  if (role === "mentee") cards.push({ id: "h-paid", person: "zahra", tab: "history", date: "2026/11/10", time: "19:00\u201319:45" });
+  return cards;
+}
 function ownsReservation(s, personId, bookingId) {
-  return [...bookingSeeds, ...s.reservations || []].some((b) => b.id === bookingId && b.person === personId);
+  const owned = s.productScope ? productCards(s.role, s.productScope) : [...bookingSeeds, ...s.reservations || []];
+  return owned.some((b) => b.id === bookingId && b.person === personId);
 }
 function authorizeReservationContact(s, personId, bookingId) {
   const person = s.people.find((p) => p.id === personId);
@@ -14460,12 +14507,12 @@ function matchPreview(s, m) {
   return (m.own ? "\u4F60\uFF1A" : "") + (start ? "\u2026" : "") + text.slice(start);
 }
 function listedPeople(s) {
-  const query = searchQuery(s);
+  const query2 = searchQuery(s);
   return s.people.filter((p) => {
     const t = s.threads[p.id];
     if (!t) return false;
     const established = isEstablished(t);
-    if (isSearching(s)) return established && (p.name.toLocaleLowerCase().includes(query) || !!matchedMessage(s, p.id));
+    if (isSearching(s)) return established && (p.name.toLocaleLowerCase().includes(query2) || !!matchedMessage(s, p.id));
     if (s.filter === "unread") return established && t.unread;
     return established || !!t.draft.trim() || t.files.length > 0 || t.messages.length > 0;
   }).sort((a, b) => {
@@ -14481,7 +14528,8 @@ function readThread(s, id) {
   return { ...s, threads: { ...s.threads, [id]: { ...s.threads[id] || emptyThread(), unread: false } } };
 }
 function leaveChat(s) {
-  return { ...s, search: "", filter: "all", scroll: 0, reservationChatAccess: {}, threads: Object.fromEntries(Object.entries(s.threads).filter(([, t]) => isEstablished(t)).map(([id, t]) => [id, { ...t, draft: "", files: [] }])) };
+  const clean = (s2) => ({ ...s2, search: "", filter: "all", scroll: 0, reservationChatAccess: {}, threads: Object.fromEntries(Object.entries(s2.threads).filter(([, t]) => isEstablished(t)).map(([id, t]) => [id, { ...t, draft: "", files: [] }])) });
+  return { ...s, ...clean(s), otherInbox: s.otherInbox && clean(s.otherInbox) };
 }
 function receive(s, id, failed = false) {
   if (failed) return s;
@@ -14491,13 +14539,75 @@ function receive(s, id, failed = false) {
 
 // src/Header.tsx
 var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
-function Header({ state: s, unread, noticeOpen, setNoticeOpen, onMessages, onProfile, onFind, onLogin, onRole, roleMenuOpen = false }) {
+var roleLabel = { mentor: "Mentor", mentee: "Mentee" };
+function UnreadDot() {
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("i", { className: "identity-dot", role: "img", "aria-label": "\u6709\u672A\u8B80\u804A\u804A" });
+}
+function IdentityTrack({ role, onSwitch, otherUnread }) {
+  const thumb = (0, import_react6.useRef)(null);
+  const active = (0, import_react6.useRef)(false);
+  const requested = (0, import_react6.useRef)(role);
+  const latest2 = (0, import_react6.useRef)(onSwitch);
+  latest2.current = onSwitch;
+  async function select(next) {
+    requested.current = next;
+    if (active.current) return;
+    active.current = true;
+    let current = role;
+    try {
+      while (thumb.current && current !== requested.current) {
+        const previous = current;
+        current = requested.current;
+        const position = (r) => r === "mentor" ? "calc(100% - var(--thumb-size) - var(--track-pad))" : "var(--track-pad)";
+        latest2.current(current);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          await thumb.current.animate([{ left: position(previous) }, { left: position(current) }], {
+            duration: 320,
+            easing: "cubic-bezier(.22,.8,.25,1)"
+          }).finished;
+        }
+      }
+    } finally {
+      active.current = false;
+    }
+  }
+  const target = role === "mentor" ? "mentee" : "mentor";
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "identity-track", onClick: () => select(target), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "identity-hint", children: [
+      target === "mentee" && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ChevronsLeft, { size: 16, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "identity-hint-label", children: [
+        "\u5207\u63DB\u70BA",
+        target === "mentor" ? "\u5C0E\u5E2B" : "\u5B78\u54E1"
+      ] }),
+      target === "mentor" && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ChevronsRight, { size: 16, "aria-hidden": "true" })
+    ] }, target),
+    otherUnread && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(UnreadDot, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { ref: thumb, className: "identity-thumb", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Compass, { className: "identity-compass", size: 20 }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Presentation, { className: "identity-board", size: 20 })
+    ] })
+  ] });
+}
+function IdentitySwitch({ role, onSwitch, otherUnread }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "identity-options", "aria-label": "\u8EAB\u5206\u5207\u63DB", "data-active": role, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DialogTitle, { asChild: true, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("h3", { children: "\u8EAB\u5206\u5207\u63DB" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "identity-switch-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("strong", { className: "identity-current", "aria-live": "polite", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "sr-only", children: "\u76EE\u524D\u8EAB\u5206\uFF1A" }),
+        roleLabel[role]
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(IdentityTrack, { role, onSwitch, otherUnread })
+    ] })
+  ] });
+}
+function Badge({ unread }) {
+  return unread > 0 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "unread-count xt-inbox-count", "aria-hidden": "true", children: unread > 99 ? "99+" : unread }) : null;
+}
+function Header({ state: s, unread, otherUnread, noticeOpen, setNoticeOpen, onMessages, onProfile, onFind, onLogin, onRole, onLogout, roleMenuOpen = false }) {
   const panel = (0, import_react6.useRef)(null);
+  const role = s.role;
   (0, import_react6.useEffect)(() => {
-    /* HUB_ACCOUNT_START */
-    if (s.member && window.HubChatAccount) return;
-    /* HUB_ACCOUNT_END */
-    if (!noticeOpen) return;
+    if (!noticeOpen || s.member && account) return;
     const close = (e) => {
       if (e.type === "keydown" ? e.key === "Escape" : !panel.current?.contains(e.target)) setNoticeOpen(false);
     };
@@ -14508,11 +14618,7 @@ function Header({ state: s, unread, noticeOpen, setNoticeOpen, onMessages, onPro
       document.removeEventListener("keydown", close);
     };
   }, [noticeOpen, setNoticeOpen]);
-  /* HUB_ACCOUNT_START */
-  if (s.member && window.HubChatAccount) return import_react6.createElement(window.HubChatAccount.MemberHeader, {
-    React: import_react6, state:s, unread, noticeOpen, setNoticeOpen, onMessages, onRole, onLogout:() => sessionStorage.removeItem(storageKey), Bell, defaultAvatar:asset("user.png")
-  });
-  /* HUB_ACCOUNT_END */
+  if (s.member && account) return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(account.MemberHeader, { ...{ React: import_react6.default, state: s, unread, noticeOpen, setNoticeOpen, onMessages, onRole, onLogout, Bell, defaultAvatar: asset("user.png") } });
   return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("header", { className: "site-header", children: [
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { className: "logo", onClick: onProfile, "aria-label": "X-Talent", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: asset("logo.svg"), alt: "X-Talent" }) }),
     /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("nav", { "aria-label": "\u4E3B\u9078\u55AE", children: [
@@ -14522,9 +14628,9 @@ function Header({ state: s, unread, noticeOpen, setNoticeOpen, onMessages, onPro
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\u63D0\u4F9B\u56DE\u994B" })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "header-actions", children: s.member ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(IconButton, { label: "\u8A0A\u606F\u4E2D\u5FC3", className: `global-message ${s.route.view === "chat" ? "active" : ""}`, "aria-current": s.route.view === "chat" ? "page" : void 0, onClick: onMessages, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(IconButton, { label: "\u8A0A\u606F\u4E2D\u5FC3", "aria-label": "\u8A0A\u606F\u4E2D\u5FC3" + (unread ? "\uFF0C" + unread + " \u5247\u672A\u8B80\u8A0A\u606F" : ""), className: `global-message fr-message-entry ${s.route.view === "chat" ? "active" : ""}`, "aria-current": s.route.view === "chat" ? "page" : void 0, onClick: onMessages, children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(MessageSquare, { size: 20 }),
-        unread > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "unread-count", children: unread > 99 ? "99+" : unread })
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Badge, { unread })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "notification-anchor", ref: panel, children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(IconButton, { label: "\u901A\u77E5", className: `notification-button ${noticeOpen ? "active" : ""}`, "aria-expanded": noticeOpen, onClick: () => setNoticeOpen(!noticeOpen), children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Bell, { size: 20 }) }),
@@ -14536,21 +14642,14 @@ function Header({ state: s, unread, noticeOpen, setNoticeOpen, onMessages, onPro
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(DropdownMenu, { defaultOpen: roleMenuOpen, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DropdownMenuTrigger, { asChild: true, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { className: "user-button", "aria-label": "\u5E33\u865F\u9078\u55AE", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: asset("user.png"), alt: "" }) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DropdownMenuPortal, { children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(DropdownMenuContent, { className: "message-menu role-menu", align: "end", sideOffset: 10, collisionPadding: 16, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(DropdownMenuLabel, { className: "role-label", children: [
-            "\u76EE\u524D\u8EAB\u5206\uFF1A",
-            s.role === "mentor" ? "\u5C0E\u5E2B" : "\u5B78\u54E1"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DropdownMenuSeparator, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DropdownMenuRadioGroup, { value: s.role, onValueChange: onRole, children: [["mentee", "\u5B78\u54E1\uFF08Mentee\uFF09"], ["mentor", "\u5C0E\u5E2B\uFF08Mentor\uFF09"]].map(([value, label]) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(DropdownMenuRadioItem, { value, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "role-check", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DropdownMenuItemIndicator, { children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Check, { size: 16 }) }) }),
-            "\u5207\u63DB\u70BA",
-            label
-          ] }, value)) })
-        ] }) })
-      ] })
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "identity-anchor", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(Dialog, { modal: false, defaultOpen: roleMenuOpen, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DialogTrigger, { asChild: true, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { type: "button", className: "user-button identity-trigger", "data-role": role, "aria-label": "\u5E33\u865F\u9078\u55AE\uFF0C\u76EE\u524D\u8EAB\u5206 " + roleLabel[role] + (otherUnread ? "\uFF0C\u53E6\u4E00\u8EAB\u5206\u6709\u672A\u8B80\u804A\u804A" : ""), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "identity-role-label", children: roleLabel[role] }),
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "identity-portrait", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: asset("user.png"), alt: "" }) }),
+          otherUnread && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(UnreadDot, {})
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(DialogContent, { className: "identity-menu role-menu", "aria-describedby": void 0, children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(IdentitySwitch, { role, onSwitch: onRole, otherUnread }) })
+      ] }) })
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { className: "outline-button", onClick: onLogin, children: "\u767B\u5165" }),
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { className: "primary-button", "aria-disabled": "true", children: "\u8A3B\u518A" })
@@ -14558,9 +14657,9 @@ function Header({ state: s, unread, noticeOpen, setNoticeOpen, onMessages, onPro
   ] });
 }
 function ChatFab({ unread, onClick }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { className: "chat-fab", "aria-label": "\u7AD9\u5167\u804A\u804A", onClick, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("button", { className: "chat-fab fr-chat-fab", "aria-label": "\u7AD9\u5167\u804A\u804A" + (unread ? "\uFF0C" + unread + " \u5247\u672A\u8B80\u8A0A\u606F" : ""), onClick, children: [
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(MessageSquare, { size: 25, fill: "currentColor" }),
-    unread > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "unread-count", children: unread > 99 ? "99+" : unread })
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Badge, { unread })
   ] });
 }
 
@@ -15194,8 +15293,8 @@ function AttachmentIcon({ file }) {
   const Icon2 = file.image ? FileImage : /^(CSV|XLSX?)$/.test(type) ? FileSpreadsheet : /^(ZIP|RAR|7Z)$/.test(type) ? FileArchive : /^(PDF|DOCX?|TXT|PPTX?)$/.test(type) ? FileText : File;
   return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "attachment-type", "data-type": file.image ? "image" : type.toLowerCase(), title: type, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon2, { size: 22 }) });
 }
-function Highlight({ text, query = "" }) {
-  const q = query.trim();
+function Highlight({ text, query: query2 = "" }) {
+  const q = query2.trim();
   if (Array.from(q).length < 2) return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_jsx_runtime20.Fragment, { children: text });
   const parts = [];
   let start = 0, index2 = 0;
@@ -15207,11 +15306,11 @@ function Highlight({ text, query = "" }) {
   parts.push(text.slice(start));
   return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_jsx_runtime20.Fragment, { children: parts });
 }
-function TextContent({ text, query = "" }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_jsx_runtime20.Fragment, { children: text.split(/(https?:\/\/[^\s]+)/g).map((p, i) => /^https?:\/\//.test(p) ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("a", { href: p, target: "_blank", rel: "noreferrer", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Highlight, { text: p, query }) }, i) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Highlight, { text: p, query }, i)) });
+function TextContent({ text, query: query2 = "" }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_jsx_runtime20.Fragment, { children: text.split(/(https?:\/\/[^\s]+)/g).map((p, i) => /^https?:\/\//.test(p) ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("a", { href: p, target: "_blank", rel: "noreferrer", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Highlight, { text: p, query: query2 }) }, i) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Highlight, { text: p, query: query2 }, i)) });
 }
 var groupEnd = (items, i) => items[i].status === "sent" && (!items[i + 1] || items[i + 1].own !== items[i].own || items[i + 1].status !== "sent" || new Date(items[i].at).toDateString() !== new Date(items[i + 1].at).toDateString());
-function Chat({ state: s, setState, open, back, find, send, retry, toast }) {
+function Chat({ state: s, setState, open, back, exit = back, find, send, retry, toast }) {
   const active = s.route.active, visible = s.route.view === "chat", person = s.people.find((p) => p.id === active), thread = active ? s.threads[active] || emptyThread() : emptyThread(), allItems = thread.messages;
   const [historyLimit, setHistoryLimit] = (0, import_react10.useState)(HISTORY_PAGE_SIZE), [loadingHistory, setLoadingHistory] = (0, import_react10.useState)(false);
   const matches = active ? matchedMessages(s, active) : [];
@@ -15222,10 +15321,17 @@ function Chat({ state: s, setState, open, back, find, send, retry, toast }) {
   const overview = active === null, invalid = active === "invalid", first = !isEstablished(thread) && !allItems.some((m) => m.status === "failed" || m.status === "sending"), deleted = !!person?.deleted;
   const [emojis, setEmojis] = (0, import_react10.useState)(false), [deleteId, setDeleteId] = (0, import_react10.useState)(null);
   const composer = (0, import_react10.useRef)(null), transcript = (0, import_react10.useRef)(null), listScroll = (0, import_react10.useRef)(null), uploader = (0, import_react10.useRef)(null);
-  const unread = s.people.filter((p) => s.threads[p.id]?.unread && isEstablished(s.threads[p.id])).length;
+  const unread = unreadCount(s);
+  const lastOpened = (0, import_react10.useRef)(null);
+  (0, import_react10.useEffect)(() => {
+    if (!visible || document.querySelector(".identity-menu[data-state=open]")) return;
+    if (document.documentElement.hasAttribute("data-product-inbox") && window.frameElement && parent.document.querySelector(".identity-menu[data-state=open]")) return;
+    const target = active ? document.querySelector(".thread-back") : listScroll.current?.querySelector('[data-person="' + lastOpened.current + '"]') || document.querySelector(".list-back");
+    if (target?.getClientRects().length) target.focus({ preventScroll: true });
+  }, [visible, active]);
   const listed = listedPeople(s);
   const update = (fn) => {
-    if (active) setState((p) => ({ ...p, threads: { ...p.threads, [active]: fn(p.threads[active] || emptyThread()) } }));
+    if (active) setState((p) => updateInbox(p, s.role, (inbox) => ({ ...inbox, threads: { ...inbox.threads, [active]: fn(inbox.threads[active] || emptyThread()) } })));
   };
   const write = (draft) => update((t) => ({ ...t, draft: limitDraft(draft) }));
   const removeFailed = (id) => update((t) => ({ ...t, messages: t.messages.filter((m) => m.id !== id) }));
@@ -15311,7 +15417,7 @@ function Chat({ state: s, setState, open, back, find, send, retry, toast }) {
     /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("aside", { className: "conversation-list", "aria-label": "\u5C0D\u8A71\u5217\u8868", children: [
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "list-tools", children: [
         /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "list-search-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(IconButton, { label: "\u8FD4\u56DE\u539F\u9801", className: "list-back", onClick: back, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowLeft, { size: 20 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(IconButton, { label: "\u8FD4\u56DE\u539F\u9801", className: "list-back", onClick: exit, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowLeft, { size: 20 }) }),
           /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "search-wrap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Search, { size: 18 }),
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("input", { "aria-label": "\u641C\u5C0B\u59D3\u540D\u3001\u8A0A\u606F\u6216\u9644\u4EF6\u6A94\u540D", placeholder: "\u641C\u5C0B\u59D3\u540D\u3001\u8A0A\u606F\u6216\u6A94\u540D", value: s.search, onChange: (e) => setState((p) => ({ ...p, search: e.target.value })) }),
@@ -15320,17 +15426,38 @@ function Chat({ state: s, setState, open, back, find, send, retry, toast }) {
         ] }),
         s.search.trim() && !searching && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "search-hint", role: "status", children: "\u8ACB\u8F38\u5165\u81F3\u5C11 2 \u500B\u5B57\uFF0C\u624D\u6703\u958B\u59CB\u641C\u5C0B\u3002" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "list-tabs", role: "tablist", "aria-label": "\u8A0A\u606F\u7BE9\u9078", children: [["all", "\u5168\u90E8"], ["unread", "\u672A\u8B80"]].map(([value, label]) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { id: 'xt-chat-tab-'+value, 'aria-controls':'xt-chat-list',tabIndex:s.filter===value?0:-1,onKeyDown:e=>{let k=e.key;if(!['ArrowLeft','ArrowRight','Home','End'].includes(k))return;e.preventDefault();const next=k==='Home'?'all':k==='End'?'unread':value==='all'?'unread':'all';const t=document.getElementById('xt-chat-tab-'+next);t?.focus();t?.click()}, role: "tab", "aria-selected": s.filter === value, onClick: () => setState((p) => ({ ...p, filter: value })), children: [
-        label,
-        value === "unread" && unread > 0 && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: unread > 99 ? "99+" : unread })
-      ] }, value)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "list-scroll", id:'xt-chat-list',role:'tabpanel','aria-labelledby':'xt-chat-tab-'+s.filter,ref: listScroll, children: s.listError ? /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "list-state", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "list-tabs", role: "tablist", "aria-label": "\u8A0A\u606F\u7BE9\u9078", children: [["all", "\u5168\u90E8"], ["unread", "\u672A\u8B80"]].map(([value, label]) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
+        "button",
+        {
+          role: "tab",
+          id: "xt-chat-tab-" + value,
+          "aria-controls": "xt-chat-list",
+          tabIndex: s.filter === value ? 0 : -1,
+          "aria-selected": s.filter === value,
+          onKeyDown: (e) => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+            e.preventDefault();
+            const next = e.key === "Home" ? "all" : e.key === "End" ? "unread" : value === "all" ? "unread" : "all";
+            const tab = document.getElementById("xt-chat-tab-" + next);
+            tab?.focus();
+            tab?.click();
+          },
+          onClick: () => setState((p) => ({ ...p, filter: value })),
+          children: [
+            label,
+            value === "unread" && unread > 0 && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: unread > 99 ? "99+" : unread })
+          ]
+        },
+        value
+      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "list-scroll", id: "xt-chat-list", role: "tabpanel", "aria-labelledby": "xt-chat-tab-" + s.filter, ref: listScroll, children: s.listError ? /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "list-state", children: [
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Info, { size: 24 }),
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { children: "\u76EE\u524D\u7121\u6CD5\u8F09\u5165\u5C0D\u8A71\uFF0C\u8ACB\u7A0D\u5F8C\u518D\u8A66" }),
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { className: "outline-button", onClick: () => setState((p) => ({ ...p, listError: false })), children: "\u91CD\u8A66" })
       ] }) : listed.length ? listed.map((p) => {
         const t = s.threads[p.id], match2 = matchedMessage(s, p.id), last = match2 || latest(t), isUnread = t.unread && isEstablished(t);
-        return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { className: `conversation ${p.id === active ? "selected" : ""} ${isUnread ? "unread" : ""}`, onClick: () => {
+        return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { className: `conversation ${p.id === active ? "selected" : ""} ${isUnread ? "unread" : ""}`, "data-person": p.id, onClick: () => {
+          lastOpened.current = p.id;
           saveScroll();
           open(p.id);
         }, "aria-current": p.id === active ? "true" : void 0, children: [
@@ -15342,7 +15469,7 @@ function Chat({ state: s, setState, open, back, find, send, retry, toast }) {
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: !match2 && preview(t).startsWith("\u8349\u7A3F\uFF1A") ? "draft-label" : "", children: match2 ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Highlight, { text: matchPreview(s, match2), query: s.search }) : preview(t) })
           ] }),
-          isUnread && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "unread-dot", role:"img", "aria-label": "\u672A\u8B80" })
+          isUnread && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "unread-dot", role: "img", "aria-label": "\u672A\u8B80" })
         ] }, p.id);
       }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "list-state", children: [
         !searching && s.filter === "all" && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(MessageSquare, { size: 28 }),
@@ -15485,10 +15612,11 @@ function Chat({ state: s, setState, open, back, find, send, retry, toast }) {
 // src/Bookings.tsx
 var import_react11 = __toESM(require_react(), 1);
 var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
+var layout = globalThis.HubBookingLayout;
+var useBookingList = layout?.useBookingList ?? (() => ({ listRef: null, compact: false }));
 function Bookings({ state: s, setState, contact, toast, heading, showHours = false, feedbackUnlisted = false }) {
-/* HUB_BOOKING_LAYOUT */
-  const {listRef, compact} = window.HubBookingLayout.useBookingList(import_react11);
-/* HUB_BOOKING_END */  const cards = s.bookingRecords || bookingSeeds.map((card) => feedbackUnlisted && card.id === "h1" ? { ...card, feedback: { ...card.feedback, isPublic: false } } : card);
+  const { listRef, compact } = useBookingList(import_react11.default);
+  const cards = s.bookingRecords || bookingSeeds.map((card) => feedbackUnlisted && card.id === "h1" ? { ...card, feedback: { ...card.feedback, isPublic: false } } : card);
   const allReservations = [...(s.reservations || []).filter((b) => !cards.some((c) => c.id === b.id)).map((b) => ({ ...b, tab: "pending" })), ...cards];
   const setCards = (update) => setState((prev) => ({ ...prev, bookingRecords: update(allReservations) }));
   const [expanded, setExpanded] = (0, import_react11.useState)(null), [action, setAction] = (0, import_react11.useState)(null), [reply, setReply] = (0, import_react11.useState)(""), [feedback, setFeedback] = (0, import_react11.useState)(null);
@@ -15511,7 +15639,7 @@ function Bookings({ state: s, setState, contact, toast, heading, showHours = fal
       label,
       /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: allCards.filter((b) => b.tab === key).length })
     ] }, key)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-list", /* HUB_BOOKING_LIST */ref:listRef, /* HUB_BOOKING_END */children: [
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-list", ref: listRef, children: [
       !rows.length && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-empty", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(CalendarDays, { size: 28 }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: tab === "pending" ? "\u76EE\u524D\u6C92\u6709\u5F85\u56DE\u8986\u7684\u9810\u7D04" : tab === "upcoming" ? "\u76EE\u524D\u6C92\u6709\u5373\u5C07\u5230\u4F86\u7684\u9810\u7D04" : "\u76EE\u524D\u6C92\u6709\u6B77\u53F2\u7D00\u9304" })
@@ -15520,7 +15648,7 @@ function Bookings({ state: s, setState, contact, toast, heading, showHours = fal
         const p = s.people.find((p2) => p2.id === b.person);
         const reason = privateBookingReason(b, s.role);
         const unlisted = !mentor && b.feedback?.isPublic === false;
-        return /* HUB_BOOKING_CARD */window.HubBookingLayout.archivedCard(import_react11, compact, b, mentor, /* HUB_BOOKING_END *//* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: `booking-card booking-${b.tab}`, children: [
+        const card = /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("article", { className: `booking-card booking-${b.tab}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "booking-identity", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Avatar, { person: p }),
             /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
@@ -15602,7 +15730,8 @@ function Bookings({ state: s, setState, contact, toast, heading, showHours = fal
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { className: "primary-button", onClick: () => setAction({ card: b, kind: "\u63A5\u53D7\u9810\u7D04" }), children: "\u63A5\u53D7\u9810\u7D04" })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { className: "primary-button danger-button", onClick: () => setAction({ card: b, kind: "\u53D6\u6D88\u9810\u7D04" }), children: "\u53D6\u6D88\u9810\u7D04" }) : null })
           ] })
-        ] }, b.id)/* HUB_BOOKING_CLOSE */)/* HUB_BOOKING_END */;
+        ] }, b.id);
+        return layout ? layout.archivedCard(import_react11.default, compact, b, mentor, card) : card;
       })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Modal, { open: !!action, title: action?.kind || "", onClose: close, actions: action && action.kind !== "\u6703\u8B70\u8CC7\u8A0A" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
@@ -15707,34 +15836,36 @@ function Feedback({ booking, person, mentor, close, save }) {
 }
 
 // src/review-state.ts
-function isProfileContact(sceneName, entry) {
-  return sceneName === "new" && !!entry?.person && !entry.reservation && (entry.memberRole === "mentor" || entry.memberRole === "mentee");
-}
-function startReview(scene2, snapshot, target, entry) {
+function startReview(scene2, snapshot, target, entry, role) {
   if (snapshot?.scene === scene2 && snapshot.state?.people && snapshot.state?.route && snapshot.presentation) return snapshot;
-  const profileContact = isProfileContact(scene2, entry);
-  let state = initialState(profileContact ? "list" : scene2);
+  const profileContact2 = scene2 === "new" && entry?.profileContact && role && entry.person && !entry.reservation;
+  let state = initialState(profileContact2 ? "list" : scene2, role);
   const presentation = { noticeOpen: false, openError: scene2 === "open-failure", loginError: scene2 === "login-failure", toast: scene2 === "login-failure" ? { title: "\u767B\u5165\u5931\u6557", body: "\u8ACB\u91CD\u65B0\u767B\u5165\u5F8C\u518D\u8A66\u3002", error: true } : null };
-  if (profileContact) {
-    const id = entry.person;
-    const name = entry.partner?.trim().slice(0, 80);
-    const known = state.people.find(person => person.id === id);
-    state.role = entry.memberRole;
+  if (profileContact2) {
+    const id = entry.person, name = entry.partner?.trim().slice(0, 80);
+    const known = state.people.find((p) => p.id === id);
     if (!known && (!name || !/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(id) || Object.hasOwn(Object.prototype, id))) {
-      state.route = {view: "chat", active: "invalid", origin: "profile"};
-      return {scene: scene2, state, presentation};
+      state.route = { view: "chat", active: "invalid", origin: "profile" };
+      return { scene: scene2, state, presentation };
     }
     if (known && name) known.name = name;
-    if (!known) state.people.push({id, name, avatar: id === "jamie" ? asset("user.png") : "", role: "導師"});
+    if (!known) state.people.push({ id, name, avatar: id === "jamie" ? asset("user.png") : "", role: "\u5C0E\u5E2B" });
     state = readThread(state, id);
-    state.route = {view: "chat", active: id, origin: "profile"};
-    return {scene: scene2, state, presentation};
+    state.route = { view: "chat", active: id, origin: "profile" };
+    return { scene: scene2, state, presentation };
   }
-  if (scene2 === "booking-mentor-contact" && entry?.reservation && entry.person) {
+  if (scene2 === "booking-mentor-contact" || scene2 === "booking-mentee-contact") {
+    state.route = { view: "bookings", active: null, origin: "bookings" };
+    if (!entry?.reservation || !entry.person) return { scene: scene2, state, presentation };
+    const productScope = entry.reservation === "auto-free" ? "auto-free" : "product";
+    const cards = productCards(state.role, productScope);
+    const card = cards.find((b) => b.id === entry.reservation && b.person === entry.person);
+    if (!card) return { scene: scene2, state, presentation };
+    state = { ...state, productScope, bookingRecords: cards, bookingTab: card.tab };
     const authorized = authorizeReservationContact(state, entry.person, entry.reservation);
     if (authorized !== state) {
       state = { ...readThread(authorized, entry.person), route: { view: "chat", active: entry.person, origin: "bookings" } };
-      if (entry.partner?.trim()) state.people = state.people.map((p) => p.id === entry.person ? { ...p, name: entry.partner.trim().slice(0, 80) } : p);
+      if (state.role === "mentor" && entry.partner?.trim()) state.people = state.people.map((p) => p.id === entry.person ? { ...p, name: entry.partner.trim().slice(0, 80) } : p);
     }
     return { scene: scene2, state, presentation };
   }
@@ -15751,22 +15882,26 @@ function startReview(scene2, snapshot, target, entry) {
 // src/app.tsx
 var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
 var params = new URLSearchParams(location.search);
-var scene = params.get("scene") || "profile";
+var scene = params.get("scene") || "list";
+var productContact = scene === "booking-mentor-contact" || scene === "booking-mentee-contact";
 var run = params.get("run") || scene + ":" + (params.get("conversation") || "") + ":" + (params.get("reservation") || "") + ":" + (params.get("person") || "");
-var storageKey = "xt-chat-v8:" + run + ":" + (params.get("partner") || "");
-var contactEntry = {reservation: params.get("reservation"), person: params.get("person"), partner: params.get("partner"), memberRole: params.get("memberRole")};
-var profileContactEntry = isProfileContact(scene, contactEntry);
-if (profileContactEntry) storageKey += ":profile:" + params.get("memberRole") + ":" + params.get("person");
-
+var baseKey = (productContact ? "xt-chat-card-v30:" : "xt-chat-v29:") + JSON.stringify([run, scene, ...["conversation", "reservation", "person", "partner"].map((k) => params.get(k))]);
+var requestedRole = [params.get("memberRole"), params.get("role")].find((v) => v === "mentor" || v === "mentee");
+var profileContact = !!account && scene === "new" && !!params.get("person") && !params.get("reservation") && !!requestedRole;
+var storageKey = hosted ? "xt-chat-v8:" + run + ":" + (params.get("partner") || "") : profileContact ? baseKey + ":profile:" + requestedRole : baseKey;
 function restored() {
   let snapshot = null;
   try {
     snapshot = JSON.parse(sessionStorage.getItem(storageKey) || "null");
   } catch {
   }
-  const result = startReview(scene, snapshot, params.get("conversation"), contactEntry);
+  if (hosted && snapshot?.state.role !== requestedRole) snapshot = null;
+  const result = startReview(scene, snapshot, params.get("conversation"), { reservation: params.get("reservation"), person: params.get("person"), partner: params.get("partner"), profileContact }, requestedRole);
+  restoreInbox(result.state, !!snapshot);
+  account?.reservationPreview(result, { confirmReservation, readThread, storageKey });
+  if (snapshot && requestedRole && snapshot.requestedRole !== requestedRole && result.state.role !== requestedRole && result.state.member && !scene.startsWith("booking-") && !["mentor-profile", "self-profile", "role-switch", "feedback-unlisted"].includes(scene)) result.state = swapInbox(result.state);
   const partner = params.get("partner")?.slice(0, 80);
-  if (partner && !profileContactEntry && !snapshot && scene !== "booking-mentor-contact" && result.state.role === "mentee") {
+  if (partner && !profileContact && !snapshot && !productContact && result.state.role === "mentee") {
     result.state.people[0] = { ...result.state.people[0], name: partner, avatar: "", role: "\u5C0E\u5E2B" };
     result.state.threads.zahra = emptyThread();
     result.state.role = "mentee";
@@ -15774,49 +15909,30 @@ function restored() {
   }
   return result;
 }
-// Match the selected mentor-side card. Never use a query value as a grant or change the chat-only examples.
-if(scene==='booking-mentor-contact' && contactEntry.reservation && contactEntry.person){
-  const bookingRecipients985={"u1":"zahra","u2":"emily","p1":"sarah","h1":"sarah","h2":"emily","h3":"alex","h4":"sarah"};
-  bookingSeeds=bookingSeeds.map(card=>Object.hasOwn(bookingRecipients985,card.id)?{...card,person:bookingRecipients985[card.id]}:card);
-}
 var initialReview = restored();
-/* HUB_ACCOUNT_START */
-window.HubChatAccount?.restoreRole(initialReview);
-window.HubChatAccount?.reservationPreview(initialReview, {confirmReservation, readThread, storageKey});
-/* HUB_ACCOUNT_END */
-const roleInbox=scene==='list' && params.get('roleInbox')==='1';
-if(roleInbox){// One session per identity. Only opening a conversation consumes its unread messages.
-const inboxRole=params.get('role')==='mentor'?'mentor':'mentee';
-{
-  const s=initialReview.state;
-  s.role=inboxRole;s.route={view:'chat',active:null,origin:'profile'};s.search='';s.filter='all';
-  if(!s.inboxFixture){
-    s.inboxFixture=true;
-    const mentor=inboxRole==='mentor';
-    const n=Number(params.get('unread'))||0;
-    const people=mentor?['emily','alex']:['sarah','zahra'];
-    const rows=mentor?[['想請你幫我看看作品集的專案排序，會談前需要先準備什麼？','可以先挑兩個最想討論的案例。','好，我把案例整理好了，謝謝！'],['下週的模擬面試可以用英文進行嗎？','可以，先從自我介紹開始。','沒問題，我會先準備一段自我介紹。']]:[['你好，我想請教轉職時該怎麼介紹過去的專案。','可以先準備一個最能說明你如何做決策的案例。'],['下次會談我想討論作品集。','好，我們從你最近的一個專案開始。']];
-    s.threads=Object.fromEntries(s.people.map(p=>[p.id,emptyThread()]));
-    s.threads={...s.threads,...Object.fromEntries(people.map((id,index)=>[id,{...emptyThread(),unread:index<n,messages:rows[index].map((text,i)=>msg(id+i,mentor?i%2===1:i%2===0,text,Date.now()-(index*24*60+12+3*(rows[index].length-i))*60000))}]))};
-  }
-}
-}
 function App() {
   const [state, setState] = (0, import_react12.useState)(initialReview.state), [noticeOpen, setNoticeOpen] = (0, import_react12.useState)(initialReview.presentation.noticeOpen), [toast, setToast] = (0, import_react12.useState)(initialReview.presentation.toast), [openError, setOpenError] = (0, import_react12.useState)(initialReview.presentation.openError), [loginTarget, setLoginTarget] = (0, import_react12.useState)("zahra"), [loginError, setLoginError] = (0, import_react12.useState)(initialReview.presentation.loginError);
   const stateRef = (0, import_react12.useRef)(state), nextFailure = (0, import_react12.useRef)(null), pendingTimers = (0, import_react12.useRef)([]), toastTimer = (0, import_react12.useRef)(), contactButton = (0, import_react12.useRef)(), storageWarning = (0, import_react12.useRef)(false);
   stateRef.current = state;
-  const unread = Object.values(state.threads).filter((t) => t.unread && isEstablished(t)).length;
+  const unread = unreadCount(state), otherUnread = unreadCount(state.otherInbox) > 0;
+  const switchRole = (role) => {
+    const current = stateRef.current;
+    if (!current.member || role !== current.otherInbox?.role) return;
+    const next = swapInbox(current);
+    stateRef.current = next;
+    setState(next);
+    setNoticeOpen(false);
+    history.replaceState({ chatRun: run, chatRole: next.role, route: next.route }, "", location.href);
+  };
   const showToast = (title, body = "", error = true) => {
     clearTimeout(toastTimer.current);
     setToast({ title, body, error });
     toastTimer.current = setTimeout(() => setToast(null), 6500);
   };
   const changeRoute = (route, replace = false) => {
-    /* HUB_ACCOUNT_START */
-    if (route.view === "pool" && window.HubChatAccount) return window.HubChatAccount.openDirectory(stateRef.current);
-    /* HUB_ACCOUNT_END */
+    if (route.view === "pool" && account) return account.openDirectory(stateRef.current);
     setState((s) => ({ ...s, route }));
-    history[replace ? "replaceState" : "pushState"]({ chatRun: run, route }, "", location.href);
+    if (!productInbox) history[replace ? "replaceState" : "pushState"]({ chatRun: run, chatRole: stateRef.current.role, route }, "", location.href);
     window.scrollTo(0, 0);
   };
   const go = (view) => changeRoute({ view, active: null, origin: view });
@@ -15824,12 +15940,12 @@ function App() {
     if (stateRef.current.role === "mentor" && !isEstablished(stateRef.current.threads[id]) && !canMessage(stateRef.current, id)) return;
     const current = stateRef.current.route;
     setNoticeOpen(false);
-    if (current.view !== "chat") {
+    if (!productInbox && current.view !== "chat") {
       const list = { view: "chat", active: null, origin: current.view };
-      history.pushState({ chatRun: run, route: list }, "", location.href);
+      history.pushState({ chatRun: run, chatRole: stateRef.current.role, route: list }, "", location.href);
     }
     const route = { view: "chat", active: id, origin: current.view === "chat" ? current.origin : current.view };
-    history[current.view === "chat" && current.active ? "replaceState" : "pushState"]({ chatRun: run, route }, "", location.href);
+    if (!productInbox) history[current.view === "chat" && current.active ? "replaceState" : "pushState"]({ chatRun: run, chatRole: stateRef.current.role, route }, "", location.href);
     setState((s) => ({ ...readThread(s, id), route, ...entry ? { filter: "all", search: "", scroll: 0 } : {} }));
     window.scrollTo(0, 0);
   };
@@ -15848,7 +15964,11 @@ function App() {
     showToast("\u9810\u7D04\u5DF2\u6210\u7ACB", "\u7B49\u5F85\u5C0E\u5E2B\u56DE\u8986\u3002", false);
     return true;
   };
-  const back = () => {if(roleInbox&&!stateRef.current.route.active&&params.has('fromInbox')){window.parent.postMessage({channel:'xt-hub',type:'inbox-exit'},location.origin);return}history.back()};
+  const exit = () => exitInbox(stateRef.current.role, run);
+  const back = () => {
+    if (productInbox) changeRoute({ ...stateRef.current.route, active: null }, true);
+    else history.back();
+  };
   const openInbox = () => {
     setNoticeOpen(false);
     const r = stateRef.current.route;
@@ -15903,18 +16023,18 @@ function App() {
     setState((p) => ({ ...p, threads: { ...p.threads, [id]: { ...p.threads[id], ...retryId ? {} : { draft: "", files: [] }, messages: retryId ? p.threads[id].messages.map((m) => m.id === retryId ? message : m) : [...p.threads[id].messages, message] } } }));
     const delay = scene === "sending" ? 2500 : 700;
     pendingTimers.current.push(setTimeout(() => {
-      setState((p) => {
-        const thread = p.threads[id];
-        if (!thread || !thread.messages.some((m) => m.id === message.id)) return p;
+      setState((p) => updateInbox(p, s.role, (inbox) => {
+        const thread = inbox.threads[id];
+        if (!thread || !thread.messages.some((m) => m.id === message.id)) return inbox;
         const status = failedReason ? "failed" : "sent";
-        return { ...p, threads: { ...p.threads, [id]: { ...thread, messages: thread.messages.map((m) => m.id === message.id ? { ...m, status, at: now(p), reason: failedReason || void 0 } : m) } } };
-      });
-      if (failedReason) showToast("\u50B3\u9001\u5931\u6557", failedReason);
+        return { ...inbox, threads: { ...inbox.threads, [id]: { ...thread, messages: thread.messages.map((m) => m.id === message.id ? { ...m, status, at: now(p), reason: failedReason || void 0 } : m) } } };
+      }));
+      if (failedReason && stateRef.current.role === s.role) showToast("\u50B3\u9001\u5931\u6557", failedReason);
     }, delay));
   }
   (0, import_react12.useEffect)(() => {
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({ scene, state, presentation: { noticeOpen, toast, openError, loginError } }));
+      sessionStorage.setItem(storageKey, JSON.stringify({ scene, requestedRole, state, presentation: { noticeOpen, toast, openError, loginError } }));
     } catch {
       if (!storageWarning.current) {
         storageWarning.current = true;
@@ -15923,7 +16043,6 @@ function App() {
     }
   }, [state, noticeOpen, toast, openError, loginError]);
   (0, import_react12.useEffect)(() => {
-    if(roleInbox)window.parent.postMessage({channel:'xt-hub',type:'inbox-count',role:state.role,count:unread,run},location.origin);
     window.parent.postMessage({ type: "chat-review-status", route: state.route }, location.origin);
   }, [state]);
   (0, import_react12.useEffect)(() => {
@@ -15932,22 +16051,29 @@ function App() {
     window.parent.postMessage({ type: "chat-preview-view", view: state.route.view }, location.origin);
   }, [state.route.view, state.route.active]);
   (0, import_react12.useEffect)(() => {
+    reportInbox(state.role, run, unread, state.route.active);
+  }, [state.role, unread, state.route.active]);
+  (0, import_react12.useEffect)(() => listenForOverview(openInbox), []);
+  (0, import_react12.useEffect)(() => {
+    if (productInbox) return;
     if (history.state?.chatRun !== run) {
       const r = stateRef.current.route;
       if (r.view === "chat") {
-        history.replaceState({ chatRun: run, route: { view: r.origin, active: null, origin: r.origin } }, "", location.href);
-        history.pushState({ chatRun: run, route: { ...r, active: null } }, "", location.href);
-        if (r.active) history.pushState({ chatRun: run, route: r }, "", location.href);
-      } else history.replaceState({ chatRun: run, route: r }, "", location.href);
+        history.replaceState({ chatRun: run, chatRole: stateRef.current.role, route: { view: r.origin, active: null, origin: r.origin } }, "", location.href);
+        history.pushState({ chatRun: run, chatRole: stateRef.current.role, route: { ...r, active: null } }, "", location.href);
+        if (r.active) history.pushState({ chatRun: run, chatRole: stateRef.current.role, route: r }, "", location.href);
+      } else history.replaceState({ chatRun: run, chatRole: stateRef.current.role, route: r }, "", location.href);
     }
-    if(roleInbox)window.addEventListener('xt985-overview',()=>{openInbox();requestAnimationFrame(()=>document.querySelector('.list-back')?.focus({preventScroll:true}))});
-    if(roleInbox&&params.has('fromInbox')&&!params.has('menuOpen'))requestAnimationFrame(()=>document.querySelector('.list-back:not([hidden])')?.focus({preventScroll:true}));
     const pop = (e) => {
       if (e.state?.chatRun === run) {
-        const route = e.state.route;
-        if(roleInbox&&route.view!=='chat'&&params.has('fromInbox')){window.parent.postMessage({channel:'xt-hub',type:'inbox-exit'},location.origin);return}
+        if (returnToHost && e.state.route.view !== "chat") {
+          exit();
+          return;
+        }
         setState((s) => {
           let next = s;
+          const previous = e.state.route;
+          const route = previous.view === "chat" && previous.active && e.state.chatRole !== s.role ? { ...previous, active: null } : previous;
           if (route.view === "chat" && route.active && route.active !== "invalid") next = readThread(next, route.active);
           return { ...next, route };
         });
@@ -16019,18 +16145,15 @@ function App() {
     requestAnimationFrame(() => (contactButton.current || document.querySelector('[aria-label="\u806F\u7D61\u5C0E\u5E2B"]'))?.focus());
   };
   return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
-    state.route.view !== "email" && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Header, { state, unread, noticeOpen, setNoticeOpen, onMessages: openInbox, onProfile: () => go("profile"), onFind: () => go("pool"), onLogin: () => {
+    !productInbox && state.route.view !== "email" && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Header, { onLogout: () => sessionStorage.removeItem(storageKey), state, unread, noticeOpen, setNoticeOpen, onMessages: openInbox, onProfile: () => go("profile"), onFind: () => go("pool"), onLogin: () => {
       setState((s) => ({ ...s, pendingFavorite: false }));
       setLoginTarget("");
       go("login");
-    }, roleMenuOpen: scene === "role-switch", onRole: (role) => {
-      setState((s) => ({ ...s, role }));
-      if (role === "mentor" && state.route.view === "chat" && state.route.active && !isEstablished(state.threads[state.route.active]) && !canMessage({ ...state, role }, state.route.active)) changeRoute({ ...state.route, active: null }, true);
-    } }),
+    }, roleMenuOpen: scene === "role-switch", otherUnread, onRole: switchRole }),
     state.member && !["chat", "login", "email"].includes(state.route.view) && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ChatFab, { unread, onClick: openInbox }),
     /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { hidden: state.route.view !== "profile", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Profile, { favorite: !!state.favorite, onFavorite: toggleFavorite, v2: scene === "profile-v2", reviewCount: scene === "profile-no-reviews" ? 0 : 12, allowBooking: state.member && state.role === "mentee" && state.profileMode === "normal", onBook: book, allowContact: !state.member || state.role === "mentee", mode: state.profileMode, onContact: () => contact(), onFind: () => go("pool") }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "chat-page", hidden: state.route.view !== "chat", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Chat, { state, setState, open: (id) => openThread(id), back, find: () => go("pool"), send: () => send(), retry: send, toast: showToast }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { hidden: state.route.view !== "bookings", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Bookings, { feedbackUnlisted: scene === "feedback-unlisted", state, setState, contact: (id, bookingId) => contact(id, bookingId), toast: (a, b) => showToast(a, b, false) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "chat-page", hidden: state.route.view !== "chat", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Chat, { state, setState, open: (id) => openThread(id), back, exit: returnToHost ? exit : back, find: () => go("pool"), send: () => send(), retry: send, toast: showToast }, state.role) }),
+    /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { hidden: state.route.view !== "bookings", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Bookings, { feedbackUnlisted: scene === "feedback-unlisted", state, setState, contact: (id, bookingId) => contact(id, bookingId), toast: (a, b) => showToast(a, b, false) }, state.role) }),
     state.route.view === "login" && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Login, { failed: loginError, onCancel: () => {
       setState((s) => ({ ...s, pendingFavorite: false }));
       go("profile");
@@ -16050,11 +16173,11 @@ function App() {
       }
       setState((s) => ({ ...s, member: true }));
       if (loginTarget) {
-        const origin = { view: "profile", active: null, origin: "profile" };
-        history.replaceState({ chatRun: run, route: origin }, "", location.href);
-        history.pushState({ chatRun: run, route: { view: "chat", active: null, origin: "profile" } }, "", location.href);
+        const origin2 = { view: "profile", active: null, origin: "profile" };
+        history.replaceState({ chatRun: run, chatRole: stateRef.current.role, route: origin2 }, "", location.href);
+        history.pushState({ chatRun: run, chatRole: stateRef.current.role, route: { view: "chat", active: null, origin: "profile" } }, "", location.href);
         const route = { view: "chat", active: loginTarget, origin: "profile" };
-        history.pushState({ chatRun: run, route }, "", location.href);
+        history.pushState({ chatRun: run, chatRole: stateRef.current.role, route }, "", location.href);
         setState((s) => ({ ...readThread(s, loginTarget), member: true, route }));
       } else go("profile");
     } }),
@@ -16101,8 +16224,8 @@ function Login({ failed, onSubmit, onCancel }) {
   ] });
 }
 function MentorPool({ onSelect }) {
-  const [search, setSearch] = (0, import_react12.useState)(""), [query, setQuery] = (0, import_react12.useState)(""), [saved, setSaved] = (0, import_react12.useState)(false);
-  const found = !query || "Zahra Mirzakhani Senior UX Designer CreativeUX Design Studio".toLowerCase().includes(query.toLowerCase().trim());
+  const [search, setSearch] = (0, import_react12.useState)(""), [query2, setQuery] = (0, import_react12.useState)(""), [saved, setSaved] = (0, import_react12.useState)(false);
+  const found = !query2 || "Zahra Mirzakhani Senior UX Designer CreativeUX Design Studio".toLowerCase().includes(query2.toLowerCase().trim());
   return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("main", { className: "f753", children: [
     /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("section", { className: "f753-hero", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h1", { children: "\u548C Mentors \u4E00\u8D77\u63D0\u5347\u4F60\u7684\u8077\u6DAF\u7D93\u9A57\u5427\uFF01" }) }),
     /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("form", { className: "f753-search", onSubmit: (e) => {
@@ -16134,7 +16257,10 @@ function MentorPool({ onSelect }) {
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("strong", { className: "f753-rating", children: "8.5 / 10" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "f753-role", children: "Senior UX Designer \xB7 CreativeUX Design Studio" }),
-            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "f753-completed", children: "\u5DF2\u5B8C\u6210 128 \u5834\u914D\u5C0D\u8AB2\u7A0B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "f753-completed", children: [
+              "\u5DF2\u5B8C\u6210 128 \u5834",
+              account ? "\u914D\u5C0D\u8AB2\u7A0B" : " 1-on-1"
+            ] }),
             /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { children: "\u900F\u904E\u7814\u7A76\u8207\u8A2D\u8A08\uFF0C\u5E6B\u52A9\u4F60\u91D0\u6E05\u8077\u6DAF\u65B9\u5411\u8207\u4F5C\u54C1\u96C6\u7684\u4E0B\u4E00\u6B65\u3002" }),
             /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "f753-tags", children: [
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: "UI Design" }),
@@ -16208,14 +16334,16 @@ lucide-react/dist/esm/icons/bell.js:
 lucide-react/dist/esm/icons/bookmark.js:
 lucide-react/dist/esm/icons/briefcase-business.js:
 lucide-react/dist/esm/icons/calendar-days.js:
-lucide-react/dist/esm/icons/check.js:
 lucide-react/dist/esm/icons/chevron-down.js:
 lucide-react/dist/esm/icons/chevron-left.js:
 lucide-react/dist/esm/icons/chevron-right.js:
 lucide-react/dist/esm/icons/chevron-up.js:
+lucide-react/dist/esm/icons/chevrons-left.js:
+lucide-react/dist/esm/icons/chevrons-right.js:
 lucide-react/dist/esm/icons/circle-alert.js:
 lucide-react/dist/esm/icons/clock-3.js:
 lucide-react/dist/esm/icons/clock.js:
+lucide-react/dist/esm/icons/compass.js:
 lucide-react/dist/esm/icons/download.js:
 lucide-react/dist/esm/icons/ellipsis.js:
 lucide-react/dist/esm/icons/eye-off.js:
@@ -16234,6 +16362,7 @@ lucide-react/dist/esm/icons/message-circle.js:
 lucide-react/dist/esm/icons/message-square.js:
 lucide-react/dist/esm/icons/paperclip.js:
 lucide-react/dist/esm/icons/pencil.js:
+lucide-react/dist/esm/icons/presentation.js:
 lucide-react/dist/esm/icons/rotate-ccw.js:
 lucide-react/dist/esm/icons/search.js:
 lucide-react/dist/esm/icons/send-horizontal.js:

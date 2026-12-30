@@ -48,7 +48,7 @@
     if(page==='plans'){
       const editor=find('.xm-plan-editor-title');
       if(editor){
-        const id=['plan-new','plan-paid','plan-paid-no-bank','plan-custom','plan-edit'].includes(example)?example:/編輯/.test(editor.textContent)?'plan-edit':'plan-new';
+        const id=['plan-new','plan-paid','plan-paid-no-bank','plan-edit'].includes(example)?example:/編輯/.test(editor.textContent)?'plan-edit':'plan-new';
         return ['mentor-plans',id];
       }
       if(find('.xm-availability-toggle[aria-expanded="true"]'))return ['mentor-plans',example==='plan-schedule-empty'?'plan-schedule-empty':'plan-schedule'];

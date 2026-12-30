@@ -345,3 +345,6 @@ html:has(#root .booking-page), body:has(#root .booking-page) { background-color:
 #root main.chat-shell .primary-button {background-color:var(--brand);border-color:var(--brand)}
 #root main.chat-shell .outline-button:hover:not(:disabled){background-color:var(--color-background-bottom)}
 #root main.chat-shell .primary-button:hover:not(:disabled){background-color:var(--color-brand-600)}
+
+/* The Hub uses a shared header and a visible return control on both layouts. */
+body.chat-view .conversation-list .list-search-row .list-back{display:grid;place-items:center;flex:none;width:40px;min-height:40px;padding:0}
