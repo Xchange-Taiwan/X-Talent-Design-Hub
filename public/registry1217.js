@@ -11,7 +11,7 @@
  Object.assign(home,{date,version:'首頁 v21',source:urls.home,sourceKind:'design',description:'搜尋導師、預約三步驟、交流方式、加入、學員回饋及社群活動',note:'首屏捷徑帶關鍵字進導師池；照片直達該導師公開頁。活動未開放前只顯示籌備提示。姓名、圖片與引言為版型示例。'});
  home.scenarios=[['default','訪客 · 完整首頁'],['steps','一對一會談 · 預約三步驟'],['methods','交流方式'],['cta','訪客 · 加入入口'],['mentee-cta','學員 · 加入入口'],['mentor-cta','導師 · 加入入口'],['quotes','學員回饋輪播'],['activities','社群活動 · 籌備中']];
  Object.assign(about,{date,version:'首頁 v21',source:urls.home+'about/',sourceKind:'design',note:'認識社群，保留目前的使用身分。'});
- Object.assign(pool,{date,version:'三站共用 · v103',source:urls.home+'mentors/',sourceKind:'design',note:'沿用三站相同的 MentorSearch、條件篩選、導師卡及搜尋結果。'});
+ Object.assign(pool,{date,version:'三站共用 · v103',source:urls.home+'mentors/',sourceKind:'design',note:'技能、主題、產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。等級功能上線前不顯示等級。'});
  Object.assign(card,{date,version:'學員站 v32',sourceKind:'design',note:'卡高 490px。自介最多兩行，僅摘要一列技能，顯示不下的技能合併為 +N。未填的欄位不留空列，完整資料可由「編輯資料」查看。'});
  card.scenarios.push(['multi','多職位 · 技能摘要'],['long','過長的技能標籤'],['many','多筆技能 · +N'],['minimal','僅填姓名'],['location','只填地區'],['years','只填年資'],['no-about','未填自介'],['no-skills','未填技能'],['long-name','長姓名與職稱']);
  const old=window.hubRoleProductEntry;

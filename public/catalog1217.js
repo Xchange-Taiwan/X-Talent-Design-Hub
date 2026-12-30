@@ -135,7 +135,7 @@ pool('pool-search','MentorPoolSearchBar','導師名錄搜尋列','form.p2-search
 pool('pool-popular-jobs','PopularPositionChips','熱門職位快捷篩選','.p2-popular','mentor-search','點選熱門職位會帶入關鍵字；再點相同職位即可取消。其他篩選條件不變。','button','PopularPositionChips:desktop-trimmed');
 pool('pool-results','MentorResultSummary','符合條件的導師人數與篩選入口','.p2-search-tools','default','顯示符合條件的人數。篩選按鈕顯示已選條件數量，不計關鍵字。','mentor-filter','MentorPoolUI:default-success');
 pool('mentor-filter','MentorFilterDropdown','開啟導師篩選','.p2-search-tools button','default','開啟篩選時帶入目前已套用的技能、主題及產業條件。','button','MentorFilterDropdown:default');
-pool('pool-filters','MentorFilterDialog','導師篩選視窗：技能、主題與產業','.p2-filter-dialog[role="dialog"]','mentor-search-filters','技能、主題可複選，產業單選。符合任一條件且符合搜尋關鍵字的導師都會列出。','checkbox button','MentorFilterDropdown:default');
+pool('pool-filters','MentorFilterDialog','導師篩選視窗：技能、主題與產業','.p2-filter-dialog[role="dialog"]','mentor-search-filters','技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。','checkbox button','MentorFilterDropdown:default');
 pool('pool-applied','ActiveMentorFilters','已套用的關鍵字與篩選條件','.p2-active-filters','mentor-search-empty','可移除個別關鍵字或條件。「清除全部」會一併清空搜尋文字與篩選。','button','MentorPoolUI:with-active-filter-badges');
 pool('pool-card','PoolCard','搜尋結果導師卡','.p2-mentor-card,.f753-card','mentor-search','卡片列出導師姓名、等級、職稱、公司、評分、已完成場次、自介和主題。點卡片開啟個人頁，收藏鍵獨立操作。','level-badge favorite-toggle mentor-card-tag','MentorCard:default');
 pool('mentor-card-tag','MentorCardTag','導師卡的主題標籤','.p2-card-tags > span,.f753-tags > span','default','導師名錄每張卡最多列出兩個主題，其餘以 +N 顯示。這些標籤不是篩選按鈕。','','Tag:default');

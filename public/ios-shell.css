@@ -98,3 +98,20 @@ body{height:100dvh;overflow:hidden}.main{height:calc(100dvh - 64px);display:flex
 .system-tokens li { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-1) var(--ds-space-2); padding-block: var(--ds-space-1); border-bottom: 1px solid var(--ds-hub-border); }
 .system-tokens li code, .system-tokens li span { overflow-wrap: anywhere; min-width: 0; }
 .system-tokens li span { color: var(--ds-hub-fg-muted); }
+
+/* Keep the onboarding ticket filter in one row, without shrinking the scene picker. */
+.context-bottom:has(#related-tags [data-ticket="1069"]) .scenario-field label { white-space:nowrap }
+.context-bottom:has(#related-tags [data-ticket="1069"]) #related-tags {
+  min-width:0; max-width:100%; flex-wrap:nowrap; overflow-x:auto; gap:4px; scrollbar-width:thin;
+}
+.context-bottom:has(#related-tags [data-ticket="1069"]) .ticket-tag { flex:none; padding-inline:5px }
+@media (min-width:800px) {
+  .context-bottom:has(#related-tags [data-ticket="1069"]) .related { flex:1 1 0 }
+  .context-bottom:has(#related-tags [data-ticket="1069"]) .scenario-field { flex:none }
+}
+/* Narrow laptop toolbar: keep the currently reviewed tickets in view. */
+@media (min-width:800px) and (max-width:1400px) {
+  .context-bottom:has(#related-tags [data-ticket="1069"]) .scenario-field select { width:180px; min-width:180px }
+  #related-tags:has([data-ticket="1069"]) .ticket-tag { padding-inline:clamp(3px, 1.25vw - 13px, 5px) }
+  .context-bottom:has(#related-tags [data-ticket="1069"]) #related-tags { gap:3px }
+}
