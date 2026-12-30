@@ -120,6 +120,12 @@ const mail=(()=>{
   save();
  }
  async function resumePortrait(account,stale){
+  // #828 Restore the same single-role example after reloading search or chat.
+  const fixture=!account&&!v?.personalRole&&auth(v?.fixtureRole)&&v.fixtureRole===memberRole;
+  if(fixture&&!window.xt985Avatar){
+   try{account=JSON.parse(sessionStorage.getItem('xt-own-profile'))}catch{return}
+   if(account?.identity?.role!==memberRole)return;
+  }
   const role=account?.identity?.role||v?.personalRole;
   if(!auth(role)||window.xt985Avatar)return;
   if(!account)try{const lib=await import('/identity/onboarding/role-account.js');account=await lib.readRoleAccount()}catch{return}
@@ -129,7 +135,7 @@ const mail=(()=>{
   if(selection?.kind==='uploaded'&&selection.url)window.xt985Avatar=selection.url;
   else if(selection?.kind==='default'&&Number.isInteger(index)&&index>=0&&index<6)
    window.xt985Avatar='/identity/onboarding/assets/'+(role==='mentor'?'mentor':'default')+'-avatar-'+(index+1)+'.webp';
-  if(window.xt985Avatar){visit().personalRole=role;save()}
+  if(window.xt985Avatar&&!fixture){visit().personalRole=role;save()}
  }
  function go(doc){const data=visit();remember(doc);memberRole=roleOf(doc);data.role=memberRole;
   if(S.screen!=='chat'||S.scenario!=='list')data.origin={screen:S.screen,scenario:S.scenario,person:publicPerson,term:searchTerm,filters:[...filters],role:memberRole,scroll:(doc.querySelector('.xt-product,.p3-product')||doc.scrollingElement)?.scrollTop||0};

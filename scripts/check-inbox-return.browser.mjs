@@ -42,7 +42,11 @@ try {
     const menu = app.locator('.identity-menu:visible').first()
     const portrait = () => trigger.locator('img').first().evaluate(async image=>{
       await image.decode()
-      return image.currentSrc
+      // Reload can change an inline data URL into a path to the same WebP.
+      const response=await fetch(image.currentSrc)
+      if(!response.ok) throw new Error('Could not load the selected portrait')
+      const hash=await crypto.subtle.digest('SHA-256',await response.arrayBuffer())
+      return Array.from(new Uint8Array(hash)).join(',')
     })
     const start = new URL('/',origin)
     start.search = new URLSearchParams({view:'screens',screen:'mentee-profile',ticket:'828',
@@ -56,9 +60,15 @@ try {
     const directory = app.locator('.p2-search:visible input:visible').first()
     await directory.waitFor()
     await sameOwner('Search')
+    await owner.reload({waitUntil:'domcontentloaded'})
+    await directory.waitFor()
+    await sameOwner('Search reload')
     await app.locator(entry).first().click()
     await app.locator('.conversation-list:visible').first().waitFor()
     await sameOwner('Inbox')
+    await owner.reload({waitUntil:'domcontentloaded'})
+    await app.locator('.conversation-list:visible').first().waitFor()
+    await sameOwner('Inbox reload')
     await app.locator('.list-back:visible').first().click()
     await directory.waitFor()
     await sameOwner('Inbox return')
