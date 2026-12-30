@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check shared header bundles
+        run: node scripts/check-header-build.mjs
+
       - name: Sync latest Storybook index metadata & build Design Hub KB JSON
         run: |
           node scripts/sync-storybook-baseline.mjs || true

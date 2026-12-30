@@ -123,10 +123,20 @@ const mail=(()=>{
   const special=S.screen==='chat'&&S.scenario!=='list';
   const count=special?Number(doc.querySelector('.fr-message-entry[data-count]')?.dataset.count||doc.querySelector('.chat-fab .unread-count')?.textContent?.replace('+','')||0):data.counts[role];
   const other=role==='mentor'?'mentee':'mentor',unread=data.counts[other]>0;
-  function mark(el){const exists=el.querySelector('.identity-dot');if(!unread){exists?.remove();return}if(!exists){const dot=doc.createElement('i');dot.className='identity-dot';dot.setAttribute('role','img');dot.setAttribute('aria-label','有未讀聊聊');el.appendChild(dot)}}
+  function mark(el){
+   const own='.identity-dot[data-hub-unread]',native=el.querySelector('.identity-dot:not([data-hub-unread])');
+   const host=el.querySelector('.identity-portrait')||el;
+   let extra=el.querySelector(own);
+   if(native){extra?.remove();if(native.hidden===unread)native.hidden=!unread;return}
+   if(!unread){extra?.remove();return}
+   if(!extra){
+    extra=doc.createElement('i');extra.className='identity-dot';extra.dataset.hubUnread='';extra.setAttribute('role','img');extra.setAttribute('aria-label','有未讀聊聊');
+   }
+   if(extra.parentNode!==host)host.appendChild(extra);
+  }
   function label(el,text){if(el.getAttribute('aria-label')!==text)el.setAttribute('aria-label',text)}
   label(trigger,'帳號選單，目前身分 '+(role==='mentor'?'Mentor':'Mentee')+(unread?'，另一身分有未讀聊聊':''));mark(trigger);
-  for(const el of doc.querySelectorAll('.identity-track')){mark(el);label(el,'切換為'+(other==='mentor'?'導師':'學員')+(unread?'，有未讀聊聊':''))}
+  for(const el of doc.querySelectorAll('.identity-track')){label(el,'切換為'+(other==='mentor'?'導師':'學員')+(unread?'，有未讀聊聊':''))}
   for(const el of doc.querySelectorAll(buttons)){
    el.dataset.mailEntry='true';if(special&&el.classList.contains('chat-fab'))continue;
    label(el,'站內聊聊'+(count?'，'+count+' 則未讀訊息':''));let badge=el.querySelector('.xt-inbox-count,.unread-count,:scope > span:not(:has(svg))');if(badge&&badge.textContent&&!/^\d+\+?$/.test(badge.textContent.trim()))badge=null;

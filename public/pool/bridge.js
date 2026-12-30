@@ -117,6 +117,8 @@
       e.preventDefault();e.stopImmediatePropagation();return;
     }
     const link=e.target.closest?.('a[href]');if(!link)return;
+    // Let the shared inbox remember this search and restore it on Back.
+    if(embedded && link.matches('[data-mail-entry]'))return;
     const url=new URL(link.href);
     let dest;
     if(url.origin===location.origin && url.pathname==='/' && url.searchParams.has('screen'))dest=[url.searchParams.get('screen'),url.searchParams.get('scenario')||'default',url.searchParams.get('person')||undefined];

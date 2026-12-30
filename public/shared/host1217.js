@@ -21,7 +21,7 @@
   el.addEventListener('click',chat,true);
   function setup(){if(disposed||!el.isConnected||o.footer)return;const h=el.querySelector('header.identity-header');if(!h)return;
    if(source==='special')h.dataset.hubComponent='favorites-header';
-   const msg=h.querySelector('.fr-message-entry');if(msg){const count=Number(o.chatCount)||0;if(count){msg.dataset.count=count>99?'99+':String(count);msg.setAttribute('aria-label','站內聊聊，'+count+' 則未讀')}else{delete msg.dataset.count;msg.setAttribute('aria-label','站內聊聊')}if(o.chatActive)msg.setAttribute('aria-current','page');else msg.removeAttribute('aria-current')}
+   const msg=h.querySelector('.fr-message-entry');if(msg){const count=Number(o.chatCount)||0;if(count){msg.dataset.count=count>99?'99+':String(count);if(!msg.hasAttribute('data-mail-entry'))msg.setAttribute('aria-label','站內聊聊，'+count+' 則未讀訊息')}else{delete msg.dataset.count;if(!msg.hasAttribute('data-mail-entry'))msg.setAttribute('aria-label','站內聊聊')}if(o.chatActive)msg.setAttribute('aria-current','page');else msg.removeAttribute('aria-current')}
    const notice=h.querySelector('[aria-label="通知"]');if(notice&&o.noticeOpen!=null)notice.setAttribute('aria-expanded',String(!!o.noticeOpen));
    if(o.open&&!sentOpen&&h.querySelector('.identity-trigger')){sentOpen=true;const btn=h.querySelector('.identity-trigger');if(btn.getAttribute('aria-expanded')!=='true')btn.click()}
   }
