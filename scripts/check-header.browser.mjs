@@ -129,12 +129,18 @@ async function checkSwitch(track,role) {
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
     const s=getComputedStyle(el)
     const box=el.getBoundingClientRect()
-    return {background:s.backgroundColor,ink:s.color,border:s.borderWidth,
+    const bounds=panel.getBoundingClientRect()
+    const rows=[...panel.querySelectorAll('nav :is(a,button)')]
+    const visible=box.top>=Math.max(bounds.top,0)-1 && box.bottom<=Math.min(innerHeight,bounds.bottom)+1
+    return {visible,rowRadii:[...new Set(rows.map(row=>getComputedStyle(row).borderRadius))],
+      background:s.backgroundColor,ink:s.color,border:s.borderWidth,
       current:getComputedStyle(panel.querySelector('.identity-current')).color,
       radius:s.borderRadius,menu:getComputedStyle(panel).borderRadius,
       width:Math.round(box.width),height:Math.round(box.height),
       version:s.getPropertyValue('--xt-switch-version').trim()}
   })
+  assert.ok(result.visible,'Role switch must be visible without scrolling')
+  assert.deepEqual(result.rowRadii,['4px'])
   assert.equal(result.version,'1')
   assert.equal(result.background,role==='mentor'?'rgb(235, 230, 255)':'rgb(214, 245, 245)')
   assert.equal(result.ink,result.current)
@@ -149,7 +155,7 @@ async function test(browser, [screen, scenario, role, ticket='all', action], wid
   if(role!=='guest')url.searchParams.set('memberRole',role)
   // Account for the Hub's collapsed navigation and outer padding, outside #product.
   const outerWidth=device==='mobile'?width+8:device==='tablet'?1280:width+(width<836?24:284)
-  const page=await browser.newPage({viewport:{width:outerWidth,height:1020},
+  const page=await browser.newPage({viewport:{width:outerWidth,height:device==='mobile'?844:1020},
     locale:'zh-TW',hasTouch:device!=='desktop',isMobile:device==='mobile'})
   const frame=page.frameLocator('iframe#product')
   const bar=frame.locator('header.xt-topbar.identity-header:visible').first()

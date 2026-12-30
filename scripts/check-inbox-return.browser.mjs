@@ -33,5 +33,43 @@ try {
     await checkSearch()
     console.log('PASS #839 inbox return',device,'mentee, query and both industries restored')
     await page.close()
+
+    // This profile has its own portrait, so a fallback to the directory's demo
+    // user is observable even when the account role has not changed.
+    const owner = await browser.newPage({viewport:{width,height},hasTouch:device==='mobile'})
+    const app = owner.frameLocator('iframe#product')
+    const trigger = app.locator('header .identity-trigger[data-role="mentee"]:visible').first()
+    const menu = app.locator('.identity-menu:visible').first()
+    const portrait = () => trigger.locator('img').first().evaluate(async image=>{
+      await image.decode()
+      return image.currentSrc
+    })
+    const start = new URL('/',origin)
+    start.search = new URLSearchParams({view:'screens',screen:'mentee-profile',ticket:'828',
+      scenario:'default',device,mode:'play',memberRole:'mentee'})
+    await owner.goto(start.href,{waitUntil:'domcontentloaded'})
+    const selected = await portrait()
+    assert.ok(selected)
+    const sameOwner = async step => assert.ok(await portrait()===selected,step+' changed the account portrait')
+    await trigger.click()
+    await menu.getByText('尋找導師',{exact:true}).first().click()
+    const directory = app.locator('.p2-search:visible input:visible').first()
+    await directory.waitFor()
+    await sameOwner('Search')
+    await app.locator(entry).first().click()
+    await app.locator('.conversation-list:visible').first().waitFor()
+    await sameOwner('Inbox')
+    await app.locator('.list-back:visible').first().click()
+    await directory.waitFor()
+    await sameOwner('Inbox return')
+    await trigger.click()
+    await menu.getByText('我的個人頁',{exact:true}).first().click()
+    await directory.waitFor({state:'hidden'})
+    await sameOwner('Profile')
+    await owner.waitForURL(u=>u.searchParams.get('screen')==='mentee-profile')
+    await owner.reload({waitUntil:'domcontentloaded'})
+    await sameOwner('Profile reload')
+    await owner.close()
+    console.log('PASS #828 / #890 owner portrait', device, 'search, inbox, return and reload')
   }
 } finally { await browser.close() }

@@ -27,15 +27,6 @@ html:not(.verified) #xt742 {visibility:hidden}
 #xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label:has(:checked){border-color:var(--ds-brand-ink)}
 @media(max-width:640px){#xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label{min-height:44px}}
 
-/* The embedded canvas can be shorter than a product page, even at desktop width. */
-body[data-xt-device] .identity-menu[role=dialog] {
-  display:flex;flex-direction:column;
-  max-height:var(--radix-popover-content-available-height,calc(100dvh - 80px));
-  overflow-y:auto;
-}
-.identity-menu nav{min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.identity-menu .identity-options{flex:none}
-
 /* The product is the scroll container. Keep the end of a tall plan list in reach. */
 #xt742 .mp-booking:has(> .xc-plan-rail) {
   max-height: none;
@@ -389,9 +380,25 @@ body[data-xt-device] .identity-menu[role=dialog] {
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-dot{top:-3px;right:-3px}
 /* Radix positions the outer wrapper. Reset offsets from legacy host dialogs. */
 body .identity-menu.xm-account-menu[role=dialog]{position:relative;inset:auto;max-height:min(calc(100dvh - 72px),var(--radix-popover-content-available-height,100dvh));overflow-y:auto;overscroll-behavior:contain;--menu-row-inset:12px;box-sizing:border-box;z-index:120;width:min(300px,calc(100vw - 32px));padding:8px;border:1px solid #e4e6e8;border-radius:16px;box-shadow:0 2px 5px #1e202617,0 12px 32px -5px #1e20263b;background:#fff;color:#1d1f25;font:400 14px/20px 'Noto Sans TC',system-ui,sans-serif}
-body .identity-menu.xm-account-menu[role=dialog]:has(.identity-options){padding-bottom:0}
-body .identity-menu.xm-account-menu nav{display:grid;gap:4px}body .identity-menu.xm-account-menu nav :is(a,button){font:inherit;display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:10px 12px;border-radius:6px;background:none;color:#1d1f25;border:none;cursor:pointer;text-decoration:none}
+/* The portal belongs to the product viewport. Keep role switching visible;
+   only the list of pages should scroll, including inside the Hub iframe. */
+body .identity-menu.xm-account-menu[role=dialog]:has(> .identity-options){
+  display:grid;grid-template-rows:minmax(44px,1fr) auto;
+  max-block-size:min(calc(100dvh - 72px),calc(var(--radix-popover-content-available-height,100dvh) - 8px));
+  padding-bottom:0;
+}
+body .identity-menu.xm-account-menu[role=dialog]:has(> .identity-options) > nav{
+  min-block-size:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-padding-block:2px;
+}
+/* Storybook MobileUserMenu and UserDropdown rows use rounded-sm.
+   Older hosts set a form control radius on all buttons with !important. */
+:is(#xt742,#xtmentee,#site-header,body) .identity-menu.xm-account-menu[role=dialog] > nav :is(a,button){
+  border-radius:4px!important;transition-property:background-color,color!important;
+}
+body .identity-menu.xm-account-menu nav{display:grid;gap:4px}body .identity-menu.xm-account-menu nav :is(a,button){font:inherit;display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:10px 12px;background:none;color:#1d1f25;border:none;cursor:pointer;text-decoration:none}
 body .identity-menu.xm-account-menu nav :is(a,button):hover{background:#eef8f6;color:#236d67}body .identity-menu.xm-account-menu :is(a,button):focus-visible{outline:2px solid #236d67;outline-offset:0}
+/* Paint keyboard focus inside the scrolling list, including the first and last row. */
+:is(#xt742,#xtmentee,#site-header,body) .identity-menu.xm-account-menu[role=dialog] > nav :is(a,button):focus-visible{outline:2px solid #236d67!important;outline-offset:-2px!important}
 body .identity-menu.xm-account-menu *{box-sizing:border-box}body .identity-menu.xm-account-menu svg{display:block;flex:none}
 /* #984 04: keep guest actions visible on narrow screens. */
 :is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true] .fr-header-actions:has(.xt-guest-action){gap:8px}

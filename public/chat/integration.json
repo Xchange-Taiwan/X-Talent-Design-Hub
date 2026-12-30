@@ -1,10 +1,10 @@
 {
   "previewHeader": {
     "css": "<link rel=\"stylesheet\" href=\"./preview-header.css?v=13f2bb428db3\">",
-    "scripts": "<script src=\"./chrome.js?v=ce88202fdca4\"></script><script src=\"./preview-header.js?v=5580a0c51e9d\"></script>"
+    "scripts": "<script src=\"./chrome.js?v=a6895d9459b4\"></script><script src=\"./preview-header.js?v=5580a0c51e9d\"></script>"
   },
-  "sourceCommit": "faffed75d9c3846b578beba9546322700273c47b",
-  "sourceVersion": 36,
+  "sourceCommit": "e34ab277a46e27749fe13ec36ccb0522bdbb7849",
+  "sourceVersion": 38,
   "sourceFiles": {
     "app.css": "67960b003ae1ea23924e18d0fbddcf07d1e5dd7b613f51f60cb3eac48889e44b",
     "app.js": "571c24e32635b3ae94e3b6c31580bb65c23c6c354c2d482a78c3be8b74ec3507",
@@ -27,7 +27,7 @@
     "assets/sample-resume.txt": "87fdfaffa11f07e0d5ddbacaec7cb642abe32611e645a439fe89d565d0c67d57",
     "index.html": "f62cf0b08c3c188108c956e4022e359a77148846086d5818876ada3412b998e1",
     "audit.html": "a24f894b24a6c43f839ceb8692ce02f0cfb8689dc6b9188eb6ab2e9a735cc5b9",
-    "preview.html": "8d291f2b93fab9a0bbc7e1b954a430847b38a61e498182fb26eaf1ffd469e3af"
+    "preview.html": "56be521d29ecf9acdf934a2598894597c9c3ebdae0210c8c115ec082f5a3cbdd"
   },
   "adaptations": [
     "The shared app.js, app.css and assets are unchanged from the chat Site build.",

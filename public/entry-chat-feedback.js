@@ -93,16 +93,7 @@
     if (scenario === 'profile-no-reviews') return reveal('#profile-tab-reviews', '.mp-review-empty');
     if (scenario === 'role-switch') return {target:doc => accountControl(doc, '.identity-options')};
     if (scenario === 'mobile-entry') return {target:doc => visible(doc, '.chat-fab') || accountControl(doc, '.fr-message-entry')};
-    if (scenario === 'notifications') return {
-      ...at('.notification-popover'),
-      prepare(doc) {
-        if (visible(doc, '.notification-popover')) return true;
-        const trigger = accountControl(doc, '[aria-label="通知"]');
-        if (!trigger) return false;
-        trigger.click();
-        return true;
-      }
-    };
+    if (scenario === 'notifications') return window.hubNotificationEntry();
     if (scenario === 'feedback-unlisted') return reveal('[aria-label="展開評價未公開說明"]', '.booking-feedback--unlisted');
     if (scenario === 'booking-mentor-reasons' || scenario === 'booking-mentee-reasons')
       return reveal('.booking-private-reason > summary', '.booking-private-reason[open] p');

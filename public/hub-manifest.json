@@ -9,9 +9,9 @@
       "hubScreenId": "home",
       "title": "首頁",
       "ticket": "#709 / #710 / #836 / #890 / #827 / #986 / #984 / #985",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-31",
       "path": "./?view=screens&screen=home&scenario=default&mode=play",
-      "sourceVersion": "首頁 v24",
+      "sourceVersion": "首頁 v30",
       "source": "https://xtalent-explore-proposal.bonny80.chatgpt.site/",
       "notes": "首屏捷徑帶關鍵字進導師池；照片直達該導師公開頁。活動未開放前只顯示籌備提示。姓名、圖片與引言為版型示例。",
       "scenarios": [
@@ -350,9 +350,9 @@
       "hubScreenId": "about",
       "title": "關於 X-Talent",
       "ticket": "#890 / #986 / #984 / #985",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-31",
       "path": "./?view=screens&screen=about&scenario=default&mode=play",
-      "sourceVersion": "首頁 v24",
+      "sourceVersion": "首頁 v30",
       "source": "https://xtalent-explore-proposal.bonny80.chatgpt.site/about/",
       "notes": "認識社群，保留目前的使用身分。",
       "scenarios": [
@@ -1043,8 +1043,8 @@
       "updatedAt": "2026-12-31",
       "path": "./?view=screens&screen=chat&scenario=list&mode=play",
       "notes": "切換身分或開啟清單都不會標為已讀。只有開啟對話才會清除該筆未讀，另一個身分不受影響。一般預約和導師公開頁使用目前的產品畫面。過渡版、首次聯絡、權限限制及錯誤處理保留聊聊專用示範。",
-      "sourceCommit": "faffed75d9c3846b578beba9546322700273c47b",
-      "sourceVersion": "聊聊站 v36",
+      "sourceCommit": "e34ab277a46e27749fe13ec36ccb0522bdbb7849",
+      "sourceVersion": "聊聊站 v38",
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/?scene=list",
       "scenarios": [
         {
@@ -2212,7 +2212,7 @@
     }
   ],
   "siteUrl": "https://x-talent-design-hub.x-talent.workers.dev",
-  "revision": "design-hub-topbar-1078-985-gpt65",
+  "revision": "design-hub-account-menu-890-985-gpt66",
   "summary": {
     "totalScreens": 38,
     "registeredScreenIds": 39,
@@ -2300,16 +2300,16 @@
   ],
   "productReleases": {
     "home": {
-      "version": 24,
+      "version": 30,
+      "commit": "5de946c0d476bfb36e75a92c6cdfedae6edeff5a",
       "source": "https://xtalent-explore-proposal.bonny80.chatgpt.site/",
-      "date": "2026-12-17",
-      "commit": "163c552100b229bc8822f75c4ad031140696d8cc"
+      "date": "2026-12-31"
     },
     "mentor": {
-      "version": 117,
+      "version": 119,
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/",
       "date": "2026-12-31",
-      "commit": "075032d5e063281a15c3465caf7087e09d2452a1"
+      "commit": "065bee94418a47864fe948051b4c487f82a962c4"
     },
     "mentee": {
       "version": 35,
@@ -2318,16 +2318,16 @@
       "commit": "a95041ac02b632176bec2ae5b1bb046be21f592f"
     },
     "chat": {
-      "version": 36,
+      "version": 38,
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
       "date": "2026-12-31",
-      "commit": "faffed75d9c3846b578beba9546322700273c47b"
+      "commit": "e34ab277a46e27749fe13ec36ccb0522bdbb7849"
     },
     "mentorOnboarding": {
-      "version": 117,
+      "version": 119,
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/",
       "date": "2026-12-31",
-      "commit": "075032d5e063281a15c3465caf7087e09d2452a1"
+      "commit": "065bee94418a47864fe948051b4c487f82a962c4"
     },
     "menteeOnboarding": {
       "version": 39,
@@ -2336,35 +2336,35 @@
       "commit": "0b58c104ef0593972b5d169d67c190b94231d61e"
     },
     "menteeProfile": {
-      "version": 46,
+      "version": 48,
       "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/",
       "date": "2026-12-31",
-      "commit": "dbf7d9839ddd946a222fc7bda23e50d8adfcabcb",
-      "sharedSourceCommit": "075032d5e063281a15c3465caf7087e09d2452a1"
+      "commit": "b59e93cd09842a9bff7e49fa355a1b4be74e6f29",
+      "sharedSourceCommit": "065bee94418a47864fe948051b4c487f82a962c4"
     }
   },
   "headerReleases": {
     "mentor": {
-      "version": 117,
-      "commit": "075032d5e063281a15c3465caf7087e09d2452a1",
+      "version": 119,
+      "commit": "065bee94418a47864fe948051b4c487f82a962c4",
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/",
       "date": "2026-12-31"
     },
     "mentee": {
-      "version": 46,
-      "commit": "dbf7d9839ddd946a222fc7bda23e50d8adfcabcb",
+      "version": 48,
+      "commit": "b59e93cd09842a9bff7e49fa355a1b4be74e6f29",
       "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/",
       "date": "2026-12-31"
     },
     "home": {
-      "version": 28,
-      "commit": "6c5c4085199f6de199f03d8a570c99af5627e008",
+      "version": 30,
+      "commit": "5de946c0d476bfb36e75a92c6cdfedae6edeff5a",
       "source": "https://xtalent-explore-proposal.bonny80.chatgpt.site/",
       "date": "2026-12-31"
     },
     "chat": {
-      "version": 36,
-      "commit": "faffed75d9c3846b578beba9546322700273c47b",
+      "version": 38,
+      "commit": "e34ab277a46e27749fe13ec36ccb0522bdbb7849",
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
       "date": "2026-12-31"
     }

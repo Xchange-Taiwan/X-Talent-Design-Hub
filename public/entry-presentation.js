@@ -20,7 +20,10 @@
   function centerComponent(target) {
     const doc = target.ownerDocument;
     const win = doc.defaultView;
+    // Header popovers are already anchored. Only scroll their inner lists.
+    const popover = target.closest('.identity-menu, .xt-bell-panel');
     for (const scroller of scrollParents(target)) {
+      if (popover && (popover === scroller || !popover.contains(scroller))) break;
       const box = target.getBoundingClientRect();
       const root = scroller === doc.scrollingElement;
       const edge = root ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop;

@@ -20,10 +20,19 @@
  const header=component('mentor-header');header.changes.unshift({ticket:'985',date,text:rules[0]});
  const previous=window.hubScreenSource;
  window.hubScreenSource=(s,k)=>s.id==='role-switch'&&k?.startsWith('role-alerts-')?{...previous(s,k),version:'站內通知 · #985',source:source(k),sourceKind:'design',note,date}:previous(s,k);
+ // The chat demo and #985 preview the same notification panel.
+ window.hubNotificationEntry = () => ({
+   target: '.xt-bell-panel',
+   prepare(doc) {
+     if (!doc.querySelector('.xt-bell') || !doc.xtBell) return false;
+     if (!doc.querySelector('.xt-bell-panel')) doc.xtBell.open();
+     return !!doc.querySelector('.xt-bell-panel');
+   }
+ });
  const show=window.hubEntryRule;
  window.hubEntryRule=(module,entry)=>{
    if(entry.component==='notification-bell'||(entry.screen==='role-switch'&&entry.scenario.startsWith('role-alerts-')&&!entry.component)){
-      return {target:'.xt-bell-panel',prepare(doc){if(!doc.querySelector('.xt-bell')||!doc.xtBell)return false;if(!doc.querySelector('.xt-bell-panel'))doc.xtBell.open();return !!doc.querySelector('.xt-bell-panel')}};
+      return window.hubNotificationEntry();
    }
    return show(module,entry);
  };

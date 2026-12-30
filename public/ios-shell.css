@@ -115,3 +115,11 @@ body{height:100dvh;overflow:hidden}.main{height:calc(100dvh - 64px);display:flex
   #related-tags:has([data-ticket="1069"]) .ticket-tag { padding-inline:clamp(3px, 1.25vw - 13px, 5px) }
   .context-bottom:has(#related-tags [data-ticket="1069"]) #related-tags { gap:3px }
 }
+
+/* Short viewports need room for both the account actions and the role switch. */
+@media (max-height: 560px) {
+  body:has(#screens-view:not([hidden])) { overflow-y:auto }
+  body:has(#screens-view:not([hidden])) .app-header { position:absolute }
+  .main:has(#screens-view:not([hidden])) .context { position:relative; top:auto }
+  #screens-view:not([hidden]) { min-block-size:min(100dvh, 320px) }
+}

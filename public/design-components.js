@@ -133,7 +133,7 @@
     ['AttachmentDraft','附件草稿','.attachment-drafts','attachments-3','送出前可移除所選檔案。'],
     ['UnavailableRoom','已刪除帳號聊天室','.unavailable-notice','deleted-mentor','保留歷史對話，輸入區改為無法傳訊的提醒。'],
     ['ThreadDate','聊天日期分隔','.date-divider','conversation','訊息依日期分組，分隔列使用同一格式。'],
-    ['ChatNotification','通知浮層','.notification-popover','notifications','點擊頁首通知圖示可開啟。']
+    ['ChatNotification','通知浮層','.xt-bell-panel','notifications','點擊頁首通知圖示可開啟。']
   ]);
   group('mentee-growth','844',growth,[
     ['GrowthIdentity','學員成長摘要','.p3-growth-hero','growth','呈現學員與目前探索方向。'],

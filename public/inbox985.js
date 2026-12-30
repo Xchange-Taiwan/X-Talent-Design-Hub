@@ -17,7 +17,7 @@
  chat.version='聊聊站 v'+chat.version;
  chat.sourceKind='design';
  const prev=window.hubScreenSource;
- const rev=s=>typeof s==='string'?s.replace(/導師站 v10[345]/g,'導師站 v106').replace(/學員站 v3[234]/g,'學員站 v35').replace(/首頁 v2[123]/g,'首頁 v24').replace(/三站共用 · v10[345]/g,'三站共用 · v106'):s;
+ const rev=s=>typeof s==='string'?s.replace(/導師站 v10[345]/g,'導師站 v106').replace(/學員站 v3[234]/g,'學員站 v35').replace(/三站共用 · v10[345]/g,'三站共用 · v106'):s;
  window.hubScreenSource=(s,k)=>{
    const info=prev(s,k);
    const r={...info,version:rev(info.version),note:rev(info.note)};

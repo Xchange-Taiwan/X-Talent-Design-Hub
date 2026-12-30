@@ -27,15 +27,18 @@ for (const file of [chrome,'identity/product.js','identity/onboarding/native-men
 function sharedRules(text,name) {
   // The identical stylesheet is inlined in the shell and distributed as CSS in product frames.
   const start=text.indexOf(':is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header{')
-  const dot=text.indexOf('header.xt-topbar.identity-header .identity-dot{',start)
-  const end=dot<0?-1:text.indexOf('}',dot)+1
+  const lastRule=text.indexOf('body .identity-menu.xm-account-menu svg{',start)
+  const end=lastRule<0?-1:text.indexOf('}',lastRule)+1
   assert.ok(start>=0 && end>start,'Missing shared header rules in '+name)
   const css=text.slice(start,end).replace(/\\u([\da-f]{4})/gi,(_,c)=>String.fromCharCode(parseInt(c,16))).replaceAll('\\n','\n').replaceAll('\\"','"').trim()
   assert.ok(css.includes('[data-mobile=true] .fr-message-entry')&&css.includes('.identity-chevron'),name+' missing responsive header rules')
+  for (const token of ['grid-template-rows:minmax(44px,1fr) auto','overflow-y:auto','border-radius:4px!important','outline-offset:-2px!important']) {
+    assert.ok(css.includes(token),name+' missing account menu rule '+token)
+  }
   return signature(css)
 }
 const styles=sharedRules(compiled,chrome)
-for (const file of ['identity/product.css','identity/onboarding/native-site.css','pool/directory.css','mentor/frame.css']) {
+for (const file of ['identity/product.css','identity/onboarding/native-site.css','pool/directory.css','mentor/frame.css','shared/account-header.js']) {
   assert.equal(sharedRules(source(file),file),styles,file+' diverges from '+chrome)
 }
 // A rendered bell is not sufficient. The Hub must also load and attach its notification handler.
@@ -64,3 +67,14 @@ for(const file of [chrome,'identity/product.css','identity/onboarding/native-sit
 }
 assert.doesNotMatch(source('shared/host1217.css'),/identity-options[^{}]*button[^{}]*\{[^}]*border:\s*revert-layer/,'Chat host resets account button styles')
 console.log('Verified #1078 notices, #971 guidelines and shared switch styles')
+
+assert.match(source('entry-chat-feedback.js'), /scenario === 'notifications'\) return window\.hubNotificationEntry\(\)/, 'Chat must wait for the shared notification panel')
+assert.doesNotMatch(source('hub.js'), /首頁\s*·\s*v21\b/, 'Homepage version should come from the current build')
+const manifest=JSON.parse(source('hub-manifest.json'))
+const homepage='首頁 v'+manifest.headerReleases.home.version
+assert.equal(manifest.productReleases.home.commit,manifest.headerReleases.home.commit)
+assert.ok(source('registry1217.js').includes("version:'"+homepage+"'"), 'Home registry must match the deployed release')
+for (const id of ['home','about']){
+  assert.equal(manifest.screens.find(s=>s.hubScreenId===id).sourceVersion,homepage)
+  assert.equal(JSON.parse(source('design-hub-kb.json')).screens.find(s=>s.id===id).version,homepage)
+}

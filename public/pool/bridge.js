@@ -144,5 +144,6 @@
     }
     requestAnimationFrame(check);
   }
-  window.hubPool={fixture,scene,menu,device,role,results,commit,switchRole,readSaved,save,href,profileHref,navigate,open,mounted};
+  const avatar=embedded&&!guest?parent.xt985Avatar:undefined;
+  window.hubPool={avatar,fixture,scene,menu,device,role,results,commit,switchRole,readSaved,save,href,profileHref,navigate,open,mounted};
 })();
