@@ -83,7 +83,7 @@
       return;
     }
     if(scene!=='mentee-history' && !(scene==='role-mentee-only'&&start!=='role-switch') && start!=='booking-payment' && !(mentorAction&&start==='role-switch'))return;
-    if(selected===2&&start==='history'&&example==='default')return [start,example];
+    if(selected===2&&start==='history'&&['default','edit-feedback','unlisted-feedback'].includes(example))return [start,example];
     if(selected===2&&start==='feedback-tip'&&example==='mentee-history')return [start,example];
     return ['mentee-reservations',['default','pending','history'][selected]];
   }

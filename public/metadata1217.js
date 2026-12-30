@@ -45,6 +45,7 @@
     if(alias)return source(page(alias.screen),alias.scenario);
     if(id==='mentor-calendar'&&(k==='schedule'||k==='empty'))return source(page('mentor-plans'),k==='empty'?'plan-schedule-empty':'plan-schedule');
     // A reference link must not silently open a different tab, a different person or a retired form.
+    if(id==='history'&&['edit-feedback','unlisted-feedback'].includes(k))return demo(s,k,k==='edit-feedback'?'#731 編輯已送出的回饋，帶入原分數與評語。':'#731 學員仍可編輯未公開的回饋，儲存後維持未公開。');
     if(id==='history'&&['form','rating','failure'].includes(k))return demo(s,k,'#730 單場回饋示範，保留原本的表單、評分與送出失敗狀態。');
     if(id==='mentee-reservations'&&['default','pending'].includes(k))return demo(s,k,'沿用導師站的學員預約清單。獨立站沒有這個分頁的專屬網址，這裡直接開啟「'+s.scenarios.find(([v])=>v===k)[1]+'」。');
     if(id==='public-profile'&&['default','public','public-mentor'].includes(k))return {...native(s,k==='public-mentor'?k:'public-plans',s.note),source:product(k==='public-mentor'?k:'public-plans')+'&person=zahra'};

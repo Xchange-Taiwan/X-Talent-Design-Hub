@@ -14,13 +14,14 @@
  Object.assign(pool,{date,version:'三站共用 · v103',source:urls.home+'mentors/',sourceKind:'design',note:'技能、主題、產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。等級功能上線前不顯示等級。'});
  Object.assign(card,{date,version:'學員站 v32',sourceKind:'design',note:'卡高 490px。自介最多兩行，僅摘要一列技能，顯示不下的技能合併為 +N。未填的欄位不留空列，完整資料可由「編輯資料」查看。'});
  card.scenarios.push(['multi','多職位 · 技能摘要'],['long','過長的技能標籤'],['many','多筆技能 · +N'],['minimal','僅填姓名'],['location','只填地區'],['years','只填年資'],['no-about','未填自介'],['no-skills','未填技能'],['long-name','長姓名與職稱']);
+ screen('history').scenarios.push(['edit-feedback','編輯已送出的回饋'],['unlisted-feedback','評價未公開 · 查看與編輯']);
  const old=window.hubRoleProductEntry;
  const native=new Set(['mentor-growth','mentor-bookings','mentor-income','booking-payment','team-support','feedback-tip','mentor-plans']);
  const roles=window.hubRoleProductEntry=(id,k)=>{
    if(['forgot','forgot-sent','reset','reset-done'].includes(id))return {path:'/identity/onboarding/',params:{view:id}};
    if(native.has(id))return {path:'/identity/',params:{scene:['plan-schedule','plan-schedule-empty'].includes(k)?'plans-availability':k}};
    // booking49: learner aliases must mount the same build as #834.
-   if(id==='mentee-reservations'&&['default','pending','history','empty'].includes(k)||id==='history'&&k==='default')
+   if(id==='mentee-reservations'&&['default','pending','history','empty'].includes(k)||id==='history'&&['default','edit-feedback','unlisted-feedback'].includes(k))
      return {path:'/identity/',params:{scene:k==='empty'?'mentee-empty':'mentee-history'}};
    const product=old(id,k);if(product&&id==='mentee-card'&&!['default','card-back'].includes(k))product.params.example=k;
    return product;

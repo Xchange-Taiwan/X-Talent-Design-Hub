@@ -99,6 +99,18 @@
           "label": "送出失敗 · 可重試",
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&scenario=failure&mode=play",
           "source": "https://x-talent-design-hub.x-talent.workers.dev/?screen=history&scenario=failure&mode=play"
+        },
+        {
+          "key": "edit-feedback",
+          "label": "編輯已送出的回饋",
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&scenario=edit-feedback&mode=play&ticket=731",
+          "source": "https://x-talent-design-hub.x-talent.workers.dev/?screen=history&scenario=edit-feedback&mode=play&ticket=731"
+        },
+        {
+          "key": "unlisted-feedback",
+          "label": "評價未公開 · 查看與編輯",
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&scenario=unlisted-feedback&mode=play&ticket=731",
+          "source": "https://x-talent-design-hub.x-talent.workers.dev/?screen=history&scenario=unlisted-feedback&mode=play&ticket=731"
         }
       ]
     },
@@ -2182,11 +2194,11 @@
     }
   ],
   "siteUrl": "https://x-talent-design-hub.x-talent.workers.dev",
-  "revision": "design-hub-2026-12-29-828-837-839-840-839-history-v113-chat-v31",
+  "revision": "design-hub-2026-12-29-828-837-839-840-839-history-v113-chat-v31-731",
   "summary": {
     "totalScreens": 38,
     "registeredScreenIds": 39,
-    "registeredScenarios": 260,
+    "registeredScenarios": 262,
     "totalComponents": 250,
     "totalDesignReferences": 1,
     "existingStorybookMappedCount": 46,
