@@ -104,7 +104,7 @@
       if (scenario.startsWith('role-notice-')) {
         const role = scenario === 'role-notice-mentor' ? 'Mentor' : 'Mentee';
         const notice = doc => [...doc.querySelectorAll(dialog)].find(el => el.querySelector('h2')?.textContent === '切換為 ' + role + '？');
-        return open(notice, '.identity-header button[aria-label="通知"]');
+        return {target:notice};
       }
       return open(menu, '.identity-trigger');
     }

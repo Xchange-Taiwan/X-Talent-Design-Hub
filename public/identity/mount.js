@@ -31,6 +31,39 @@
   if (!frame) return;
   const entry = new URL(frame.src).searchParams;
   const token = entry.get('token');
+  // #1078 A reload of the workbench recreates its iframe. Preserve only the
+  // originating preview and page in this tab. The product still owns its data.
+  const screen=entry.get('screen'), example=entry.get('scenario');
+  const initial=screen==='role-switch'&&/^role-missing-(mentor|mentee)$/.test(example);
+  const pages={'mentor-plans':'plans','mentor-growth':'growth','mentor-bookings':'bookings','mentor-income':'income'};
+  const stored=parent.history.state?.xtSetupVisit;
+  const replay=parent.performance.getEntriesByType('navigation')[0]?.type==='reload'&&
+    !entry.has('account')&&stored?.fixture===true&&(
+      (initial&&stored.example===example&&stored.page==='mentor-search')||
+      (Object.hasOwn(pages,screen)&&stored.page===pages[screen]&&stored.example==='role-missing-mentor'));
+  let origin=initial?example:replay?stored.example:null;
+  if(replay&&!history.state?.xtRoleVisit){
+    let owner;
+    try{owner=JSON.parse(sessionStorage.getItem('xt-own-profile')||'null')?.identity}catch{}
+    const expected=stored.example.slice('role-missing-'.length);
+    if(owner?.role===expected&&!owner[expected+'Ready']){
+      window.xtIdentityMount.resumedSetup=true;
+      const xtRoleVisit={page:stored.page,scenario:stored.scenario,fixture:true,account:false,own:false};
+      history.replaceState({...history.state,xtInboxRole:owner.role,xtRoleVisit},'');
+    }
+  }
+  if(origin){
+    const replace=window.xtIdentityMount.replaceState;
+    window.xtIdentityMount.replaceState=(state,title,target)=>{
+      replace(state,title,target);
+      const visit=state?.xtRoleVisit;
+      if(!visit||!visit.fixture)return;
+      const xtSetupVisit={example:origin,page:visit.page,scenario:visit.scenario,fixture:true};
+      parent.history.replaceState({...parent.history.state,xtSetupVisit},'');
+    };
+  }else if(stored&&!replay){
+    const state={...parent.history.state};delete state.xtSetupVisit;parent.history.replaceState(state,'');
+  }
   // Persist neither the reviewer's onboarding flags nor the contents of their plan list.
   window.xtIdentityMount.filledSchedule=entry.get('screen')==='mentor-plans'&&entry.get('scenario')==='plan-schedule'&&entry.get('plans')==='filled';
   window.xtIdentityMount.incompleteMentor=entry.get('screen')==='mentor-growth'&&entry.get('mentorSetup')==='incomplete'&&!entry.has('account');

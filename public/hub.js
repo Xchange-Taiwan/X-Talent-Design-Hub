@@ -24,12 +24,13 @@
  }
  const linkedComponent=D.components.find(component=>component.id===q.get('component'));
  const S={view:(q.get('view')==='library'||linkedComponent)?'library':'screens',ticket:validTicket(q.get('ticket'))?q.get('ticket'):'all',screen:q.get('screen')||linkedComponent?.screens[0]||(q.get('scene')==='landing'?'home':'history'),device:['desktop','tablet','mobile'].includes(q.get('device'))?q.get('device'):(innerWidth<620?'mobile':'desktop'),mode:q.get('mode')==='inspect'?'inspect':'play',scenario:q.get('scenario'),component:null,available:[],ready:false};
+ if(S.screen==='mentor-plans'&&S.scenario==='plan-custom')S.scenario='plan-new';
  if(S.screen==='mentor-audit'){S.screen='mentor-form';S.scenario='fresh';S.ticket='all';}
  if(S.screen==='onboarding'&&/^step[1-5]$/.test(S.scenario))S.scenario='step-'+Math.min(4,Number(S.scenario.slice(4)));
  // Old product-only links may have a scene but no Hub catalog key.
  if(!q.has('screen')&&!linkedComponent&&q.has('scene')){
   const key=q.get('scene');
-  const fixed={'public-plans':['public-profile','default'],'auth-guest':['mentor-search','guest'],'mentor-search':['mentor-search','default'],'plans-availability':['mentor-plans','plan-schedule'],'owner-filled':['mentor-calendar','owner'],'owner-edit':['mentor-form','owner-edit'],'profile':['mentee-profile','default'],'profile-edit':['mentee-edit','default'],'profile-empty':['mentee-profile','empty'],'mentee-profile':['mentee-profile','default'],'mentee-edit':['mentee-edit','default'],'mentee-profile-empty':['mentee-profile','empty'],'mentee-avatar':['mentee-edit','avatar'],'growth':['mentee-growth','growth'],'card-back':['mentor-welcome','card-back'],'landing':['home','default']};
+  const fixed={'plan-custom':['mentor-plans','plan-new'],'public-plans':['public-profile','default'],'auth-guest':['mentor-search','guest'],'mentor-search':['mentor-search','default'],'plans-availability':['mentor-plans','plan-schedule'],'owner-filled':['mentor-calendar','owner'],'owner-edit':['mentor-form','owner-edit'],'profile':['mentee-profile','default'],'profile-edit':['mentee-edit','default'],'profile-empty':['mentee-profile','empty'],'mentee-profile':['mentee-profile','default'],'mentee-edit':['mentee-edit','default'],'mentee-profile-empty':['mentee-profile','empty'],'mentee-avatar':['mentee-edit','avatar'],'growth':['mentee-growth','growth'],'card-back':['mentor-welcome','card-back'],'landing':['home','default']};
   const found=D.screens.find(x=>x.id!=='chat'&&x.scenarios.some(([k])=>k===key));
   if(Object.hasOwn(fixed,key))[S.screen,S.scenario]=fixed[key];else if(found&&key!=='default'){S.screen=found.id;S.scenario=key}
  }
@@ -100,13 +101,43 @@ const mail=(()=>{
   if(S.screen==='role-switch'){
    const k=S.scenario;if(/-clear$|^role-(own|missing-mentor|missing-mentee)$/.test(k)){mentor=0;mentee=0}
    if(k==='role-mentor-unread')mentor=0;if(k==='role-mentee-unread')mentee=0;
-   if(k!=='role-both-unread'&&!k.endsWith('-unread')&&k!=='role-mentor-only')mentee=0;
+   // Other shared scenarios use the product's returning dual-role inbox.
   }
+  if(['mentee-profile','mentee-edit'].includes(S.screen)&&!auth49.isWelcome?.())mentor=0;
   if(auth49.isWelcome?.()||['mentor-welcome','mentee-card'].includes(S.screen)){mentor=0;mentee=0}
   v={run:'review985-'+crypto.randomUUID(),counts:{mentor,mentee},role};save();return v}
  const roleOf=doc=>doc?.querySelector('.identity-trigger[data-role]')?.dataset.role||doc?.querySelector('header.identity-header')?.dataset.role||memberRole||'mentee';
  function listParams(params){const data=visit(),role=memberRole||data.role||'mentee';params.set('memberRole',role);params.set('role',role);params.set('run',data.run+'-'+role);params.set('unread',data.counts[role]);params.set('roleInbox','1');if(data.origin)params.set('fromInbox','1')}
- function go(doc){const data=visit();const image=doc.querySelector('.identity-trigger img')?.src;if(image)window.xt985Avatar=image;memberRole=roleOf(doc);data.role=memberRole;
+ // #890 Pass only the active owner's portrait to shared destinations. Never
+ // serialize the image or account data into a screen link or session history.
+ function remember(doc){
+  const image=doc?.querySelector('.identity-trigger img')?.src;
+  if(!image)return;
+  const data=visit(),visitState=doc.defaultView.history.state?.xtRoleVisit;
+  if(visitState?.account===true||auth49.isSelf())data.personalRole=roleOf(doc);
+  if(visitState?.fixture)data.fixtureRole=roleOf(doc);
+  window.xt985Avatar=image;
+  save();
+ }
+ async function resumePortrait(account,stale){
+  // #828 Restore the same single-role example after reloading search or chat.
+  const fixture=!account&&!v?.personalRole&&auth(v?.fixtureRole)&&v.fixtureRole===memberRole;
+  if(fixture&&!window.xt985Avatar){
+   try{account=JSON.parse(sessionStorage.getItem('xt-own-profile'))}catch{return}
+   if(account?.identity?.role!==memberRole)return;
+  }
+  const role=account?.identity?.role||v?.personalRole;
+  if(!auth(role)||window.xt985Avatar)return;
+  if(!account)try{const lib=await import('/identity/onboarding/role-account.js');account=await lib.readRoleAccount()}catch{return}
+  if(stale()||account?.identity?.role!==role)return;
+  const profile=account[role],selection=profile?.avatarSelection;
+  const index=selection?.defaultIndex;
+  if(selection?.kind==='uploaded'&&selection.url)window.xt985Avatar=selection.url;
+  else if(selection?.kind==='default'&&Number.isInteger(index)&&index>=0&&index<6)
+   window.xt985Avatar='/identity/onboarding/assets/'+(role==='mentor'?'mentor':'default')+'-avatar-'+(index+1)+'.webp';
+  if(window.xt985Avatar&&!fixture){visit().personalRole=role;save()}
+ }
+ function go(doc){const data=visit();remember(doc);memberRole=roleOf(doc);data.role=memberRole;
   if(S.screen!=='chat'||S.scenario!=='list')data.origin={screen:S.screen,scenario:S.scenario,person:publicPerson,term:searchTerm,filters:[...filters],role:memberRole,scroll:(doc.querySelector('.xt-product,.p3-product')||doc.scrollingElement)?.scrollTop||0};
   save();chatContext=new URLSearchParams();navigateScreen('chat','list');}
  function receive(m){if(m.type==='inbox-role'&&auth(m.role)){const data=visit();memberRole=data.role=m.role;save();reopenAccount=true;chatContext=new URLSearchParams();navigateScreen('chat','list');return true}
@@ -122,10 +153,20 @@ const mail=(()=>{
   const special=S.screen==='chat'&&S.scenario!=='list';
   const count=special?Number(doc.querySelector('.fr-message-entry[data-count]')?.dataset.count||doc.querySelector('.chat-fab .unread-count')?.textContent?.replace('+','')||0):data.counts[role];
   const other=role==='mentor'?'mentee':'mentor',unread=data.counts[other]>0;
-  function mark(el){const exists=el.querySelector('.identity-dot');if(!unread){exists?.remove();return}if(!exists){const dot=doc.createElement('i');dot.className='identity-dot';dot.setAttribute('role','img');dot.setAttribute('aria-label','有未讀聊聊');el.appendChild(dot)}}
+  function mark(el){
+   const own='.identity-dot[data-hub-unread]',native=el.querySelector('.identity-dot:not([data-hub-unread])');
+   const host=el.querySelector('.identity-portrait')||el;
+   let extra=el.querySelector(own);
+   if(native){extra?.remove();if(native.hidden===unread)native.hidden=!unread;return}
+   if(!unread){extra?.remove();return}
+   if(!extra){
+    extra=doc.createElement('i');extra.className='identity-dot';extra.dataset.hubUnread='';extra.setAttribute('role','img');extra.setAttribute('aria-label','有未讀聊聊');
+   }
+   if(extra.parentNode!==host)host.appendChild(extra);
+  }
   function label(el,text){if(el.getAttribute('aria-label')!==text)el.setAttribute('aria-label',text)}
   label(trigger,'帳號選單，目前身分 '+(role==='mentor'?'Mentor':'Mentee')+(unread?'，另一身分有未讀聊聊':''));mark(trigger);
-  for(const el of doc.querySelectorAll('.identity-track')){mark(el);label(el,'切換為'+(other==='mentor'?'導師':'學員')+(unread?'，有未讀聊聊':''))}
+  for(const el of doc.querySelectorAll('.identity-track')){label(el,'切換為'+(other==='mentor'?'導師':'學員')+(unread?'，有未讀聊聊':''))}
   for(const el of doc.querySelectorAll(buttons)){
    el.dataset.mailEntry='true';if(special&&el.classList.contains('chat-fab'))continue;
    label(el,'站內聊聊'+(count?'，'+count+' 則未讀訊息':''));let badge=el.querySelector('.xt-inbox-count,.unread-count,:scope > span:not(:has(svg))');if(badge&&badge.textContent&&!/^\d+\+?$/.test(badge.textContent.trim()))badge=null;
@@ -147,10 +188,31 @@ const mail=(()=>{
    e.stopImmediatePropagation();e.preventDefault();go(doc)},true);
   const ob=new MutationObserver(()=>update(doc));ob.observe(doc.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-role','data-state','data-count']});doc.defaultView.addEventListener('pagehide',()=>ob.disconnect(),{once:true});update(doc);
  }
- return {listParams,attach,receive,reset,visit};
+ return {listParams,attach,receive,reset,visit,remember,resumePortrait};
 })();
 
- function resetAccountContext(){if(history.state?.contact985)contactOrigin985(null);focusAfterContact=null;mail.reset();resetPanel();plansFixture=incompleteFixture=false;auth49.clear();pendingGuestBooking=null;resumePlan=null;memberRole=null;reopenAccount=false;chatContext=new URLSearchParams();}
+ // Notification receipts follow an individual Hub walkthrough, independently of mail.
+ let notificationRun=history.state?.xtBellRun;
+ function resetNotifications(){notificationRun=crypto.randomUUID();history.replaceState({...history.state,xtBellRun:notificationRun},'')}
+ if(!notificationRun)resetNotifications();
+ function attachNotifications(doc){
+   if(!doc.head||!doc.defaultView||doc.URL==='about:blank')return;
+   const options={scope:()=>notificationRun,onCount:(role,count)=>{
+     if(doc!==$('#product').contentDocument||S.screen!=='role-switch'||!S.scenario?.startsWith('role-alerts-'))return;
+     const key='role-alerts-'+role;
+     if(S.scenario!==key){S.scenario=key;memberRole=role;renderControls();syncURL()}
+     const selected=$('#scenario').selectedOptions[0];
+     if(selected&&selected.value===key)selected.textContent='站內通知 · '+(role==='mentor'?'導師':'學員')+(count?' '+count+' 則未讀':'已全部讀取');
+   },enabled:()=>S.mode==='play',navigate:({role,tab})=>{
+     if(doc!==$('#product').contentDocument||activeFrameRole()!==role)return;
+     memberRole=role;reopenAccount=false;chatContext=new URLSearchParams();
+     if(role==='mentor')navigateScreen('mentor-bookings','bookings-'+tab);
+     else navigateScreen('mentee-reservations',tab==='upcoming'?'default':tab);
+   }};
+   const bell=window.XTNotifications.attach(doc,options);
+   if(doc.location.pathname.includes('/onboarding/'))bell?.account('',true);
+ }
+ function resetAccountContext(){resetNotifications();if(history.state?.contact985)contactOrigin985(null);focusAfterContact=null;mail.reset();resetPanel();plansFixture=incompleteFixture=false;auth49.clear();pendingGuestBooking=null;resumePlan=null;memberRole=null;reopenAccount=false;chatContext=new URLSearchParams();}
  function activeFrameRole(){
   const doc=$('#product').contentDocument;
   const header=doc?.querySelector('.identity-header[data-role]') || doc?.querySelector('.hub-account-host')?.shadowRoot?.querySelector('.identity-header[data-role]');
@@ -222,8 +284,16 @@ const mail=(()=>{
  let inspector,noticeTimer,frameModule='',frameToken=0;
  let requestedEntry=null,stopPresentation=null,presentingEntry=false;
  const screen=()=>D.screens.find(s=>s.id===S.screen)||D.screens[1],filtered=()=>D.screens.filter(s=>S.ticket==='all'||s.tickets.includes(S.ticket));
- function normalize(){S.scenario=window.hubCurrentScenario(S.screen,S.scenario);if(!filtered().some(s=>s.id===S.screen))S.screen=filtered()[0]?.id||'history';if(!screen().scenarios.some(s=>s[0]===S.scenario))S.scenario=screen().scenarios[0][0];}
- function syncURL(){const p=new URLSearchParams({view:S.view,screen:S.screen,ticket:S.ticket,device:S.device,scenario:S.scenario,mode:S.mode});if(S.view==='library'&&S.component)p.set('component',S.component);if(S.view==='library' && S.catalog==='mentor')p.set('catalog','mentor');if(memberRole)p.set('memberRole',memberRole);if(S.screen==='mentor-search'){if(searchTerm)p.set('q',searchTerm);filters.forEach((v,k)=>p.append(k,v))}if(S.screen==='chat')chatContext.forEach((value,key)=>p.set(key,value));if(S.screen==='public-profile'&&publicPerson!=='zahra')p.set('person',publicPerson);if(S.screen==='mentor-plans'&&S.scenario==='plan-schedule'&&plansFixture)p.set('plans','filled');if(S.screen==='mentor-growth'&&incompleteFixture)p.set('mentorSetup','incomplete');panelParams(p);auth49.serialize(p);history.replaceState(history.state,'','?'+p);}
+ function normalize(){if(S.ticket==='731'&&S.screen==='history'&&S.scenario==='rating')S.scenario='edit-feedback';if(S.ticket==='985'&&!S.scenario){S.screen='role-switch';S.scenario='role-alerts-mentor'}S.scenario=window.hubCurrentScenario(S.screen,S.scenario);if(!filtered().some(s=>s.id===S.screen))S.screen=filtered()[0]?.id||'history';if(!screen().scenarios.some(s=>s[0]===S.scenario))S.scenario=screen().scenarios[0][0];}
+ // #1079 Carry only the reservation target on the original notice and its destination.
+ function reservationParams(params,id,key){
+  const source=q.get('scenario');
+  const entry=id==='role-switch'&&key===source;
+  const destination=source==='role-notice-mentor'?id==='mentor-bookings'&&key==='bookings-pending':id==='mentee-reservations'&&key==='default';
+  if(q.get('screen')!=='role-switch'||!['role-notice-mentor','role-notice-mentee'].includes(source)||!(entry||destination))return;
+  for(const k of ['reservation','reservationId','bookingId'])if(q.has(k))params.set(k,q.get(k));
+ }
+ function syncURL(){const p=new URLSearchParams({view:S.view,screen:S.screen,ticket:S.ticket,device:S.device,scenario:S.scenario,mode:S.mode});if(S.view==='library'&&S.component)p.set('component',S.component);if(S.view==='library' && S.catalog==='mentor')p.set('catalog','mentor');if(memberRole)p.set('memberRole',memberRole);if(S.screen==='mentor-search'){if(searchTerm)p.set('q',searchTerm);filters.forEach((v,k)=>p.append(k,v))}if(S.screen==='chat')chatContext.forEach((value,key)=>p.set(key,value));if(S.screen==='public-profile'&&publicPerson!=='zahra')p.set('person',publicPerson);if(S.screen==='mentor-plans'&&S.scenario==='plan-schedule'&&plansFixture)p.set('plans','filled');if(S.screen==='mentor-growth'&&incompleteFixture)p.set('mentorSetup','incomplete');panelParams(p);reservationParams(p,S.screen,S.scenario);auth49.serialize(p);history.replaceState(history.state,'','?'+p);}
  function notify(message){$('#notice').textContent=message;$('#notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,3200);}
  function send(type,payload={}){if(S.ready)$('#product').contentWindow.postMessage({channel:'xt-hub',type,...payload},location.origin);}
 
@@ -241,7 +311,7 @@ const mail=(()=>{
    if(target){const r=target.getBoundingClientRect();wrap.scrollLeft=r.left+(r.width-wrap.clientWidth)/2;}
   });
  }
- function renderControls(){sizeCatalogPreview();const p=screen();$('#ticket').value=S.ticket;$('#page-group').textContent=S.view==='library'?'DESIGN SYSTEM':p.group;$('#page-title').textContent=p.id==='home'?'首頁 · v21':p.name;$('#product').title=`${p.name} · ${S.device}`;$('#related-tags').innerHTML=tags(p.tickets);$('.related').hidden=!p.tickets.length;$('#scenario').innerHTML=p.scenarios.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('#scenario').value=S.scenario;document.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.device===S.device)));document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));document.querySelectorAll('[data-view]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.view===S.view));if(b.dataset.view===S.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('#screens-view').hidden=false;$('#library-view').hidden=true;$('#source-caption').textContent=`${p.sourceKind==='confirmed-update'?'已確認更新':p.sourceKind==='design'?'設計交付':p.module==='frontend'?'前端版本':'交付快照'} · ${p.version} · ${p.date.replaceAll('-','/')} · ${S.device==='desktop'?'Desktop 自適應':S.device==='tablet'?'Tablet 768px':'Mobile 390px'}`;if(window.hubOnboardingEntry(p.id,S.scenario))$('#source-caption').textContent='設計交付 · '+window.hubScreenSource(p,S.scenario).version+' · '+S.device;else if(mentorScene(p.id,S.scenario)||window.hubFirstSwitchScene(p.id,S.scenario))$('#source-caption').textContent='導師中心 · '+window.hubScreenSource(p,S.scenario).version+' · '+S.device;if(['mentor-search','home','about'].includes(p.id)||window.hubRoleProductEntry(p.id,S.scenario)||p.module==='growth')$('#source-caption').textContent='設計交付 · '+window.hubScreenSource(p,S.scenario).version+' · '+S.device;$('#canvas-hint').textContent=S.mode==='inspect'?'點選區塊查看規格與修改紀錄 · Esc 返回操作':'可直接操作原有畫面';$('#canvas-hint').dataset.inspect=String(S.mode==='inspect');$('#frame-wrap').style.maxWidth=S.device==='mobile'?'390px':S.device==='tablet'?'768px':'1440px';}
+ function renderControls(){sizeCatalogPreview();const p=screen();$('#ticket').value=S.ticket;$('#page-group').textContent=S.view==='library'?'DESIGN SYSTEM':p.group;$('#page-title').textContent=p.name;$('#product').title=`${p.name} · ${S.device}`;$('#related-tags').innerHTML=tags(p.tickets);$('.related').hidden=!p.tickets.length;$('#scenario').innerHTML=p.scenarios.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$('#scenario').value=S.scenario;document.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.device===S.device)));document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));document.querySelectorAll('[data-view]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.view===S.view));if(b.dataset.view===S.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('#screens-view').hidden=false;$('#library-view').hidden=true;$('#source-caption').textContent=`${p.sourceKind==='confirmed-update'?'已確認更新':p.sourceKind==='design'?'設計交付':p.module==='frontend'?'前端版本':'交付快照'} · ${p.version} · ${p.date.replaceAll('-','/')} · ${S.device==='desktop'?'Desktop 自適應':S.device==='tablet'?'Tablet 768px':'Mobile 390px'}`;if(window.hubOnboardingEntry(p.id,S.scenario))$('#source-caption').textContent='設計交付 · '+window.hubScreenSource(p,S.scenario).version+' · '+S.device;else if(mentorScene(p.id,S.scenario)||window.hubFirstSwitchScene(p.id,S.scenario))$('#source-caption').textContent='導師中心 · '+window.hubScreenSource(p,S.scenario).version+' · '+S.device;if(['mentor-search','home','about'].includes(p.id)||window.hubRoleProductEntry(p.id,S.scenario)||p.module==='growth')$('#source-caption').textContent='設計交付 · '+window.hubScreenSource(p,S.scenario).version+' · '+S.device;$('#canvas-hint').textContent=S.mode==='inspect'?'點選區塊查看規格與修改紀錄 · Esc 返回操作':'可直接操作原有畫面';$('#canvas-hint').dataset.inspect=String(S.mode==='inspect');$('#frame-wrap').style.maxWidth=S.device==='mobile'?'390px':S.device==='tablet'?'768px':'1440px';}
  function mentorScene(id,scenario){return window.MENTOR_SCREENS[id]?.scenes[scenario];}
  let latestStart=0;
  async function loadFrame(present=false, reset=false,liveRoleEntry=null,initialComponent=null){
@@ -271,7 +341,13 @@ const mail=(()=>{
   if(liveRoleEntry?.params?.account==='1'){
    let saved=null;try{const {readRoleAccount}=await import('/identity/onboarding/role-account.js');saved=await readRoleAccount()}catch{}
    if(start!==latestStart)return;
-   if(!saved?.identity?.role)liveRoleEntry=null;
+   if(!saved?.identity?.role){
+    const sharedOwner=p.id==='mentee-profile'&&S.scenario==='default'&&memberRole==='mentee'&&
+     ['pool','chat'].includes(new URL($('#product').src,location.href).searchParams.get('module'));
+    const resumeFixture=sharedOwner&&mail.visit().fixtureRole===memberRole;
+    liveRoleEntry=resumeFixture?{path:'/identity/profile/1',params:{preview:'1'}}:
+     sharedOwner?{path:'/identity/',params:{scene:'role-own',preview:'1'}}:null;
+   }
   }
   // Explicit visitor examples must not inherit an account from a previous review.
   // A plain landing link can still resume the shared product account.
@@ -293,6 +369,11 @@ const mail=(()=>{
     }
    }
   }
+  if((p.id==='mentor-search'&&!['guest','favorite-login'].includes(S.scenario))||(p.id==='chat'&&S.scenario==='list')){
+   await mail.resumePortrait(account,()=>start!==latestStart);
+   if(start!==latestStart)return;
+  }
+  reservationParams(params,p.id,S.scenario);
   const roleProduct=(p.id==='signin'&&pendingGuestBooking)?null:liveRoleEntry||window.hubRoleProductEntry(p.id,S.scenario);
   if(p.id==='mentor-plans'&&S.scenario==='plan-schedule'&&plansFixture&&!liveRoleEntry)params.set('plans','filled');
   if(p.id==='mentor-growth'&&incompleteFixture&&!liveRoleEntry)params.set('mentorSetup','incomplete');
@@ -328,6 +409,7 @@ const mail=(()=>{
   }else if(p.module==='chat'){if(p.id==='chat')chatContext.forEach((value,key)=>params.set(key,value));params.set('scene',p.chatRole?'booking-'+p.chatRole+(S.scenario==='pending'?'-pending':S.scenario==='history'?'-history':S.scenario==='empty'?'-empty':''):S.scenario);if(p.id==='chat'&&S.scenario==='list'&&!chatContext.has('reservation')&&!chatContext.has('conversation')&&!chatContext.has('partner'))mail.listParams(params);else params.set('run','hub-'+frameToken+'-'+Date.now());$('#product').src=`chat/preview.html?${params}`}else $('#product').src=`pages/${file}.html?${params}`;$('#product').title=`${p.name} · ${S.device}`;renderInspector();}
  function changePage(id,scenario=null){searchTerm='';S.catalog='screen';if(compactShell.matches)setDirectory(false);resetAccountContext();if(id==='public-profile')publicPerson='zahra';S.screen=id;S.scenario=scenario;normalize();render();loadFrame(true);}
  function navigateScreen(id,scenario,guestBooking=null,present=false,fromProduct=false){
+ if(id==='mentor-search'&&scenario!=='guest'&&memberRole)mail.remember($('#product').contentDocument);
  pendingGuestBooking=null;
  if(id==='home'&&(!scenario||scenario==='default')&&memberRole)scenario=memberRole+'-cta';
  if(['signin','signup','forgot','reset'].includes(id))resetAccountContext();
@@ -343,7 +425,7 @@ const mail=(()=>{
   if(!id||id===S.screen)return;
   navigateScreen(id,id==='mentor-welcome'?'welcome':'complete');
  }
- function changeTicket(id){if(!validTicket(id))return;const old=S.screen;S.ticket=id;normalize();render();if(S.screen!==old){resetAccountContext();loadFrame(true);syncURL();}else if(S.view==='screens'&&S.screen==='home'&&id==='710'){S.scenario='quotes';renderControls();loadFrame(true);syncURL();}}
+ function changeTicket(id){if(!validTicket(id))return;if(id==='985'){S.ticket=id;changePage('role-switch','role-alerts-mentor');return}const old=S.screen;S.ticket=id;normalize();render();if(S.screen!==old){resetAccountContext();loadFrame(true);syncURL();}else if(S.view==='screens'&&S.screen==='home'&&id==='710'){S.scenario='quotes';renderControls();loadFrame(true);syncURL();}}
  function render(){normalize();renderNav();renderControls();renderLibrary();renderInspector();syncURL();iconRefresh();}
  function componentURL(c){return c.code?D.repo+'/blob/'+(c.commit||D.commit)+'/'+c.code:null;}
  function componentPreview(c,primary=false){
@@ -436,7 +518,9 @@ const mail=(()=>{
   if(S.screen==='mentor-welcome'&&S.scenario==='card-back'&&auth49.isSelf())frame.contentDocument.querySelector('.xt-member-card__rotator[data-back="false"] .xt-member-card__flip-area')?.click();
   connectChatLinks();S.ready=true;restoreContact985();
   send('device',{device:S.device});
-  const entry=requestedEntry;
+  // A resumed first-switch example must leave the completion notice visible.
+  const entry=frame.contentWindow.xtIdentityMount?.resumedSetup && requestedEntry?.screen==='role-switch'
+    ? null : requestedEntry;
   if(!entry && presentingEntry)return;
   requestedEntry=null;
   function resumeInspection(){
@@ -480,7 +564,7 @@ const mail=(()=>{
    target.focus({preventScroll:true});const r=target.getBoundingClientRect();if(r.bottom<70||r.top>=d.documentElement.clientHeight)target.scrollIntoView({block:'center',behavior:'instant'});
   };requestAnimationFrame(restore);
  }
- function connectChatLinks(){try{const doc=$('#product').contentDocument;if(!doc||linkedDocuments.has(doc))return;linkedDocuments.add(doc);mail.attach(doc);
+ function connectChatLinks(){try{const doc=$('#product').contentDocument;if(!doc||linkedDocuments.has(doc))return;linkedDocuments.add(doc);mail.attach(doc);attachNotifications(doc);
  if(S.screen==='chat'&&history.state?.contact985){
   doc.defaultView.addEventListener('click',e=>{if(!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.button===0&&e.target.closest?.('.list-back')&&contactBack985(doc)){e.preventDefault();e.stopImmediatePropagation()}},true);
   doc.defaultView.addEventListener('popstate',e=>{if(e.state?.chatRun===new URL(doc.URL).searchParams.get('run')&&['profile','bookings'].includes(e.state?.route?.view)&&contactBack985(doc))e.stopImmediatePropagation()},true);
@@ -549,7 +633,7 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
  if(frameModule==='chat'&&m.type?.startsWith('inbox-')&&mail.receive(m))return;
  if(frameModule==='pool'&&m.type==='pool-state'){
   searchTerm=String(m.q||'').trim().slice(0,160);memberRole=validRole(m.role);filters=new URLSearchParams();
-  for(let k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));if(m.industry)filters.set('industry',m.industry);
+  for(let k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));for(const v of [].concat(m.industry||[]))if(v)filters.append('industry',String(v));
   if(S.screen==='mentor-search'&&S.scenario!==m.scenario&&screen().scenarios.some(([v])=>v===m.scenario)){S.scenario=m.scenario;renderControls()}syncURL();return;
  }
  if(m.type==='home-account-switch'&&S.screen==='home'&&validRole(m.role)){
@@ -557,12 +641,18 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
   loadFrame(false,false,{path:'/identity/',params:{account:'1',destination:'search',switchTo:m.role}});return;
  }
  function publicIdentity(){const d=$('#product').contentDocument;if(!d||!d.querySelector('.xt-product[data-page="public-booking"]'))return;const who=new URL(d.URL).searchParams.get('person')||d.querySelector('.xt-product')?.dataset.person||'zahra';if(['alex','zahra','jamie','sarah','emily'].includes(who)&&publicPerson!==who){publicPerson=who;if(S.screen==='public-profile')syncURL()}}
+ function rememberProductVisit(){
+  const actual=new URL($('#product').contentDocument.URL);
+  if(actual.origin===location.origin&&/^\/(identity|mentee)\//.test(actual.pathname)){
+   // The path of an opened profile omits its fixture flag. Keep the tab's
+   // navigation mode so a reload never promotes an example to a live account.
+   const fixture=$('#product').contentWindow.history.state?.xtRoleVisit?.fixture===true;
+   history.replaceState({...history.state,hubProductVisit:{screen:S.screen,scenario:S.scenario,path:actual.pathname+actual.search+actual.hash,fixture}},'');
+  }
+ }
  if(m.type==='role-product-location'&&['role-product','mentor'].includes(frameModule)){
   auth49.read(S.screen,S.scenario);syncURL();
-  publicIdentity();const actual=new URL($('#product').contentDocument.URL);
-  if(actual.origin===location.origin&&/^\/(identity|mentee)\//.test(actual.pathname)){
-   history.replaceState({...history.state,hubProductVisit:{screen:S.screen,scenario:S.scenario,path:actual.pathname+actual.search+actual.hash}},'');
-  }
+  publicIdentity();rememberProductVisit();
   return;
  }
  if(m.type==='role-product-view'&&['role-product','mentor'].includes(frameModule)){
@@ -597,7 +687,7 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
   const page=D.screens.find(item=>item.id===m.screen&&item.scenarios.some(([value])=>value===m.scenario));
   if(!page||S.screen===page.id&&S.scenario===m.scenario)return;
   if(S.ticket!=='all'&&!page.tickets.includes(S.ticket))S.ticket='all';
-  S.screen=page.id;S.scenario=m.scenario;S.component=pendingLocate;S.available=[];inspector?.clear();render();return;
+  S.screen=page.id;S.scenario=m.scenario;S.component=pendingLocate;S.available=[];inspector?.clear();render();rememberProductVisit();return;
  }
  if(frameModule==='growth'&&m.type==='ready')connectChatLinks();
  if(m.type==='growth-view'&&frameModule==='growth'&&D.screens.some(x=>x.module==='growth'&&x.id===m.screen&&x.scenarios.some(([k])=>k===m.scenario))){S.screen=m.screen;S.scenario=m.scenario;S.component=pendingLocate;render();return;}
@@ -659,9 +749,9 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
    }
   }
   if(!D.screens.some(s=>s.id===m.screen))return;
-  if(m.screen==='mentor-search'){searchTerm=typeof m.q==='string'?m.q.trim().slice(0,160):'';filters=new URLSearchParams();for(const k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));if(m.industry)filters.set('industry',String(m.industry))}
+  if(m.screen==='mentor-search'){searchTerm=typeof m.q==='string'?m.q.trim().slice(0,160):'';filters=new URLSearchParams();for(const k of ['skills','topics'])if(Array.isArray(m[k]))for(const v of m[k])filters.append(k,String(v));for(const v of [].concat(m.industry||[]))if(v)filters.append('industry',String(v))}
   if(m.screen==='public-profile')publicPerson=['zahra','alex','sarah','emily','jamie'].includes(m.person)?m.person:'zahra';
-  if(m.role==='guest')mail.reset();
+  if(m.role==='guest'){mail.reset();resetNotifications()}
   memberRole=m.role==='guest'?null:validRole(m.role)||activeFrameRole();chatContext=new URLSearchParams();
   reopenAccount=m.keepMenu===true;
   const editingOwner=frameModule==='frontend'&&S.screen==='mentor-calendar'&&m.screen==='mentor-form'&&m.scenario==='complete';
@@ -687,6 +777,7 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
   const url=new URL(restoreVisit.path,location.origin);
   const params=Object.fromEntries(url.searchParams);
   for(const key of ['token','screen','scenario','device','module','hubVersion','mentorVersion','route'])delete params[key];
+  if(restoreVisit.fixture&&!params.account&&url.pathname.startsWith('/identity/profile/1'))params.preview='1';
   restored={path:url.pathname,params};
  }
  S.component=linkedComponent?.id||null;

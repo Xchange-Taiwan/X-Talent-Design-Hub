@@ -11,6 +11,7 @@
   const demo=(s,k,note)=>({...s,source:hub(s.id,k),sourceKind:'design',version:'Hub 互動情境',date,note});
   const native=(s,k,note)=>({...s,source:product(k),sourceKind:'design',version:mentor.label,date,commit:mentor.revision,note});
   const noteById={
+    'mentor-plans':'套用可預約時段。免費方案至少提前 48 小時，收費方案可另設提前時間。每週上限依台灣時間週一到週日的會談日期計算。一般預約依時長分列。',
     signin:'這是登入流程示範，不會連線至帳號服務。登入失敗另有獨立情境。',
     verify:'顯示驗證信寄送提示，供註冊流程預覽。',
     verified:'驗證成功後可繼續設定個人資訊。連結失效另有獨立情境。',
@@ -18,7 +19,7 @@
     'forgot-sent':'顯示重設密碼的寄信提示，不會實際寄信。',
     reset:'輸入新密碼並再次確認。','reset-done':'顯示重設密碼完成提示。',
     'mentor-calendar':'導師可檢視本人資料、方案與評價。設定可預約時段會開啟「方案時段」。',
-    'public-profile':'依瀏覽身分顯示導師簡介、評價、方案及可用操作。收藏、登入攔截和預約狀態可切換預覽。',
+    'public-profile':'問卷只提供文字題與單選題，可在文字題貼上網址。沒有上架方案時仍可瀏覽導師介紹，顯示「此導師目前尚未開放預約」。',
     'mentee-reservations':'學員預約清單含即將到來、等待回覆、歷史紀錄與空清單，使用 Hub 示範資料。',
     favorites:'預覽收藏清單、取消收藏與空清單。收藏操作與導師名錄、公開頁連動。',
     privacy:'隱私權政策保留前端內容，可切換訪客、學員和導師身分。',
@@ -26,6 +27,7 @@
     maintenance:'沿用前端的維護提示畫面。'
   };
   for(const [id,note] of Object.entries(noteById))page(id).note=note;
+  for(const id of ['mentee-edit','mentee-profile','mentor-plans','mentor-search','public-profile'])Object.assign(page(id),{version:mentor.label,date});
   // The selector includes shortcuts. Report their actual destination rather than a stale fallback.
   window.hubScreenSource=function source(s,k){
     const id=s.id;
@@ -43,6 +45,7 @@
     if(alias)return source(page(alias.screen),alias.scenario);
     if(id==='mentor-calendar'&&(k==='schedule'||k==='empty'))return source(page('mentor-plans'),k==='empty'?'plan-schedule-empty':'plan-schedule');
     // A reference link must not silently open a different tab, a different person or a retired form.
+    if(id==='history'&&['edit-feedback','unlisted-feedback'].includes(k))return demo(s,k,k==='edit-feedback'?'#731 編輯已送出的回饋，帶入原分數與評語。':'#731 學員仍可編輯未公開的回饋，儲存後維持未公開。');
     if(id==='history'&&['form','rating','failure'].includes(k))return demo(s,k,'#730 單場回饋示範，保留原本的表單、評分與送出失敗狀態。');
     if(id==='mentee-reservations'&&['default','pending'].includes(k))return demo(s,k,'沿用導師站的學員預約清單。獨立站沒有這個分頁的專屬網址，這裡直接開啟「'+s.scenarios.find(([v])=>v===k)[1]+'」。');
     if(id==='public-profile'&&['default','public','public-mentor'].includes(k))return {...native(s,k==='public-mentor'?k:'public-plans',s.note),source:product(k==='public-mentor'?k:'public-plans')+'&person=zahra'};
@@ -52,12 +55,14 @@
     }
     if(id==='signin'&&k==='error')return demo(s,k,'Hub 保留登入失敗的示範，與一般登入表單分開檢視。');
     if(id==='verified'&&k==='failure')return demo(s,k,'Hub 保留驗證連結失效及返回重試的示範。');
+    if(id==='public-profile'&&['booking-paid','booking-free','booking-no-questions','public-no-plans','public-unavailable'].includes(k))return native(s,k,s.note);
     if(id==='mentor-search'){
       if(['menu','no-ratings','favorite-login','favorite-saved'].includes(k))return demo(s,k,'使用共用導師名錄，另由 Hub 示範「'+s.scenarios.find(([v])=>v===k)[1]+'」。');
-      if(k==='mentor-search-filters')return native(s,k,'開啟篩選視窗，可選擇技能、主題與產業。');
+      if(k==='mentor-search-filters')return native(s,k,'技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。');
       if(k==='empty'||k==='mentor-search-empty')return native(s,'mentor-search-empty','使用沒有符合結果的關鍵字，保留搜尋與清除條件的操作。');
+      return native(s,k==='guest'?'auth-guest':'mentor-search',s.note);
     }
-    if(id==='mentee-edit'&&k==='empty')return demo(s,k,'從尚未補齊選填資料的學員個人頁進入編輯。');
+    if(id==='mentee-edit'&&k==='empty')return demo(s,k,'舊會員或首次切換的學員可先使用，編輯並儲存時才需補填地區和工作年資。');
     const r=original(s,k);
     if(id==='history'&&k==='default'&&/\bv72\b/.test(String(r.version)))return demo(s,k,'學員預約歷史紀錄；單場回饋另保留 #730 的表單、評分與失敗示範。');
     if(r.version==='Hub 互動情境'){

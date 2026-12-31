@@ -18,7 +18,7 @@
   const isDevice = x => ['desktop','tablet','mobile'].includes(x);
   let device = isDevice(entry.get('device')) ? entry.get('device') : viewport();
   let inspect = entry.get('mode')==='inspect', lastSelection, lastAvailable, lastState, ready=false;
-  let search = {q:(entry.get('q')||entry.get('position')||'').trim(),skills:entry.getAll('skills'),topics:entry.getAll('topics'),industry:entry.get('industry')||''};
+  let search = {q:(entry.get('q')||entry.get('position')||'').trim(),skills:entry.getAll('skills'),topics:entry.getAll('topics'),industry:entry.getAll('industry')};
   const state = () => ({screen:'mentor-search',scenario:new URLSearchParams(location.search).get('scenario')||fixture,role,...search});
   function sync() {
     const snapshot = state(), key=JSON.stringify(snapshot);
@@ -26,7 +26,7 @@
   }
   function results(q,filters) {search={q,...filters};sync();}
   function commit(url) {
-    if (isEmpty(url.searchParams.get('scenario'))) url.searchParams.set('scenario',role==='guest'?'guest':'default');
+    if (isEmpty(url.searchParams.get('scenario')) || url.searchParams.get('scenario')==='mentor-search-filters') url.searchParams.set('scenario',role==='guest'?'guest':'default');
     if(url.href!==location.href) history.pushState(history.state,'',url.href);
   }
   function switchRole(next) {
@@ -117,6 +117,8 @@
       e.preventDefault();e.stopImmediatePropagation();return;
     }
     const link=e.target.closest?.('a[href]');if(!link)return;
+    // Let the shared inbox remember this search and restore it on Back.
+    if(embedded && link.matches('[data-mail-entry]'))return;
     const url=new URL(link.href);
     let dest;
     if(url.origin===location.origin && url.pathname==='/' && url.searchParams.has('screen'))dest=[url.searchParams.get('screen'),url.searchParams.get('scenario')||'default',url.searchParams.get('person')||undefined];
@@ -142,5 +144,6 @@
     }
     requestAnimationFrame(check);
   }
-  window.hubPool={fixture,scene,menu,device,role,results,commit,switchRole,readSaved,save,href,profileHref,navigate,open,mounted};
+  const avatar=embedded&&!guest?parent.xt985Avatar:undefined;
+  window.hubPool={avatar,fixture,scene,menu,device,role,results,commit,switchRole,readSaved,save,href,profileHref,navigate,open,mounted};
 })();

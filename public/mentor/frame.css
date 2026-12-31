@@ -27,15 +27,6 @@ html:not(.verified) #xt742 {visibility:hidden}
 #xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label:has(:checked){border-color:var(--ds-brand-ink)}
 @media(max-width:640px){#xt742 .fr-booking-dialog.feedback-dialog :is(.choice-row,.reason-options) label{min-height:44px}}
 
-/* The embedded canvas can be shorter than a product page, even at desktop width. */
-body[data-xt-device] .identity-menu[role=dialog] {
-  display:flex;flex-direction:column;
-  max-height:var(--radix-popover-content-available-height,calc(100dvh - 80px));
-  overflow-y:auto;
-}
-.identity-menu nav{min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.identity-menu .identity-options{flex:none}
-
 /* The product is the scroll container. Keep the end of a tall plan list in reach. */
 #xt742 .mp-booking:has(> .xc-plan-rail) {
   max-height: none;
@@ -356,3 +347,59 @@ body[data-xt-device] .identity-menu[role=dialog] {
   opacity: 1;
   text-shadow: none;
 }
+
+:root{--ds-header-height:70px;--ds-header-height-compact:70px;--ds-header-inset:20px;--ds-header-gap:40px;--ds-header-nav-gap:28px;--ds-header-nav-font-size:16px;--ds-header-logo-width-compact:151px;--ds-header-logo-width-small:151px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;flex-shrink:0;position:sticky;top:0;z-index:40;min-height:70px;height:70px;padding:0 20px;gap:40px;border:none;background:#fff;font:400 16px/24px 'Noto Sans TC',system-ui,sans-serif;color:#1d1f25}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .xt-logo{display:block;width:151px;height:auto;max-width:100%}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header>nav{display:flex;align-items:center;align-self:center;gap:28px;font:400 16px/24px "Open Sans",ui-sans-serif,system-ui,sans-serif;white-space:nowrap;height:24px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header>nav :is(a,button){position:relative;display:flex;align-self:center;align-items:center;box-shadow:none;background:none;color:inherit;border:none;min-height:24px;margin:0;padding:0;font:inherit;line-height:24px;text-decoration:none;cursor:pointer}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header>nav :is(a,button):is(:hover,[aria-current=page]){color:#236d67;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header>nav [aria-current=page]{font-weight:600}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header>nav svg{display:none}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-header-actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .xt-guest-action{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;border:0;min-width:0;box-sizing:border-box;box-shadow:none;padding:8px 20px;font:400 14px/20px 'Noto Sans TC',system-ui,sans-serif;cursor:pointer;border-radius:16px;text-shadow:none;color:white;background:var(--ds-action-primary,#2dc4bf)}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .xt-guest-action.header-outline{background:white;border:1px solid #2cc9c9;color:#2cc9c9;font-weight:500}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .xt-guest-action.header-outline:hover{background:#f5f5f5}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .xt-guest-action.header-primary:active{background:#199692}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header :is(button,a):focus-visible{box-shadow:none;outline:2px solid #236d67;outline-offset:2px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon{display:grid;place-items:center;box-sizing:border-box;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:1px solid #e6e8ea;border-radius:50%;background:transparent;color:#1d1f25;cursor:pointer}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon:hover{background:#f5f5f5}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon[aria-label="開啟導覽"]{width:40px;height:40px;border:0}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-trigger{--identity-ink:inherit;--identity-tint:inherit;--identity-ring:inherit;border:0;border-radius:16px;background:none;display:flex;align-items:center;gap:8px;min-height:30px;height:30px;width:auto;padding:0;cursor:pointer;color:#1e2026}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-portrait{position:relative;flex:none;width:30px;height:30px;overflow:visible;border-radius:50%}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-role-label{display:inline-flex;align-items:center;position:static;color:var(--identity-ink);background:var(--identity-tint);text-transform:uppercase;box-shadow:none;border:none;font:600 10px/16px 'Noto Sans TC',sans-serif;letter-spacing:1px;border-radius:20px;padding:4px 8px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true]{gap:10px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true] > nav{display:none}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-mobile=true] .fr-message-entry{display:none}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header > a:first-child{min-width:0;flex:0 1 151px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-trigger .identity-chevron{display:block;width:20px;height:20px;flex:none}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-trigger[aria-expanded=true] .identity-chevron{transform:rotate(180deg)}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-header-actions :is(button,a).fr-icon:not([aria-label="開啟導覽"]){position:relative;box-sizing:border-box;width:30px;height:30px;min-height:30px;padding:0;border:1px solid #e6e8ea;border-radius:50%;overflow:visible}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-icon svg{width:20px;height:20px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .fr-header-actions .fr-message-entry .xt-inbox-count{font:600 12px/15px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header .identity-dot{top:-3px;right:-3px}
+/* Radix positions the outer wrapper. Reset offsets from legacy host dialogs. */
+body .identity-menu.xm-account-menu[role=dialog]{position:relative;inset:auto;max-height:min(calc(100dvh - 72px),var(--radix-popover-content-available-height,100dvh));overflow-y:auto;overscroll-behavior:contain;--menu-row-inset:12px;box-sizing:border-box;z-index:120;width:min(300px,calc(100vw - 32px));padding:8px;border:1px solid #e4e6e8;border-radius:16px;box-shadow:0 2px 5px #1e202617,0 12px 32px -5px #1e20263b;background:#fff;color:#1d1f25;font:400 14px/20px 'Noto Sans TC',system-ui,sans-serif}
+/* The portal belongs to the product viewport. Keep role switching visible;
+   only the list of pages should scroll, including inside the Hub iframe. */
+body .identity-menu.xm-account-menu[role=dialog]:has(> .identity-options){
+  display:grid;grid-template-rows:minmax(44px,1fr) auto;
+  max-block-size:min(calc(100dvh - 72px),calc(var(--radix-popover-content-available-height,100dvh) - 8px));
+  padding-bottom:0;
+}
+body .identity-menu.xm-account-menu[role=dialog]:has(> .identity-options) > nav{
+  min-block-size:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-padding-block:2px;
+}
+/* Storybook MobileUserMenu and UserDropdown rows use rounded-sm.
+   Older hosts set a form control radius on all buttons with !important. */
+:is(#xt742,#xtmentee,#site-header,body) .identity-menu.xm-account-menu[role=dialog] > nav :is(a,button){
+  border-radius:4px!important;transition-property:background-color,color!important;
+}
+body .identity-menu.xm-account-menu nav{display:grid;gap:4px}body .identity-menu.xm-account-menu nav :is(a,button){font:inherit;display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:10px 12px;background:none;color:#1d1f25;border:none;cursor:pointer;text-decoration:none}
+body .identity-menu.xm-account-menu nav :is(a,button):hover{background:#eef8f6;color:#236d67}body .identity-menu.xm-account-menu :is(a,button):focus-visible{outline:2px solid #236d67;outline-offset:0}
+/* Paint keyboard focus inside the scrolling list, including the first and last row. */
+:is(#xt742,#xtmentee,#site-header,body) .identity-menu.xm-account-menu[role=dialog] > nav :is(a,button):focus-visible{outline:2px solid #236d67!important;outline-offset:-2px!important}
+body .identity-menu.xm-account-menu *{box-sizing:border-box}body .identity-menu.xm-account-menu svg{display:block;flex:none}
+/* #984 04: keep guest actions visible on narrow screens. */
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true] .fr-header-actions:has(.xt-guest-action){gap:8px}
+:is(#xt742,#xtmentee,#site-header,body) header.xt-topbar.identity-header[data-compact=true] .xt-guest-action{display:inline-flex;min-width:52px;padding-inline:10px;white-space:nowrap}

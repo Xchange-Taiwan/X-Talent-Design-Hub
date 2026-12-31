@@ -1,0 +1,11 @@
+/* #731 ReservationFeedbackBlock, scoped to the private sample. */
+.rv731-status {display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.rv731-badge {background:#fff4d6;color:#8a5a00;border-radius:6px;padding:2px 8px;font:400 12px/16px -apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif}
+#xt742 .booking-history:has(.rv731-status) .booking-actions .p2-reviewed,
+#xt742 .booking-history:has(.rv731-status) .booking-actions .text-action {display:none}
+#rv731-private-detail .booking-review-comment {overflow-wrap:anywhere}
+#rv731-private-detail>.rv731-notice {display:block;text-align:left;background:#fffaec;border:1px solid #f1dfae;border-radius:8px;padding:12px 16px;margin:0 0 12px;font-family:-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif}
+#rv731-private-detail>.rv731-notice>strong {display:block;white-space:nowrap;color:#1d1f25;font-size:14px;font-weight:600;line-height:20px}
+#rv731-private-detail>.rv731-notice>p {margin:4px 0 0;text-align:left;font-size:14px;font-weight:400;line-height:1.625;color:#474d57}
+#rv731-private-detail>.rv731-notice a {color:#0f766e;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:639px){#rv731-private-detail>.rv731-notice>strong,#rv731-private-detail>.rv731-notice>p {font-size:12px}}

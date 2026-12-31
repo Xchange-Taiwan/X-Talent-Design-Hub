@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-29T06:24:20.724Z",
-  "revision": "design-hub-2026-12-29-onboarding-1069",
+  "syncedAt": "2026-12-29T09:48:47.521Z",
+  "revision": "design-hub-account-menu-890-985-gpt68",
   "designHubProductionUrl": "https://x-talent-design-hub.x-talent.workers.dev",
   "designHubPreviewUrl": "https://x-talent-design-hub-preview.x-talent.workers.dev",
   "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev",
@@ -8,10 +8,10 @@
     "version": 106,
     "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/",
     "date": "2026-12-17",
-    "commit": "f7b83efbff666d8a0c5f7eee376a1e6f100b7cda",
+    "commit": "e82ce4fd59b5a3b8e10a6fec1fe99e0e344a355c",
     "url": "https://xtalent-mentor-742.bonny80.chatgpt.site/"
   },
-  "storybookSyncedAt": "2026-12-29T06:24:20.724Z",
+  "storybookSyncedAt": "2026-12-29T07:38:46.412Z",
   "repository": "Xchange-Taiwan/X-Talent-Design-Hub",
   "frontendRepo": "https://github.com/Xchange-Taiwan/X-Talent-Frontend",
   "frontendBaselineCommit": "c6c3660ae6c89263b15135e36060f43f162c01db",
@@ -65,7 +65,7 @@
   "summary": {
     "totalScreens": 38,
     "registeredScreenIds": 39,
-    "registeredScenarios": 261,
+    "registeredScenarios": 264,
     "totalComponents": 250,
     "totalDesignReferences": 1,
     "existingStorybookMappedCount": 46,
@@ -431,8 +431,8 @@
     },
     {
       "id": "985",
-      "name": "不同身分的未讀聊聊提醒",
-      "date": "2026-12-17"
+      "name": "站內通知依目前身分顯示",
+      "date": "2026-12-28"
     },
     {
       "id": "1008",
@@ -468,7 +468,7 @@
             "984",
             "985"
           ],
-          "version": "首頁 v24",
+          "version": "首頁 v30",
           "scenariosCount": 8,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&mode=play"
         },
@@ -487,7 +487,7 @@
             "984",
             "985"
           ],
-          "version": "三站共用 · v106",
+          "version": "導師站 v113",
           "scenariosCount": 10,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&mode=play"
         },
@@ -501,7 +501,7 @@
             "984",
             "985"
           ],
-          "version": "首頁 v24",
+          "version": "首頁 v30",
           "scenariosCount": 3,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=about&mode=play"
         }
@@ -522,7 +522,7 @@
             "984",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 4,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&mode=play"
         },
@@ -623,7 +623,7 @@
             "986",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 14,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&mode=play"
         },
@@ -642,7 +642,7 @@
             "1011",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 7,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-calendar&mode=play"
         },
@@ -662,7 +662,7 @@
             "997",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 2,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-profile&mode=play"
         },
@@ -681,7 +681,7 @@
             "997",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 3,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-edit&mode=play"
         },
@@ -736,7 +736,7 @@
           "tickets": [
             "1010"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 2,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=signin&mode=play"
         },
@@ -750,7 +750,7 @@
             "890",
             "1010"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 2,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=signup&mode=play"
         },
@@ -784,7 +784,7 @@
             "827",
             "836"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 1,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=verify&mode=play"
         },
@@ -796,7 +796,7 @@
             "827",
             "836"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 2,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=verified&mode=play"
         },
@@ -807,7 +807,7 @@
           "tickets": [
             "1010"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 1,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=forgot&mode=play"
         },
@@ -816,7 +816,7 @@
           "name": "密碼重設信件",
           "route": "/auth/password-forgot-success",
           "tickets": [],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 1,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=forgot-sent&mode=play"
         },
@@ -827,7 +827,7 @@
           "tickets": [
             "1010"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 1,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=reset&mode=play"
         },
@@ -836,7 +836,7 @@
           "name": "密碼重設完成",
           "route": "/auth/password-reset-success",
           "tickets": [],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 1,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=reset-done&mode=play"
         }
@@ -903,7 +903,7 @@
             "890",
             "985"
           ],
-          "version": "聊聊站 v30",
+          "version": "聊聊站 v38",
           "scenariosCount": 60,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&mode=play"
         }
@@ -925,7 +925,7 @@
             "890",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 13,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&mode=play"
         },
@@ -942,7 +942,7 @@
             "847",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 5,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-bookings&mode=play"
         },
@@ -954,7 +954,7 @@
             "890",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 10,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&mode=play"
         },
@@ -966,7 +966,7 @@
             "890",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 12,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&mode=play"
         }
@@ -985,7 +985,7 @@
             "890",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 9,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&mode=play"
         },
@@ -997,7 +997,7 @@
             "890",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 7,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&mode=play"
         },
@@ -1009,7 +1009,7 @@
             "890",
             "985"
           ],
-          "version": "導師站 v106",
+          "version": "導師站 v113",
           "scenariosCount": 8,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&mode=play"
         }
@@ -1026,8 +1026,8 @@
             "890",
             "985"
           ],
-          "version": "導師站 v106",
-          "scenariosCount": 14,
+          "version": "導師站 v113",
+          "scenariosCount": 16,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&mode=play"
         }
       ]
@@ -1094,15 +1094,15 @@
         "984",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "首頁 v24",
+      "date": "2026-12-31",
+      "version": "首頁 v30",
       "node": "218:35328",
       "scenarios": [
         {
           "key": "default",
           "label": "訪客 · 完整首頁",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=default&mode=play"
         },
@@ -1110,7 +1110,7 @@
           "key": "steps",
           "label": "一對一會談 · 預約三步驟",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/#booking-intro-title",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=steps&mode=play"
         },
@@ -1118,7 +1118,7 @@
           "key": "methods",
           "label": "交流方式",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/#exchange-methods",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=methods&mode=play"
         },
@@ -1126,7 +1126,7 @@
           "key": "cta",
           "label": "訪客 · 加入入口",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/#join-roles",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=cta&mode=play"
         },
@@ -1134,7 +1134,7 @@
           "key": "mentee-cta",
           "label": "學員 · 加入入口",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/?role=mentee#join-roles",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=mentee-cta&mode=play"
         },
@@ -1142,7 +1142,7 @@
           "key": "mentor-cta",
           "label": "導師 · 加入入口",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/?role=mentor#join-roles",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=mentor-cta&mode=play"
         },
@@ -1150,7 +1150,7 @@
           "key": "quotes",
           "label": "學員回饋輪播",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/#hd-voices-title",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=quotes&mode=play"
         },
@@ -1158,7 +1158,7 @@
           "key": "activities",
           "label": "社群活動 · 籌備中",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/#activities",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=home&scenario=activities&mode=play"
         }
@@ -1183,7 +1183,8 @@
         "home-booking",
         "input",
         "level-badge",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "首屏捷徑帶關鍵字進導師池；照片直達該導師公開頁。活動未開放前只顯示籌備提示。姓名、圖片與引言為版型示例。",
       "frontendCode": "src/app/(landing)/page.tsx",
@@ -1206,14 +1207,14 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "node": "165:17232",
       "scenarios": [
         {
           "key": "default",
           "label": "歷史紀錄",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&scenario=default&mode=play"
         },
@@ -1240,6 +1241,22 @@
           "sourceVersion": "Hub 互動情境",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&scenario=failure&mode=play"
+        },
+        {
+          "key": "edit-feedback",
+          "label": "編輯已送出的回饋",
+          "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=history&scenario=edit-feedback&mode=play&ticket=731",
+          "sourceVersion": "Hub 互動情境",
+          "destination": null,
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&scenario=edit-feedback&mode=play&ticket=731"
+        },
+        {
+          "key": "unlisted-feedback",
+          "label": "評價未公開 · 查看與編輯",
+          "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=history&scenario=unlisted-feedback&mode=play&ticket=731",
+          "sourceVersion": "Hub 互動情境",
+          "destination": null,
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=history&scenario=unlisted-feedback&mode=play&ticket=731"
         }
       ],
       "components": [
@@ -1265,7 +1282,8 @@
         "rating-privacy",
         "booking-tabs",
         "avatar",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "以你的交付設計為主。沿用 #730 v4。可填寫、送出及查看回饋。情境切換會重設這一段示範資料。",
       "frontendCode": "src/app/reservation/mentee/page.tsx",
@@ -1448,7 +1466,7 @@
           "key": "owner-edit",
           "label": "D-5 · 編輯導師資料",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-form&scenario=owner-edit&mode=play"
         }
@@ -1487,7 +1505,8 @@
         "mentor-expertise",
         "home-footer",
         "onboarding-exit",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "第 2 步「基本資料」在上傳前顯示「預覽頭像不能代替本人照片」。未上傳時提示「請上傳本人照片」。第 3 步的服務與專業能力各選 1 至 10 項，漏選時各自提示。",
       "frontendCode": "src/app/profile/[pageUserId]/edit/page.tsx",
@@ -1537,7 +1556,7 @@
           "key": "personal-profile",
           "label": "返回個人頁",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-filled&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "mentor-calendar",
             "scenario": "owner"
@@ -1548,7 +1567,7 @@
           "key": "booking-settings",
           "label": "設定預約時段",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "mentor-plans",
             "scenario": "plan-schedule"
@@ -1569,7 +1588,8 @@
         "identity-switch",
         "completion-actions",
         "mentor-bio",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "D-2 導師完成小卡可翻面，並提供設定時段和前往導師頁。觸控滑動時小卡維持 −1.5° 傾斜，點按可翻面。桌機滑鼠移入時轉正，移開後恢復傾斜。",
       "frontendCode": "src/app/profile/card/page.tsx",
@@ -1595,22 +1615,22 @@
         "984",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "三站共用 · v106",
+      "date": "2026-12-30",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "登入後 · 導師池",
-          "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/mentors/?role=mentee",
-          "sourceVersion": "三站共用 · v106",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&scenario=default&mode=play"
         },
         {
           "key": "guest",
           "label": "訪客 · 導師池",
-          "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/mentors/?role=guest",
-          "sourceVersion": "三站共用 · v106",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=auth-guest&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&scenario=guest&mode=play"
         },
@@ -1626,7 +1646,7 @@
           "key": "empty",
           "label": "沒有搜尋結果",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&scenario=empty&mode=play"
         },
@@ -1649,8 +1669,8 @@
         {
           "key": "mentor-search",
           "label": "G-1 · 導師搜尋與等級標章",
-          "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/mentors/?role=mentee",
-          "sourceVersion": "三站共用 · v106",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&scenario=mentor-search&mode=play"
         },
@@ -1658,7 +1678,7 @@
           "key": "mentor-search-filters",
           "label": "G-1 · 技能與主題篩選",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search-filters&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&scenario=mentor-search-filters&mode=play"
         },
@@ -1666,7 +1686,7 @@
           "key": "mentor-search-empty",
           "label": "G-1 · 無符合結果",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&scenario=mentor-search-empty&mode=play"
         },
@@ -1709,9 +1729,9 @@
         "pool-applied",
         "inbox-entry"
       ],
-      "note": "沿用三站相同的 MentorSearch、條件篩選、導師卡及搜尋結果。",
+      "note": "技能、主題、產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。等級功能上線前不顯示等級。",
       "sourceKind": "design",
-      "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/mentors/?role=mentee",
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentor-search&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-search&mode=play"
     },
     {
@@ -1727,14 +1747,14 @@
         "984",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "首頁 v24",
+      "date": "2026-12-31",
+      "version": "首頁 v30",
       "scenarios": [
         {
           "key": "default",
           "label": "完整頁面",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/about/",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=about&scenario=default&mode=play"
         },
@@ -1742,7 +1762,7 @@
           "key": "member-mentee",
           "label": "已登入 · Mentee",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/about/?role=mentee",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=about&scenario=member-mentee&mode=play"
         },
@@ -1750,7 +1770,7 @@
           "key": "member-mentor",
           "label": "已登入 · Mentor",
           "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/about/?role=mentor",
-          "sourceVersion": "首頁 v24",
+          "sourceVersion": "首頁 v30",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=about&scenario=member-mentor&mode=play"
         }
@@ -1768,7 +1788,8 @@
         "about-services",
         "home-footer",
         "about-navigation",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "認識社群，保留目前的使用身分。",
       "sourceKind": "design",
@@ -1786,13 +1807,13 @@
         "1010"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "登入表單",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=login&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=signin&scenario=default&mode=play"
         },
@@ -1831,13 +1852,13 @@
         "1010"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "註冊帳號",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=signup&track=dual&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=signup&scenario=default&mode=play"
         },
@@ -1845,7 +1866,7 @@
           "key": "choose",
           "label": "選擇起始身分",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=choose&track=dual&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=signup&scenario=choose&mode=play"
         }
@@ -1957,13 +1978,13 @@
         "836"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "驗證信已送出",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=verify&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=verify&scenario=default&mode=play"
         }
@@ -1991,13 +2012,13 @@
         "836"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "驗證成功",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=verified&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=verified&scenario=default&mode=play"
         },
@@ -2032,13 +2053,13 @@
         "1010"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "輸入信箱",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=forgot&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=forgot&scenario=default&mode=play"
         }
@@ -2064,13 +2085,13 @@
       "icon": "send",
       "tickets": [],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "寄送成功",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=forgot-sent&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=forgot-sent&scenario=default&mode=play"
         }
@@ -2097,13 +2118,13 @@
         "1010"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "重設密碼",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=reset&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=reset&scenario=default&mode=play"
         }
@@ -2129,13 +2150,13 @@
       "icon": "check",
       "tickets": [],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "完成",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/?view=reset-done&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=reset-done&scenario=default&mode=play"
         }
@@ -2175,14 +2196,14 @@
         "986",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "導師站 v106",
+      "date": "2026-12-29",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "簡介與收藏",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans&mode=play&person=zahra",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=default&mode=play"
         },
@@ -2238,7 +2259,7 @@
           "key": "public",
           "label": "學員看導師 · 等級公開／時數隱藏",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans&mode=play&person=zahra",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=public&mode=play"
         },
@@ -2246,47 +2267,47 @@
           "key": "public-mentor",
           "label": "導師身分瀏覽",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-mentor&mode=play&person=zahra",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=public-mentor&mode=play"
         },
         {
           "key": "public-no-plans",
           "label": "尚未開放預約",
-          "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=public-profile&scenario=public-no-plans&mode=play",
-          "sourceVersion": "Hub 互動情境",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-no-plans&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=public-no-plans&mode=play"
         },
         {
           "key": "public-unavailable",
           "label": "方案皆未上架",
-          "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=public-profile&scenario=public-unavailable&mode=play",
-          "sourceVersion": "Hub 互動情境",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-unavailable&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=public-unavailable&mode=play"
         },
         {
           "key": "booking-paid",
           "label": "收費方案與問卷",
-          "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=public-profile&scenario=booking-paid&mode=play",
-          "sourceVersion": "Hub 互動情境",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-paid&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=booking-paid&mode=play"
         },
         {
           "key": "booking-free",
           "label": "免費方案與問卷",
-          "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=public-profile&scenario=booking-free&mode=play",
-          "sourceVersion": "Hub 互動情境",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-free&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=booking-free&mode=play"
         },
         {
           "key": "booking-no-questions",
           "label": "無事前問卷",
-          "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=public-profile&scenario=booking-no-questions&mode=play",
-          "sourceVersion": "Hub 互動情境",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-no-questions&mode=play",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&scenario=booking-no-questions&mode=play"
         }
@@ -2327,9 +2348,10 @@
         "profile-identity",
         "booking-calendar",
         "booking-slots",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
-      "note": "依瀏覽身分顯示導師簡介、評價、方案及可用操作。收藏、登入攔截和預約狀態可切換預覽。",
+      "note": "問卷只提供文字題與單選題，可在文字題貼上網址。沒有上架方案時仍可瀏覽導師介紹，顯示「此導師目前尚未開放預約」。",
       "sourceKind": "design",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans&mode=play&person=zahra",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=public-profile&mode=play"
@@ -2353,13 +2375,13 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "owner",
           "label": "導師查看",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-filled&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-calendar&scenario=owner&mode=play"
         },
@@ -2367,7 +2389,7 @@
           "key": "schedule",
           "label": "設定預約時段",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "mentor-plans",
             "scenario": "plan-schedule"
@@ -2389,7 +2411,7 @@
           "key": "owner-return",
           "label": "D-4 · 從導師編輯返回",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-filled&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-calendar&scenario=owner-return&mode=play"
         },
@@ -2397,7 +2419,7 @@
           "key": "owner-empty",
           "label": "本人頁 · 無方案／無評價",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-calendar&scenario=owner-empty&mode=play"
         },
@@ -2405,7 +2427,7 @@
           "key": "owner-reviews",
           "label": "本人頁 · 評價",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-reviews&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-calendar&scenario=owner-reviews&mode=play"
         },
@@ -2413,7 +2435,7 @@
           "key": "owner-reviews-expanded",
           "label": "本人頁 · 展開長評價",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-reviews-expanded&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-calendar&scenario=owner-reviews-expanded&mode=play"
         }
@@ -2441,7 +2463,8 @@
         "identity-switch",
         "profile-intro",
         "profile-identity",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "導師可檢視本人資料、方案與評價。設定可預約時段會開啟「方案時段」。",
       "sourceKind": "design",
@@ -2467,14 +2490,14 @@
         "997",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "導師站 v106",
+      "date": "2026-12-29",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "已完成資料",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-profile&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-profile&scenario=default&mode=play"
         },
@@ -2482,7 +2505,7 @@
           "key": "empty",
           "label": "尚未補齊選填資料",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-profile-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-profile&scenario=empty&mode=play"
         }
@@ -2505,9 +2528,10 @@
         "identity-switch",
         "profile-intro",
         "profile-identity",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
-      "note": "關注職位與交流偏好取自同一位學員，職位、技能與主題各自獨立",
+      "note": "個人頁彙整各職位的技能與主題。清空職位並儲存後顯示「尚未選擇職位」。",
       "sourceKind": "design",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-profile&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-profile&mode=play"
@@ -2530,14 +2554,14 @@
         "997",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "導師站 v106",
+      "date": "2026-12-29",
+      "version": "導師站 v113",
       "scenarios": [
         {
           "key": "default",
           "label": "已有資料",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-edit&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-edit&scenario=default&mode=play"
         },
@@ -2553,7 +2577,7 @@
           "key": "avatar",
           "label": "編輯學員頭像",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-avatar&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-edit&scenario=avatar&mode=play"
         }
@@ -2584,9 +2608,10 @@
         "identity-switch",
         "input",
         "textarea",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
-      "note": "編輯三份學員清單，刪除職位會保留已選技能與主題",
+      "note": "編輯時地區和工作年資必填，漏填會在各欄下提示。職位可選 0–10 個，每個職位各選 1–10 項技能與主題。儲存時一併移除已刪職位的選擇。",
       "sourceKind": "design",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-edit&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-edit&mode=play"
@@ -2718,7 +2743,8 @@
         "mentee-card-identity",
         "mentee-card-meta",
         "mentee-card-back",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "卡高 490px。自介最多兩行，僅摘要一列技能，顯示不下的技能合併為 +N。未填的欄位不留空列，完整資料可由「編輯資料」查看。觸控滑動時小卡維持 −1.5° 傾斜，點按可翻面。桌機滑鼠移入時轉正，移開後恢復傾斜。",
       "sourceKind": "design",
@@ -2763,7 +2789,7 @@
           "key": "history",
           "label": "歷史紀錄",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-reservations&scenario=history&mode=play"
         },
@@ -2771,7 +2797,7 @@
           "key": "empty",
           "label": "尚無預約",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-reservations&scenario=empty&mode=play"
         }
@@ -2792,7 +2818,8 @@
         "identity-trigger",
         "identity-switch",
         "booking-tabs",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "學員預約清單含即將到來、等待回覆、歷史紀錄與空清單，使用 Hub 示範資料。",
       "chatRole": "mentee",
@@ -2846,7 +2873,8 @@
         "identity-trigger",
         "identity-switch",
         "button",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "隱私權政策保留前端內容，可切換訪客、學員和導師身分。",
       "sourceUrl": "https://github.com/Xchange-Taiwan/X-Talent-Frontend/blob/c6c3660ae6c89263b15135e36060f43f162c01db/src/app/(landing)/privacy/page.tsx",
@@ -2898,7 +2926,8 @@
         "identity-trigger",
         "identity-switch",
         "button",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "服務條款保留前端內容，可切換訪客、學員和導師身分。",
       "sourceUrl": "https://github.com/Xchange-Taiwan/X-Talent-Frontend/blob/c6c3660ae6c89263b15135e36060f43f162c01db/src/app/(landing)/terms/page.tsx",
@@ -3002,7 +3031,8 @@
         "identity-trigger",
         "identity-switch",
         "button",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "預覽收藏清單、取消收藏與空清單。收藏操作與導師名錄、公開頁連動。",
       "sourceUrl": "https://x-talent-design-hub.x-talent.workers.dev/?screen=favorites&scenario=default&mode=play",
@@ -3012,7 +3042,7 @@
       "id": "chat",
       "name": "站內聊聊",
       "group": "訊息與聯絡",
-      "description": "站內聊聊 v26 · 60 個完整互動情境",
+      "description": "站內聊聊 v38 · 60 個完整互動情境",
       "module": "chat",
       "tickets": [
         "654",
@@ -3029,14 +3059,14 @@
         "890",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "聊聊站 v30",
+      "date": "2026-12-31",
+      "version": "聊聊站 v38",
       "scenarios": [
         {
           "key": "list",
           "label": "雙欄／未選取對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/?scene=list",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=list&mode=play"
         },
@@ -3052,7 +3082,7 @@
           "key": "profile-v2",
           "label": "導師公開頁 · 聯絡導師",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans&mode=play&person=zahra",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "public-profile",
             "scenario": "default"
@@ -3154,7 +3184,7 @@
           "key": "deleted-mentor",
           "label": "導師帳號已刪除",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=deleted-mentor",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=deleted-mentor&mode=play"
         },
@@ -3162,7 +3192,7 @@
           "key": "deleted-mentee",
           "label": "學員帳號已刪除",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=deleted-mentee",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=deleted-mentee&mode=play"
         },
@@ -3170,7 +3200,7 @@
           "key": "conversation",
           "label": "雙向對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=conversation",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=conversation&mode=play"
         },
@@ -3178,7 +3208,7 @@
           "key": "sending",
           "label": "傳送中",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=sending",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=sending&mode=play"
         },
@@ -3186,7 +3216,7 @@
           "key": "attachment-limit",
           "label": "10 個附件預覽",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachment-limit",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachment-limit&mode=play"
         },
@@ -3194,7 +3224,7 @@
           "key": "attachments-1",
           "label": "已送出 · 1 個附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments-1",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments-1&mode=play"
         },
@@ -3202,7 +3232,7 @@
           "key": "attachments-3",
           "label": "已送出 · 3 個附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments-3",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments-3&mode=play"
         },
@@ -3210,7 +3240,7 @@
           "key": "attachments-10",
           "label": "已送出 · 10 個附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments-10",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments-10&mode=play"
         },
@@ -3218,7 +3248,7 @@
           "key": "attachments",
           "label": "圖片與文件附件",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachments",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachments&mode=play"
         },
@@ -3226,7 +3256,7 @@
           "key": "failure",
           "label": "文字傳送失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=failure&mode=play"
         },
@@ -3234,7 +3264,7 @@
           "key": "attachment-failure",
           "label": "附件上傳失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=attachment-failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=attachment-failure&mode=play"
         },
@@ -3242,7 +3272,7 @@
           "key": "drafts",
           "label": "文字與附件草稿",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=drafts",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=drafts&mode=play"
         },
@@ -3250,7 +3280,7 @@
           "key": "history-loading",
           "label": "向上載入歷史訊息",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=history-loading",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=history-loading&mode=play"
         },
@@ -3258,7 +3288,7 @@
           "key": "previews",
           "label": "預覽類型／跨年時間",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=previews",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=previews&mode=play"
         },
@@ -3266,7 +3296,7 @@
           "key": "empty",
           "label": "沒有對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=empty",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=empty&mode=play"
         },
@@ -3274,7 +3304,7 @@
           "key": "list-failure",
           "label": "列表載入失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=list-failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=list-failure&mode=play"
         },
@@ -3282,7 +3312,7 @@
           "key": "invalid-link",
           "label": "無效對話連結",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=invalid-link",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=invalid-link&mode=play"
         },
@@ -3290,7 +3320,7 @@
           "key": "forbidden-link",
           "label": "無權限對話連結",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=forbidden-link",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=forbidden-link&mode=play"
         },
@@ -3298,7 +3328,7 @@
           "key": "unread",
           "label": "未讀篩選",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=unread",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=unread&mode=play"
         },
@@ -3306,7 +3336,7 @@
           "key": "empty-unread",
           "label": "沒有未讀訊息",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=empty-unread",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=empty-unread&mode=play"
         },
@@ -3314,7 +3344,7 @@
           "key": "unread-99",
           "label": "99+ 未讀對話",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=unread-99",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=unread-99&mode=play"
         },
@@ -3322,7 +3352,7 @@
           "key": "search",
           "label": "搜尋姓名",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search&mode=play"
         },
@@ -3330,7 +3360,7 @@
           "key": "search-content",
           "label": "搜尋訊息內容",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search-content",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search-content&mode=play"
         },
@@ -3338,7 +3368,7 @@
           "key": "search-file",
           "label": "搜尋附件檔名／最早命中",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search-file",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search-file&mode=play"
         },
@@ -3346,7 +3376,7 @@
           "key": "search-short",
           "label": "搜尋不足 2 個字元",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=search-short",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=search-short&mode=play"
         },
@@ -3354,7 +3384,7 @@
           "key": "new",
           "label": "首次對話建議",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=new",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=new&mode=play"
         },
@@ -3362,7 +3392,7 @@
           "key": "first-failure",
           "label": "首次傳送失敗",
           "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/preview.html?scene=first-failure",
-          "sourceVersion": "聊聊站 v30",
+          "sourceVersion": "聊聊站 v38",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=chat&scenario=first-failure&mode=play"
         },
@@ -3378,7 +3408,7 @@
           "key": "booking-mentor",
           "label": "Mentor · 即將到來",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "mentor-bookings",
             "scenario": "bookings-upcoming"
@@ -3389,7 +3419,7 @@
           "key": "booking-mentor-pending",
           "label": "Mentor · 待您回覆",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-pending&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "mentor-bookings",
             "scenario": "bookings-pending"
@@ -3400,7 +3430,7 @@
           "key": "booking-mentor-history",
           "label": "Mentor · 歷史紀錄",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-history&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "mentor-bookings",
             "scenario": "bookings-history"
@@ -3433,7 +3463,7 @@
           "key": "booking-mentee-history",
           "label": "Mentee · 歷史紀錄",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": {
             "screen": "mentee-reservations",
             "scenario": "history"
@@ -3579,7 +3609,8 @@
         "chat-booking-result",
         "booking-tabs",
         "avatar",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "切換身分或開啟清單都不會標為已讀。只有開啟對話才會清除該筆未讀，另一個身分不受影響。一般預約和導師公開頁使用目前的產品畫面。過渡版、首次聯絡、權限限制及錯誤處理保留聊聊專用示範。",
       "sourceUrl": "https://xtalent-chat-654.bonny80.chatgpt.site/?scene=list",
@@ -3601,14 +3632,14 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "sourceKind": "design",
       "scenarios": [
         {
           "key": "growth-l2",
           "label": "L2 · 成長總覽",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-l2&mode=play"
         },
@@ -3616,7 +3647,7 @@
           "key": "growth-intro",
           "label": "首次進入 · 等級制度介紹",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-intro&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-intro&mode=play"
         },
@@ -3624,7 +3655,7 @@
           "key": "growth-empty",
           "label": "L1 · 尚無會談",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-empty&mode=play"
         },
@@ -3632,7 +3663,7 @@
           "key": "growth-l1",
           "label": "L1 · 成長中",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l1&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-l1&mode=play"
         },
@@ -3640,7 +3671,7 @@
           "key": "growth-l3",
           "label": "L3 · 成長總覽",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l3&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-l3&mode=play"
         },
@@ -3648,7 +3679,7 @@
           "key": "growth-l4",
           "label": "L4 · 成長總覽",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l4&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-l4&mode=play"
         },
@@ -3656,7 +3687,7 @@
           "key": "growth-l5",
           "label": "L5 · 最高等級",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l5&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-l5&mode=play"
         },
@@ -3664,7 +3695,7 @@
           "key": "growth-loading",
           "label": "載入中",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-loading&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-loading&mode=play"
         },
@@ -3672,7 +3703,7 @@
           "key": "growth-error",
           "label": "載入失敗",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-error&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-error&mode=play"
         },
@@ -3680,7 +3711,7 @@
           "key": "growth-updating",
           "label": "完成會談 · 時數更新中",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-updating&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-updating&mode=play"
         },
@@ -3688,7 +3719,7 @@
           "key": "growth-refund",
           "label": "時數扣回 · 保留已取得等級",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-refund&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-refund&mode=play"
         },
@@ -3696,7 +3727,7 @@
           "key": "growth-boundary",
           "label": "邊界 · 49.99 小時仍為 L1",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-boundary&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-boundary&mode=play"
         },
@@ -3704,7 +3735,7 @@
           "key": "growth-promoted",
           "label": "邊界 · 50 小時升為 L2",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-promoted&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-growth&scenario=growth-promoted&mode=play"
         }
@@ -3728,7 +3759,8 @@
         "mentor-header",
         "identity-trigger",
         "identity-switch",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "成長總覽",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2&mode=play",
@@ -3751,14 +3783,14 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "sourceKind": "design",
       "scenarios": [
         {
           "key": "bookings-upcoming",
           "label": "即將到來",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-bookings&scenario=bookings-upcoming&mode=play"
         },
@@ -3766,7 +3798,7 @@
           "key": "bookings-pending",
           "label": "待您回覆",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-pending&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-bookings&scenario=bookings-pending&mode=play"
         },
@@ -3774,7 +3806,7 @@
           "key": "bookings-history",
           "label": "歷史紀錄",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-history&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-bookings&scenario=bookings-history&mode=play"
         },
@@ -3782,7 +3814,7 @@
           "key": "bookings-empty",
           "label": "預約管理 · 空清單",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-bookings&scenario=bookings-empty&mode=play"
         },
@@ -3790,7 +3822,7 @@
           "key": "bookings-auto-cancelled",
           "label": "免費預約 · 系統自動取消",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-auto-cancelled&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-bookings&scenario=bookings-auto-cancelled&mode=play"
         }
@@ -3817,7 +3849,8 @@
         "identity-switch",
         "avatar",
         "booking-person",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "預約管理",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming&mode=play",
@@ -3834,15 +3867,15 @@
         "890",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "導師站 v106",
+      "date": "2026-12-29",
+      "version": "導師站 v113",
       "sourceKind": "design",
       "scenarios": [
         {
           "key": "plans-filled",
           "label": "方案列表 · 有方案",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-filled&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plans-filled&mode=play"
         },
@@ -3850,7 +3883,7 @@
           "key": "plans-empty",
           "label": "方案列表 · 空白",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plans-empty&mode=play"
         },
@@ -3858,7 +3891,7 @@
           "key": "plan-new",
           "label": "新增方案 · 免費",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-new&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plan-new&mode=play"
         },
@@ -3866,7 +3899,7 @@
           "key": "plan-paid",
           "label": "新增方案 · 收費／問卷",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plan-paid&mode=play"
         },
@@ -3874,7 +3907,7 @@
           "key": "plan-paid-no-bank",
           "label": "收費上架 · 未設定收款帳戶",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid-no-bank&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plan-paid-no-bank&mode=play"
         },
@@ -3882,23 +3915,15 @@
           "key": "plan-edit",
           "label": "原地編輯方案",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-edit&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plan-edit&mode=play"
-        },
-        {
-          "key": "plan-custom",
-          "label": "指定開放時段 · 後續版本設計預覽",
-          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-custom&mode=play",
-          "sourceVersion": "導師站 v106",
-          "destination": null,
-          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plan-custom&mode=play"
         },
         {
           "key": "plans-migrated",
           "label": "原有時段 · 一般預約",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-migrated&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plans-migrated&mode=play"
         },
@@ -3906,7 +3931,7 @@
           "key": "plan-schedule",
           "label": "設定可預約時段",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&scenario=plan-schedule&mode=play"
         },
@@ -3940,9 +3965,10 @@
         "mentor-header",
         "identity-trigger",
         "identity-switch",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
-      "note": "方案時段",
+      "note": "套用可預約時段。免費方案至少提前 48 小時，收費方案可另設提前時間。每週上限依台灣時間週一到週日的會談日期計算。一般預約依時長分列。",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-filled&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-plans&mode=play"
     },
@@ -3958,14 +3984,14 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "sourceKind": "design",
       "scenarios": [
         {
           "key": "income",
           "label": "F-3 · 收入總覽",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income&mode=play"
         },
@@ -3973,7 +3999,7 @@
           "key": "income-above-ceiling",
           "label": "F-3 · 累積 NT$6,240／進度滿格",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-above-ceiling&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-above-ceiling&mode=play"
         },
@@ -3981,7 +4007,7 @@
           "key": "income-below-threshold",
           "label": "F-3 · 尚未達提領門檻",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-below-threshold&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-below-threshold&mode=play"
         },
@@ -3989,7 +4015,7 @@
           "key": "income-empty",
           "label": "F-3 · 尚無收入",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-empty&mode=play"
         },
@@ -3997,7 +4023,7 @@
           "key": "income-transactions",
           "label": "F-3 · 交易紀錄",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-transactions&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-transactions&mode=play"
         },
@@ -4005,7 +4031,7 @@
           "key": "income-transactions-empty",
           "label": "F-3 · 交易紀錄空狀態",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-transactions-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-transactions-empty&mode=play"
         },
@@ -4013,7 +4039,7 @@
           "key": "income-payouts",
           "label": "F-3 · 提領紀錄",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-payouts&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-payouts&mode=play"
         },
@@ -4021,7 +4047,7 @@
           "key": "income-payouts-empty",
           "label": "F-3 · 提領紀錄空狀態",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-payouts-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-payouts-empty&mode=play"
         },
@@ -4029,7 +4055,7 @@
           "key": "income-settings",
           "label": "F-3 · 收款設定／已驗證",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-settings&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-settings&mode=play"
         },
@@ -4037,7 +4063,7 @@
           "key": "income-settings-missing",
           "label": "F-3 · 尚未設定帳戶",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-settings-missing&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-settings-missing&mode=play"
         },
@@ -4045,7 +4071,7 @@
           "key": "income-settings-reviewing",
           "label": "F-3 · 帳戶審核中",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-settings-reviewing&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-settings-reviewing&mode=play"
         },
@@ -4053,7 +4079,7 @@
           "key": "income-settings-rejected",
           "label": "F-3 · 審核退件",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-settings-rejected&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentor-income&scenario=income-settings-rejected&mode=play"
         }
@@ -4087,7 +4113,8 @@
         "mentor-header",
         "identity-trigger",
         "identity-switch",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "收入統計",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income&mode=play",
@@ -4106,14 +4133,14 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "sourceKind": "design",
       "scenarios": [
         {
           "key": "checkout",
           "label": "G-4 · 付款／15 分鐘保留",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=checkout&mode=play"
         },
@@ -4121,7 +4148,7 @@
           "key": "checkout-failed",
           "label": "G-4 · 付款失敗／時段釋放",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout-failed&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=checkout-failed&mode=play"
         },
@@ -4129,7 +4156,7 @@
           "key": "checkout-closed",
           "label": "G-4 · 取消付款／時段釋放",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout-closed&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=checkout-closed&mode=play"
         },
@@ -4137,7 +4164,7 @@
           "key": "checkout-expired",
           "label": "G-4 · 保留逾時／重選時段",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout-expired&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=checkout-expired&mode=play"
         },
@@ -4145,7 +4172,7 @@
           "key": "checkout-refunded",
           "label": "G-4 · 逾時扣款／全額退刷",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout-refunded&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=checkout-refunded&mode=play"
         },
@@ -4153,7 +4180,7 @@
           "key": "payment-processing",
           "label": "G-5 · 處理中／通知尚未送達",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=payment-processing&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=payment-processing&mode=play"
         },
@@ -4161,7 +4188,7 @@
           "key": "payment-return",
           "label": "G-5 · 自動查詢 → 預約成功",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=payment-return&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=payment-return&mode=play"
         },
@@ -4169,7 +4196,7 @@
           "key": "booking-success",
           "label": "G-5 · 收費預約成功",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-success&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=booking-success&mode=play"
         },
@@ -4177,7 +4204,7 @@
           "key": "booking-waiting",
           "label": "G-5 · 免費等待導師回覆",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-waiting&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=booking-payment&scenario=booking-waiting&mode=play"
         }
@@ -4203,7 +4230,8 @@
         "identity-trigger",
         "identity-switch",
         "input",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "方案付款與預約結果",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout&mode=play",
@@ -4221,14 +4249,14 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "sourceKind": "design",
       "scenarios": [
         {
           "key": "support",
           "label": "C-2 · 選擇支持金額",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&scenario=support&mode=play"
         },
@@ -4236,7 +4264,7 @@
           "key": "support-guest",
           "label": "C-2 · 訪客支持／不需登入",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-guest&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&scenario=support-guest&mode=play"
         },
@@ -4244,7 +4272,7 @@
           "key": "support-checkout",
           "label": "C-3 · 確認支持付款",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-checkout&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&scenario=support-checkout&mode=play"
         },
@@ -4252,7 +4280,7 @@
           "key": "support-failed",
           "label": "C-3 · 付款失敗／保留內容",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-failed&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&scenario=support-failed&mode=play"
         },
@@ -4260,7 +4288,7 @@
           "key": "support-cancelled",
           "label": "C-3 · 外部取消／保留內容",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-cancelled&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&scenario=support-cancelled&mode=play"
         },
@@ -4268,7 +4296,7 @@
           "key": "support-timeout",
           "label": "C-3 · 外部付款逾時／保留內容",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-timeout&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&scenario=support-timeout&mode=play"
         },
@@ -4276,7 +4304,7 @@
           "key": "support-success",
           "label": "C-3 · 支持完成",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-success&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=team-support&scenario=support-success&mode=play"
         }
@@ -4303,7 +4331,8 @@
         "identity-trigger",
         "identity-switch",
         "input",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "支持開發團隊",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support&mode=play",
@@ -4321,14 +4350,14 @@
         "985"
       ],
       "date": "2026-12-17",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "sourceKind": "design",
       "scenarios": [
         {
           "key": "mentee-history",
           "label": "H-1 · 歷史紀錄／同職能推薦",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=mentee-history&mode=play"
         },
@@ -4336,7 +4365,7 @@
           "key": "mentee-empty",
           "label": "H-1 · 尚無預約",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-empty&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=mentee-empty&mode=play"
         },
@@ -4344,7 +4373,7 @@
           "key": "mentee-auto-cancelled",
           "label": "H-1 · 系統自動取消／不可評價",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-auto-cancelled&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=mentee-auto-cancelled&mode=play"
         },
@@ -4352,7 +4381,7 @@
           "key": "tip-feedback",
           "label": "H-2 · 免費場次回饋與贊助",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-feedback&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=tip-feedback&mode=play"
         },
@@ -4360,7 +4389,7 @@
           "key": "tip-feedback-paid",
           "label": "H-2 · 收費場次回饋",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-feedback-paid&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=tip-feedback-paid&mode=play"
         },
@@ -4368,7 +4397,7 @@
           "key": "tip-checkout",
           "label": "H-3 · 確認贊助付款",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-checkout&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=tip-checkout&mode=play"
         },
@@ -4376,7 +4405,7 @@
           "key": "tip-failed",
           "label": "H-3 · 付款失敗／僅當下重試",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-failed&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=tip-failed&mode=play"
         },
@@ -4384,7 +4413,7 @@
           "key": "tip-success",
           "label": "H-1 · 已評價／已贊助",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-success&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=feedback-tip&scenario=tip-success&mode=play"
         }
@@ -4427,7 +4456,8 @@
         "feedback-header",
         "feedback-attendance",
         "avatar",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "note": "回饋贊助與同職能推薦",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history&mode=play",
@@ -4442,16 +4472,16 @@
         "890",
         "985"
       ],
-      "date": "2026-12-17",
-      "version": "導師站 v106",
+      "date": "2026-12-28",
+      "version": "導師站 v113",
       "sourceKind": "design",
-      "note": "學員首次切換為導師時先說明完成必填資料後即為 L1 並公開於搜尋，關閉提醒可稍後建立。聊聊按鈕只顯示目前身分的未讀對話數，超過 99 顯示 99+。通知鈴鐺不顯示這個數字。另一個身分有未讀聊聊時，只在頭像和身分切換鈕旁顯示紅點。切換身分或開啟清單都不會標為已讀。只有開啟對話才會清除該筆未讀，另一個身分不受影響。",
+      "note": "導師有 3 則未讀通知，學員有 2 則，將導師通知全部標為已讀後，從頭像切換為學員，鈴鐺仍顯示 2，切回導師後不顯示數字\n導師資料尚未完成時顯示「補齊必填資料後即成為導師，並公開在導師搜尋」。關閉後若仍未完成，重整或登入時再次提醒。學員可略過，之後從選單編輯學員資料。。聊聊按鈕只顯示目前身分的未讀對話數，超過 99 顯示 99+。通知鈴鐺不顯示這個數字。另一個身分有未讀聊聊時，只在頭像和身分切換鈕旁顯示紅點。切換身分或開啟清單都不會標為已讀。只有開啟對話才會清除該筆未讀，另一個身分不受影響。",
       "scenarios": [
         {
           "key": "role-shared",
           "label": "雙身分 · 尋找導師",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-shared&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-shared&mode=play"
         },
@@ -4459,7 +4489,7 @@
           "key": "role-public",
           "label": "他人的導師頁",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-public&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-public&mode=play"
         },
@@ -4467,7 +4497,7 @@
           "key": "role-missing-mentor",
           "label": "只有學員身分",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-missing-mentor&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-missing-mentor&mode=play"
         },
@@ -4475,7 +4505,7 @@
           "key": "role-missing-mentee",
           "label": "只有導師身分",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-missing-mentee&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-missing-mentee&mode=play"
         },
@@ -4483,7 +4513,7 @@
           "key": "role-mentor-only",
           "label": "導師管理後台",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-mentor-only&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-mentor-only&mode=play"
         },
@@ -4491,23 +4521,39 @@
           "key": "role-mentee-only",
           "label": "我的預約",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-mentee-only&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-mentee-only&mode=play"
         },
         {
+          "key": "role-alerts-mentor",
+          "label": "站內通知 · 導師 3 則未讀",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-alerts-mentor&mode=play",
+          "sourceVersion": "站內通知 · #985",
+          "destination": null,
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&ticket=985&scenario=role-alerts-mentor&mode=play"
+        },
+        {
+          "key": "role-alerts-mentee",
+          "label": "站內通知 · 學員 2 則未讀",
+          "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-alerts-mentee&mode=play",
+          "sourceVersion": "站內通知 · #985",
+          "destination": null,
+          "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&ticket=985&scenario=role-alerts-mentee&mode=play"
+        },
+        {
           "key": "role-notice-mentor",
-          "label": "通知 · 導師待回覆",
+          "label": "外部通知連結 · 導師待回覆的預約",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-notice-mentor&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-notice-mentor&mode=play"
         },
         {
           "key": "role-notice-mentee",
-          "label": "通知 · 學員預約",
+          "label": "外部通知連結 · 學員即將到來的預約",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-notice-mentee&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-notice-mentee&mode=play"
         },
@@ -4515,7 +4561,7 @@
           "key": "role-both-unread",
           "label": "導師、學員都有未讀聊聊",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-both-unread&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-both-unread&mode=play"
         },
@@ -4523,7 +4569,7 @@
           "key": "role-mentee-unread",
           "label": "學員 · 導師信箱未讀",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-mentee-unread&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-mentee-unread&mode=play"
         },
@@ -4531,7 +4577,7 @@
           "key": "role-mentee-clear",
           "label": "學員 · 無未讀",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-mentee-clear&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-mentee-clear&mode=play"
         },
@@ -4539,7 +4585,7 @@
           "key": "role-mentor-unread",
           "label": "導師 · 學員信箱未讀",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-mentor-unread&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-mentor-unread&mode=play"
         },
@@ -4547,7 +4593,7 @@
           "key": "role-mentor-clear",
           "label": "導師 · 無未讀",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-mentor-clear&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-mentor-clear&mode=play"
         },
@@ -4555,7 +4601,7 @@
           "key": "role-own",
           "label": "雙身分 · 本人頁",
           "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-own&mode=play",
-          "sourceVersion": "導師站 v106",
+          "sourceVersion": "導師站 v113",
           "destination": null,
           "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&scenario=role-own&mode=play"
         }
@@ -4573,7 +4619,8 @@
         "level-badge",
         "mentor-card-tag",
         "button",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-shared&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&mode=play"
@@ -4638,7 +4685,8 @@
         "button",
         "home-footer",
         "growth-first-milestone",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/?scene=growth&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=mentee-growth&mode=play"
@@ -4692,7 +4740,8 @@
         "milestone-privacy",
         "input",
         "textarea",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/?scene=milestone&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=milestones&mode=play"
@@ -4761,7 +4810,8 @@
         "report-sharing",
         "report-public",
         "report-private",
-        "inbox-entry"
+        "inbox-entry",
+        "notification-bell"
       ],
       "sourceUrl": "https://xtalent-mentee-growth.bonny80.chatgpt.site/?scene=report-owner&mode=play",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=growth-report&mode=play"
@@ -4773,9 +4823,9 @@
       "name": "導師元件展示",
       "scene": "components",
       "ticket": "#742",
-      "version": "導師站 v106",
+      "version": "導師站 v113",
       "date": "2026-12-17",
-      "commit": "f7b83efbff666d8a0c5f7eee376a1e6f100b7cda",
+      "commit": "e82ce4fd59b5a3b8e10a6fec1fe99e0e344a355c",
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=components",
       "componentIds": [
         "button",
@@ -6082,7 +6132,7 @@
           "text": "當時的設計：縮小設定時段區塊，調整稍後再設定的顏色、間距與對齊。 現行入口為「前往導師頁」。"
         }
       ],
-      "mapping": "導師站 v106 · app/MentorWelcome.tsx、app/ActivationChecklist.tsx",
+      "mapping": "導師站 v113 · app/MentorWelcome.tsx、app/ActivationChecklist.tsx",
       "selector": ".member-next-button,.member-completion-next",
       "system": {
         "origin": "variant",
@@ -6322,7 +6372,7 @@
           "text": "導師評價與空白狀態的三裝置設計。"
         }
       ],
-      "mapping": "導師站 v106 · app/MentorReadView.tsx、app/ExpandableReview.tsx",
+      "mapping": "導師站 v113 · app/MentorReadView.tsx、app/ExpandableReview.tsx",
       "system": {
         "origin": "existing",
         "label": "有案例",
@@ -6831,7 +6881,7 @@
         {
           "ticket": "839",
           "date": "2026-11-23",
-          "text": "技能與主題可複選，產業單選。套用後顯示符合任一選取條件的導師。"
+          "text": "技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。"
         }
       ],
       "mapping": "三站共用導師名錄 · MentorSearch.tsx",
@@ -6922,21 +6972,82 @@
     {
       "id": "notification-bell",
       "name": "NotificationBell",
-      "label": "通知鈴鐺",
+      "label": "站內通知與未讀數",
       "kind": "既有前端元件",
       "code": "src/components/layout/Header/NotificationBell.tsx",
       "screens": [
-        "mentor-search"
+        "role-switch",
+        "public-profile",
+        "mentor-form",
+        "mentor-welcome",
+        "mentor-search",
+        "home",
+        "about",
+        "privacy",
+        "terms",
+        "history",
+        "mentor-calendar",
+        "mentee-profile",
+        "mentee-edit",
+        "mentee-card",
+        "mentee-reservations",
+        "favorites",
+        "chat",
+        "mentor-growth",
+        "mentor-bookings",
+        "mentor-plans",
+        "mentor-income",
+        "booking-payment",
+        "team-support",
+        "feedback-tip",
+        "mentee-growth",
+        "milestones",
+        "growth-report"
       ],
       "rules": [
-        "直接使用前端通知元件；本示範呈現空狀態。"
+        "鈴鐺只顯示目前身分的通知和未讀數，沒有未讀時隱藏數字",
+        "開啟清單不會標為已讀，點選一則通知後可查看對應的預約",
+        "「全部標為已讀」只影響目前身分，不會清除另一個身分的通知或聊聊未讀",
+        "要看另一個身分的通知，先點頭像切換身分，再開啟鈴鐺"
       ],
-      "changes": [],
-      "mapping": "已直接引用前端元件，Storybook 已有對應。",
+      "changes": [
+        {
+          "date": "2026-12-28",
+          "ticket": "985",
+          "text": "導師有 3 則未讀通知，學員有 2 則，將導師通知全部標為已讀後，從頭像切換為學員，鈴鐺仍顯示 2，切回導師後不顯示數字"
+        }
+      ],
+      "mapping": "#985 · NotificationBell，沿用 #890 頭像選單切換身分",
       "examples": {
-        "mentor-search": "default"
+        "public-profile": "public",
+        "role-switch": "role-alerts-mentor",
+        "mentor-form": "owner-edit",
+        "mentor-welcome": "welcome",
+        "mentor-search": "default",
+        "home": "mentee-cta",
+        "about": "member-mentee",
+        "privacy": "member-mentee",
+        "terms": "member-mentee",
+        "history": "default",
+        "mentor-calendar": "owner",
+        "mentee-profile": "default",
+        "mentee-edit": "default",
+        "mentee-card": "default",
+        "mentee-reservations": "default",
+        "favorites": "default",
+        "chat": "list",
+        "mentor-growth": "growth-l2",
+        "mentor-bookings": "bookings-upcoming",
+        "mentor-plans": "plans-filled",
+        "mentor-income": "income",
+        "booking-payment": "checkout",
+        "team-support": "support",
+        "feedback-tip": "mentee-history",
+        "mentee-growth": "growth",
+        "milestones": "growth",
+        "growth-report": "report-owner"
       },
-      "selector": "[aria-label=\"通知\"],[aria-label=\"開啟通知選單\"]",
+      "selector": "button.xt-bell,.xt-bell-panel",
       "system": {
         "origin": "existing",
         "label": "有案例",
@@ -6961,7 +7072,10 @@
       },
       "storybookUrl": "https://x-talent-storybook.x-talent.workers.dev/?path=/story/%E4%BD%88%E5%B1%80%E5%85%83%E4%BB%B6-header-notificationbell--default",
       "hubUrl": "https://x-talent-design-hub.x-talent.workers.dev/?view=library&component=notification-bell",
-      "sourceUrl": "https://xtalent-explore-proposal.bonny80.chatgpt.site/mentors/?role=mentee"
+      "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-alerts-mentor&mode=play",
+      "date": "2026-12-28",
+      "catalogDate": "2026-12-28",
+      "prototypeFile": "app/NotificationCenter.js"
     },
     {
       "id": "chat-list",
@@ -7189,7 +7303,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx",
       "sourceFile": "CommerceUI.tsx",
       "system": {
         "origin": "pattern",
@@ -7242,7 +7356,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/PaymentFields.tsx",
+      "mapping": "導師站 v113 · app/PaymentFields.tsx",
       "sourceFile": "PaymentFields.tsx",
       "system": {
         "origin": "pattern",
@@ -7291,7 +7405,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/PaymentFields.tsx",
+      "mapping": "導師站 v113 · app/PaymentFields.tsx",
       "sourceFile": "PaymentFields.tsx",
       "system": {
         "origin": "pattern",
@@ -7348,7 +7462,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx · OrderSummary",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx · OrderSummary",
       "sourceComponent": {
         "id": "order-summary",
         "export": "OrderSummary",
@@ -7411,7 +7525,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/Checkout.tsx",
+      "mapping": "導師站 v113 · app/Checkout.tsx",
       "sourceFile": "Checkout.tsx",
       "system": {
         "origin": "pattern",
@@ -7456,7 +7570,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout-expired",
-      "mapping": "導師站 v106 · app/Checkout.tsx",
+      "mapping": "導師站 v113 · app/Checkout.tsx",
       "sourceFile": "Checkout.tsx",
       "system": {
         "origin": "pattern",
@@ -7499,7 +7613,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-success",
-      "mapping": "導師站 v106 · app/BookingOutcome.tsx",
+      "mapping": "導師站 v113 · app/BookingOutcome.tsx",
       "sourceFile": "BookingOutcome.tsx",
       "system": {
         "origin": "pattern",
@@ -7544,7 +7658,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=payment-processing",
-      "mapping": "導師站 v106 · app/BookingOutcome.tsx",
+      "mapping": "導師站 v113 · app/BookingOutcome.tsx",
       "sourceFile": "BookingOutcome.tsx",
       "system": {
         "origin": "pattern",
@@ -7587,7 +7701,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/Checkout.tsx",
+      "mapping": "導師站 v113 · app/Checkout.tsx",
       "sourceFile": "Checkout.tsx",
       "system": {
         "origin": "pattern",
@@ -7746,7 +7860,7 @@
         "public-profile": "booking-paid"
       },
       "rules": [
-        "只列導師自訂題目，未設定題目時省略。",
+        "只列文字題與單選題，連結可貼在文字題。沒有題目時省略問卷。",
         "事前問卷的輸入框、多行文字及選單沿用 Field Spec，必填欄位送出時會提示缺漏並保留答案"
       ],
       "catalogDate": "2026-12-06",
@@ -7814,7 +7928,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-free",
-      "mapping": "導師站 v106 · app/BookingFlow.tsx",
+      "mapping": "導師站 v113 · app/BookingFlow.tsx",
       "sourceFile": "BookingFlow.tsx",
       "system": {
         "origin": "variant",
@@ -7950,7 +8064,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
-      "mapping": "導師站 v106 · app/LevelVisual.tsx",
+      "mapping": "導師站 v113 · app/LevelVisual.tsx",
       "sourceFile": "LevelVisual.tsx",
       "system": {
         "origin": "pattern",
@@ -8005,7 +8119,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-reviews-expanded&mode=play",
-      "mapping": "導師站 v106 · app/ExpandableReview.tsx · ExpandableReview",
+      "mapping": "導師站 v113 · app/ExpandableReview.tsx · ExpandableReview",
       "sourceComponent": {
         "id": "expandable-review",
         "export": "ExpandableReview",
@@ -8244,7 +8358,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/GrowthComponents.tsx · MentorLevelProgress",
+      "mapping": "導師站 v113 · app/GrowthComponents.tsx · MentorLevelProgress",
       "sourceComponent": {
         "id": "mentor-level-progress",
         "export": "MentorLevelProgress",
@@ -8306,7 +8420,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/GrowthComponents.tsx · LevelMilestones",
+      "mapping": "導師站 v113 · app/GrowthComponents.tsx · LevelMilestones",
       "sourceComponent": {
         "id": "mentor-level-milestones",
         "export": "LevelMilestones",
@@ -8359,7 +8473,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/GrowthComponents.tsx · MentorServiceStats",
+      "mapping": "導師站 v113 · app/GrowthComponents.tsx · MentorServiceStats",
       "sourceComponent": {
         "id": "mentor-service-stats",
         "export": "MentorServiceStats",
@@ -8413,7 +8527,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/GrowthActivity.tsx · MentorActivityChart",
+      "mapping": "導師站 v113 · app/GrowthActivity.tsx · MentorActivityChart",
       "sourceComponent": {
         "id": "mentor-activity-chart",
         "export": "MentorActivityChart",
@@ -8473,7 +8587,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/Growth.tsx",
+      "mapping": "導師站 v113 · app/Growth.tsx",
       "sourceFile": "Growth.tsx",
       "system": {
         "origin": "pattern",
@@ -8518,7 +8632,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-intro",
-      "mapping": "導師站 v106 · app/Growth.tsx",
+      "mapping": "導師站 v113 · app/Growth.tsx",
       "sourceFile": "Growth.tsx",
       "system": {
         "origin": "pattern",
@@ -8562,7 +8676,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-filled",
-      "mapping": "導師站 v106 · app/Plans.tsx",
+      "mapping": "導師站 v113 · app/Plans.tsx",
       "sourceFile": "Plans.tsx",
       "system": {
         "origin": "pattern",
@@ -8607,7 +8721,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid",
-      "mapping": "導師站 v106 · app/Plans.tsx",
+      "mapping": "導師站 v113 · app/Plans.tsx",
       "sourceFile": "Plans.tsx",
       "system": {
         "origin": "pattern",
@@ -8657,7 +8771,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid",
-      "mapping": "導師站 v106 · app/Plans.tsx",
+      "mapping": "導師站 v113 · app/Plans.tsx",
       "sourceFile": "Plans.tsx",
       "system": {
         "origin": "pattern",
@@ -8696,7 +8810,7 @@
         "mentor-plans": "plan-paid"
       },
       "rules": [
-        "選擇共用或自訂開放時段。"
+        "只顯示「套用可預約時段」。單選框在左、文字在右，垂直置中。免費方案至少須提前 48 小時。"
       ],
       "catalogDate": "2026-11-23",
       "changes": [
@@ -8707,7 +8821,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid",
-      "mapping": "導師站 v106 · app/PlanSchedule.tsx · PlanScheduleChoice",
+      "mapping": "導師站 v113 · app/PlanSchedule.tsx · PlanScheduleChoice",
       "sourceComponent": {
         "id": "plan-schedule-choice",
         "export": "PlanScheduleChoice",
@@ -8717,8 +8831,7 @@
         ],
         "scenes": [
           "plan-new",
-          "plan-edit",
-          "plan-custom"
+          "plan-edit"
         ]
       },
       "sourceFile": "PlanSchedule.tsx",
@@ -8763,7 +8876,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-      "mapping": "導師站 v106 · app/SharedAvailability.tsx",
+      "mapping": "導師站 v113 · app/SharedAvailability.tsx",
       "sourceFile": "SharedAvailability.tsx",
       "system": {
         "origin": "pattern",
@@ -8806,7 +8919,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-      "mapping": "導師站 v106 · app/SharedAvailability.tsx",
+      "mapping": "導師站 v113 · app/SharedAvailability.tsx",
       "hint": "展開可預約時段後切到「特定日期調整」。",
       "sourceFile": "SharedAvailability.tsx",
       "system": {
@@ -8850,7 +8963,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid-no-bank",
-      "mapping": "導師站 v106 · app/Plans.tsx",
+      "mapping": "導師站 v113 · app/Plans.tsx",
       "hint": "在尚未設定收款的收費方案中嘗試上架，即可查看設定入口。",
       "sourceFile": "Plans.tsx",
       "system": {
@@ -8895,7 +9008,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx · ThresholdCard",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx · ThresholdCard",
       "sourceComponent": {
         "id": "payout-threshold",
         "export": "ThresholdCard",
@@ -8957,7 +9070,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx",
       "sourceFile": "CommerceUI.tsx",
       "system": {
         "origin": "pattern",
@@ -9000,7 +9113,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/RevenueOverview.tsx · IncomeSummary",
+      "mapping": "導師站 v113 · app/RevenueOverview.tsx · IncomeSummary",
       "sourceComponent": {
         "id": "income-summary",
         "export": "IncomeSummary",
@@ -9059,7 +9172,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/IncomeVisuals.tsx · IncomeChart",
+      "mapping": "導師站 v113 · app/IncomeVisuals.tsx · IncomeChart",
       "sourceComponent": {
         "id": "income-chart",
         "export": "IncomeChart",
@@ -9114,7 +9227,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/IncomeVisuals.tsx",
+      "mapping": "導師站 v113 · app/IncomeVisuals.tsx",
       "sourceFile": "IncomeVisuals.tsx",
       "system": {
         "origin": "pattern",
@@ -9158,7 +9271,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/RevenueOverview.tsx",
+      "mapping": "導師站 v113 · app/RevenueOverview.tsx",
       "sourceFile": "RevenueOverview.tsx",
       "system": {
         "origin": "pattern",
@@ -9202,7 +9315,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-transactions",
-      "mapping": "導師站 v106 · app/Income.tsx · TransactionList",
+      "mapping": "導師站 v113 · app/Income.tsx · TransactionList",
       "sourceComponent": {
         "id": "income-transaction-list",
         "export": "TransactionList",
@@ -9260,7 +9373,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-transactions",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx · MoneyBreakdown",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx · MoneyBreakdown",
       "hint": "在交易明細點選一筆交易，即可查看金額拆解。",
       "sourceComponent": {
         "id": "money-breakdown",
@@ -9315,7 +9428,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-payouts",
-      "mapping": "導師站 v106 · app/Income.tsx",
+      "mapping": "導師站 v113 · app/Income.tsx",
       "sourceFile": "Income.tsx",
       "system": {
         "origin": "pattern",
@@ -9365,7 +9478,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-settings",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx · BankAccountRow",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx · BankAccountRow",
       "sourceComponent": {
         "id": "bank-account-row",
         "export": "BankAccountRow",
@@ -9423,7 +9536,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-settings-missing",
-      "mapping": "導師站 v106 · app/Income.tsx",
+      "mapping": "導師站 v113 · app/Income.tsx",
       "sourceFile": "Income.tsx",
       "system": {
         "origin": "pattern",
@@ -9500,7 +9613,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming",
-      "mapping": "導師站 v106 · app/ReservationDetails.tsx",
+      "mapping": "導師站 v113 · app/ReservationDetails.tsx",
       "sourceFile": "ReservationDetails.tsx",
       "system": {
         "origin": "pattern",
@@ -9553,7 +9666,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming",
-      "mapping": "導師站 v106 · app/ReservationDetails.tsx",
+      "mapping": "導師站 v113 · app/ReservationDetails.tsx",
       "sourceFile": "ReservationDetails.tsx",
       "system": {
         "origin": "pattern",
@@ -9610,7 +9723,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-history",
-      "mapping": "導師站 v106 · app/ReservationDetails.tsx",
+      "mapping": "導師站 v113 · app/ReservationDetails.tsx",
       "sourceFile": "ReservationDetails.tsx",
       "system": {
         "origin": "variant",
@@ -9765,7 +9878,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "hint": "免費場次請前往回饋的下一步，即可查看贊助金額。",
       "sourceFile": "Contributions.tsx",
       "system": {
@@ -9822,7 +9935,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-checkout",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "sourceFile": "Contributions.tsx",
       "system": {
         "origin": "pattern",
@@ -9890,7 +10003,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-failed",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "sourceFile": "Contributions.tsx",
       "system": {
         "origin": "pattern",
@@ -9933,7 +10046,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-success",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "sourceFile": "Contributions.tsx",
       "system": {
         "origin": "pattern",
@@ -9982,7 +10095,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history",
-      "mapping": "導師站 v106 · app/Bookings.tsx",
+      "mapping": "導師站 v113 · app/Bookings.tsx",
       "sourceFile": "Bookings.tsx",
       "system": {
         "origin": "variant",
@@ -10031,7 +10144,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-feedback",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "hint": "在免費場次按下一步，即可查看贊助金額與感謝訊息。",
       "sourceFile": "Contributions.tsx",
       "system": {
@@ -10094,7 +10207,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-history",
-      "mapping": "導師站 v106 · app/MentorSearch.tsx",
+      "mapping": "導師站 v113 · app/MentorSearch.tsx",
       "sourceFile": "MentorSearch.tsx",
       "system": {
         "origin": "pattern",
@@ -10133,7 +10246,7 @@
         "mentee-edit": "default"
       },
       "rules": [
-        "職位、技能與主題分別多選，移除職位仍保留已選的技能與主題",
+        "職位可清空，最多 10 個。每個職位的技能和主題各選 1–10 項。移除職位並儲存時清除該職位的選擇。",
         "每項標題旁顯示自己的「已選 X / 10」",
         "可移除的已選標籤使用 CompactCategoryPicker 的 brand-100 底色與 brand-700 文字"
       ],
@@ -10152,7 +10265,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-edit&mode=play",
       "story": "MenteePreferenceSection",
-      "mapping": "導師站 v106 · app/MenteePreferences.tsx",
+      "mapping": "導師站 v113 · app/MenteePreferences.tsx",
       "sourceFile": "MenteePreferences.tsx",
       "system": {
         "origin": "variant",
@@ -10202,7 +10315,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-profile",
       "story": "MenteeWatchedPositionsCard",
-      "mapping": "導師站 v106 · app/MenteeReadView.tsx",
+      "mapping": "導師站 v113 · app/MenteeReadView.tsx",
       "sourceFile": "MenteeReadView.tsx",
       "system": {
         "origin": "existing",
@@ -10257,7 +10370,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-profile",
       "story": "MenteeSummaryBar",
-      "mapping": "導師站 v106 · app/MentorReadView.tsx",
+      "mapping": "導師站 v113 · app/MentorReadView.tsx",
       "sourceFile": "MentorReadView.tsx",
       "system": {
         "origin": "existing",
@@ -10314,7 +10427,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-profile",
       "story": "PersonalLinksGrid",
-      "mapping": "導師站 v106 · app/SocialLinks.tsx",
+      "mapping": "導師站 v113 · app/SocialLinks.tsx",
       "sourceFile": "SocialLinks.tsx",
       "system": {
         "origin": "existing",
@@ -10365,7 +10478,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-profile-empty",
-      "mapping": "導師站 v106 · app/ProfileSections.tsx",
+      "mapping": "導師站 v113 · app/ProfileSections.tsx",
       "sourceFile": "ProfileSections.tsx",
       "system": {
         "origin": "variant",
@@ -10423,7 +10536,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
       "story": "ProfileEditChapterNav",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "sourceFile": "MentorProfile.tsx",
       "system": {
         "origin": "existing",
@@ -10474,7 +10587,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "hint": "向下捲動表單，離開頂部操作列後即可查看浮動儲存列。",
       "sourceFile": "MentorProfile.tsx",
       "system": {
@@ -10604,7 +10717,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
       "story": "CompactCategoryPicker",
-      "mapping": "導師站 v106 · app/CompactCategoryField.tsx",
+      "mapping": "導師站 v113 · app/CompactCategoryField.tsx",
       "sourceFile": "CompactCategoryField.tsx",
       "system": {
         "origin": "existing",
@@ -10656,7 +10769,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
       "story": "ExperienceReorderHeader",
-      "mapping": "導師站 v106 · app/src/components/profile/edit/ReorderControl.tsx",
+      "mapping": "導師站 v113 · app/src/components/profile/edit/ReorderControl.tsx",
       "sourceFile": "src/components/profile/edit/ReorderControl.tsx",
       "system": {
         "origin": "existing",
@@ -10706,7 +10819,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-avatar",
       "story": "MenteeAvatarDialog",
-      "mapping": "導師站 v106 · app/AvatarPolicy.tsx",
+      "mapping": "導師站 v113 · app/AvatarPolicy.tsx",
       "sourceFile": "AvatarPolicy.tsx",
       "system": {
         "origin": "existing",
@@ -10824,7 +10937,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-both-unread&mode=play",
-      "mapping": "導師站 v106 · app/MentorHeader.tsx ／ #985",
+      "mapping": "導師站 v113 · app/MentorHeader.tsx ／ #985",
       "hint": "點頁首頭像展開帳號選單，即可查看切換滑桿。",
       "sourceFile": "MentorHeader.tsx",
       "system": {
@@ -10930,7 +11043,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-both-unread&mode=play",
-      "mapping": "導師站 v106 · app/MentorHeader.tsx ／ #985",
+      "mapping": "導師站 v113 · app/MentorHeader.tsx ／ #985",
       "sourceFile": "MentorHeader.tsx",
       "system": {
         "origin": "variant",
@@ -10976,7 +11089,7 @@
         "role-switch": "role-missing-mentee"
       },
       "rules": [
-        "切換成導師時，提醒先說明完成必填資料後成為 L1 並公開在導師搜尋；切換成學員時可開啟「編輯學員資料」或稍後再填",
+        "導師資料尚未完成時顯示「補齊必填資料後即成為導師，並公開在導師搜尋」。關閉後若仍未完成，重整或登入時再次提醒。學員可略過，之後從選單編輯學員資料。",
         "通知外框沿用 Storybook 預設 rounded-md，四角皆為 6px，浮在頁首下方，關閉時維持頁首與內容的位置"
       ],
       "catalogDate": "2026-12-17",
@@ -10984,7 +11097,7 @@
         {
           "ticket": "890",
           "date": "2026-12-17",
-          "text": "切換成導師時，提醒先說明完成必填資料後成為 L1 並公開在導師搜尋；切換成學員時可開啟「編輯學員資料」或稍後再填"
+          "text": "導師資料尚未完成時顯示「補齊必填資料後即成為導師，並公開在導師搜尋」。關閉後若仍未完成，重整或登入時再次提醒。學員可略過，之後從選單編輯學員資料。"
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?mode=play&scene=role-missing-mentee",
@@ -11018,8 +11131,8 @@
     {
       "id": "identity-confirmation",
       "name": "IdentityConfirmation",
-      "label": "跨身分通知確認",
-      "selector": "[role=alertdialog],[role=dialog]",
+      "label": "外部連結的身分切換確認",
+      "selector": "[role=dialog]:not(.xt-bell-panel):has(h2),[role=alertdialog]",
       "kind": "業務元件",
       "screens": [
         "role-switch"
@@ -11028,7 +11141,8 @@
         "role-switch": "role-notice-mentor"
       },
       "rules": [
-        "開啟通知後確認是否切換至另一身分。"
+        "從外部連結開啟另一身分的預約時，先詢問是否切換身分，取消後留在原頁",
+        "站內鈴鐺只列出目前身分的通知，不會要求切換身分"
       ],
       "catalogDate": "2026-11-23",
       "changes": [
@@ -11039,7 +11153,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-notice-mentor",
-      "mapping": "導師站 v106 · app/App.tsx",
+      "mapping": "導師站 v113 · app/App.tsx",
       "sourceFile": "App.tsx",
       "system": {
         "origin": "pattern",
@@ -11395,7 +11509,7 @@
       "id": "chat-notification",
       "name": "ChatNotification",
       "label": "通知浮層",
-      "selector": ".notification-popover",
+      "selector": ".xt-bell-panel",
       "kind": "業務元件",
       "screens": [
         "chat"
@@ -12163,7 +12277,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-transactions-empty",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx",
       "sourceFile": "CommerceUI.tsx",
       "system": {
         "origin": "pattern",
@@ -12209,7 +12323,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-transactions",
-      "mapping": "導師站 v106 · app/Income.tsx",
+      "mapping": "導師站 v113 · app/Income.tsx",
       "sourceFile": "Income.tsx",
       "system": {
         "origin": "pattern",
@@ -12253,7 +12367,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-settings-rejected",
-      "mapping": "導師站 v106 · app/Income.tsx",
+      "mapping": "導師站 v113 · app/Income.tsx",
       "sourceFile": "Income.tsx",
       "system": {
         "origin": "pattern",
@@ -12296,7 +12410,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-loading",
-      "mapping": "導師站 v106 · app/Growth.tsx",
+      "mapping": "導師站 v113 · app/Growth.tsx",
       "sourceFile": "Growth.tsx",
       "system": {
         "origin": "pattern",
@@ -12337,7 +12451,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-error",
-      "mapping": "導師站 v106 · app/Growth.tsx",
+      "mapping": "導師站 v113 · app/Growth.tsx",
       "sourceFile": "Growth.tsx",
       "system": {
         "origin": "pattern",
@@ -12383,7 +12497,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-refund",
-      "mapping": "導師站 v106 · app/Growth.tsx",
+      "mapping": "導師站 v113 · app/Growth.tsx",
       "sourceFile": "Growth.tsx",
       "system": {
         "origin": "pattern",
@@ -12483,7 +12597,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=booking-paid",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx",
       "sourceFile": "CommerceUI.tsx",
       "system": {
         "origin": "variant",
@@ -12994,7 +13108,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/CommerceDetails.tsx",
+      "mapping": "導師站 v113 · app/CommerceDetails.tsx",
       "sourceFile": "CommerceDetails.tsx",
       "system": {
         "origin": "variant",
@@ -13050,7 +13164,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/CommerceDetails.tsx",
+      "mapping": "導師站 v113 · app/CommerceDetails.tsx",
       "sourceFile": "CommerceDetails.tsx",
       "system": {
         "origin": "pattern",
@@ -13095,7 +13209,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=checkout",
-      "mapping": "導師站 v106 · app/PaymentFields.tsx",
+      "mapping": "導師站 v113 · app/PaymentFields.tsx",
       "sourceFile": "PaymentFields.tsx",
       "system": {
         "origin": "pattern",
@@ -13171,7 +13285,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/IncomeMetricArt.tsx · IncomeMetricArt",
+      "mapping": "導師站 v113 · app/IncomeMetricArt.tsx · IncomeMetricArt",
       "sourceComponent": {
         "id": "income-metric-art",
         "export": "IncomeMetricArt",
@@ -13229,7 +13343,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income-transactions",
-      "mapping": "導師站 v106 · app/CommerceUI.tsx",
+      "mapping": "導師站 v113 · app/CommerceUI.tsx",
       "sourceFile": "CommerceUI.tsx",
       "system": {
         "origin": "pattern",
@@ -13278,7 +13392,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit&mode=play",
-      "mapping": "導師站 v106 · app/EditableProfileImages.tsx",
+      "mapping": "導師站 v113 · app/EditableProfileImages.tsx",
       "sourceFile": "EditableProfileImages.tsx",
       "system": {
         "origin": "variant",
@@ -13332,7 +13446,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "sourceFile": "MentorProfile.tsx",
       "system": {
         "origin": "variant",
@@ -13392,7 +13506,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "sourceFile": "MentorProfile.tsx",
       "system": {
         "origin": "variant",
@@ -13471,7 +13585,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
       "story": "JobExperienceSection",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "sourceFile": "MentorProfile.tsx",
       "system": {
         "origin": "existing",
@@ -13530,7 +13644,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
       "story": "EducationSection",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "sourceFile": "MentorProfile.tsx",
       "system": {
         "origin": "existing",
@@ -13589,7 +13703,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=owner-edit",
       "story": "LinksSection",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "sourceFile": "MentorProfile.tsx",
       "system": {
         "origin": "existing",
@@ -13651,7 +13765,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
-      "mapping": "導師站 v106 · app/MentorReadView.tsx",
+      "mapping": "導師站 v113 · app/MentorReadView.tsx",
       "sourceFile": "MentorReadView.tsx",
       "system": {
         "origin": "variant",
@@ -13702,7 +13816,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
-      "mapping": "導師站 v106 · app/ProfileSections.tsx",
+      "mapping": "導師站 v113 · app/ProfileSections.tsx",
       "sourceFile": "ProfileSections.tsx",
       "system": {
         "origin": "variant",
@@ -13756,7 +13870,7 @@
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
       "story": "MentorSummaryBar",
-      "mapping": "導師站 v106 · app/MentorReadView.tsx",
+      "mapping": "導師站 v113 · app/MentorReadView.tsx",
       "sourceFile": "MentorReadView.tsx",
       "system": {
         "origin": "existing",
@@ -13818,7 +13932,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=public-plans",
-      "mapping": "導師站 v106 · app/LevelVisual.tsx",
+      "mapping": "導師站 v113 · app/LevelVisual.tsx",
       "sourceFile": "LevelVisual.tsx",
       "system": {
         "origin": "pattern",
@@ -13908,6 +14022,11 @@
       ],
       "catalogDate": "2026-12-17",
       "changes": [
+        {
+          "ticket": "985",
+          "date": "2026-12-28",
+          "text": "鈴鐺只顯示目前身分的通知和未讀數，沒有未讀時隱藏數字"
+        },
         {
           "ticket": "985",
           "date": "2026-12-17",
@@ -14008,7 +14127,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming",
-      "mapping": "導師站 v106 · app/ReservationDetails.tsx",
+      "mapping": "導師站 v113 · app/ReservationDetails.tsx",
       "sourceFile": "ReservationDetails.tsx",
       "system": {
         "origin": "variant",
@@ -14205,7 +14324,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid",
-      "mapping": "導師站 v106 · app/Plans.tsx",
+      "mapping": "導師站 v113 · app/Plans.tsx",
       "sourceFile": "Plans.tsx",
       "system": {
         "origin": "pattern",
@@ -14251,7 +14370,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-      "mapping": "導師站 v106 · app/SharedAvailability.tsx",
+      "mapping": "導師站 v113 · app/SharedAvailability.tsx",
       "sourceFile": "SharedAvailability.tsx",
       "system": {
         "origin": "pattern",
@@ -14286,7 +14405,7 @@
         "mentor-plans": "plan-paid"
       },
       "rules": [
-        "方案編輯時可選擇文字、單選或連結題。"
+        "只提供文字題與單選題。文字題可直接貼上連結。"
       ],
       "catalogDate": "2026-11-23",
       "changes": [
@@ -14297,7 +14416,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-paid",
-      "mapping": "導師站 v106 · app/QuestionnaireSelect.tsx",
+      "mapping": "導師站 v113 · app/QuestionnaireSelect.tsx",
       "sourceFile": "QuestionnaireSelect.tsx",
       "system": {
         "origin": "variant",
@@ -14355,7 +14474,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support-checkout",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "sourceFile": "Contributions.tsx",
       "system": {
         "origin": "pattern",
@@ -14401,7 +14520,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "sourceFile": "Contributions.tsx",
       "system": {
         "origin": "pattern",
@@ -14453,7 +14572,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=support",
-      "mapping": "導師站 v106 · app/Contributions.tsx",
+      "mapping": "導師站 v113 · app/Contributions.tsx",
       "sourceFile": "Contributions.tsx",
       "system": {
         "origin": "pattern",
@@ -14655,14 +14774,14 @@
         "mentor-search": "mentor-search-filters"
       },
       "rules": [
-        "技能、主題可複選，產業單選。符合任一條件且符合搜尋關鍵字的導師都會列出。"
+        "技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。"
       ],
       "catalogDate": "2026-12-17",
       "changes": [
         {
           "date": "2026-12-17",
           "ticket": "839",
-          "text": "技能、主題可複選，產業單選。符合任一條件且符合搜尋關鍵字的導師都會列出。"
+          "text": "技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。"
         },
         {
           "ticket": "839",
@@ -14926,7 +15045,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=components",
-      "mapping": "導師站 v106 · app/AvatarPolicy.tsx",
+      "mapping": "導師站 v113 · app/AvatarPolicy.tsx",
       "referenceId": "mentor-components",
       "sourceFile": "AvatarPolicy.tsx",
       "system": {
@@ -14975,7 +15094,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=components",
-      "mapping": "導師站 v106 · app/QuestionnaireSelect.tsx",
+      "mapping": "導師站 v113 · app/QuestionnaireSelect.tsx",
       "referenceId": "mentor-components",
       "sourceFile": "QuestionnaireSelect.tsx",
       "system": {
@@ -15034,7 +15153,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=leave",
-      "mapping": "導師站 v106 · app/App.tsx",
+      "mapping": "導師站 v113 · app/App.tsx",
       "sourceFile": "App.tsx",
       "system": {
         "origin": "variant",
@@ -15087,7 +15206,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=required-error",
-      "mapping": "導師站 v106 · app/MentorProfile.tsx",
+      "mapping": "導師站 v113 · app/MentorProfile.tsx",
       "sourceFile": "MentorProfile.tsx",
       "system": {
         "origin": "variant",
@@ -15226,7 +15345,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming",
-      "mapping": "導師站 v106 · app/Bookings.tsx",
+      "mapping": "導師站 v113 · app/Bookings.tsx",
       "sourceFile": "Bookings.tsx",
       "system": {
         "origin": "variant",
@@ -15275,7 +15394,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-pending",
-      "mapping": "導師站 v106 · app/Bookings.tsx",
+      "mapping": "導師站 v113 · app/Bookings.tsx",
       "sourceFile": "Bookings.tsx",
       "system": {
         "origin": "variant",
@@ -15343,7 +15462,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=bookings-upcoming",
-      "mapping": "導師站 v106 · app/Bookings.tsx",
+      "mapping": "導師站 v113 · app/Bookings.tsx",
       "sourceFile": "Bookings.tsx",
       "system": {
         "origin": "pattern",
@@ -15391,7 +15510,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=mentee-auto-cancelled",
-      "mapping": "導師站 v106 · app/Bookings.tsx",
+      "mapping": "導師站 v113 · app/Bookings.tsx",
       "sourceFile": "Bookings.tsx",
       "system": {
         "origin": "variant",
@@ -15442,7 +15561,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=tip-feedback",
-      "mapping": "導師站 v106 · app/Bookings.tsx",
+      "mapping": "導師站 v113 · app/Bookings.tsx",
       "sourceFile": "Bookings.tsx",
       "system": {
         "origin": "variant",
@@ -15652,7 +15771,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=welcome",
-      "mapping": "導師站 v106 · app/ActivationChecklist.tsx",
+      "mapping": "導師站 v113 · app/ActivationChecklist.tsx",
       "sourceFile": "ActivationChecklist.tsx",
       "system": {
         "origin": "pattern",
@@ -15732,7 +15851,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/DashboardUI.tsx · DashboardStats",
+      "mapping": "導師站 v113 · app/DashboardUI.tsx · DashboardStats",
       "sourceComponent": {
         "id": "dashboard-stats",
         "export": "DashboardStats",
@@ -15796,7 +15915,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/DashboardMetricArt.tsx · DashboardMetricArt",
+      "mapping": "導師站 v113 · app/DashboardMetricArt.tsx · DashboardMetricArt",
       "sourceComponent": {
         "id": "dashboard-metric-art",
         "export": "DashboardMetricArt",
@@ -15858,7 +15977,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/DashboardUI.tsx · PeriodControl",
+      "mapping": "導師站 v113 · app/DashboardUI.tsx · PeriodControl",
       "sourceComponent": {
         "id": "dashboard-period-control",
         "export": "PeriodControl",
@@ -15928,7 +16047,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=growth-l2",
-      "mapping": "導師站 v106 · app/DashboardUI.tsx · PeriodBars",
+      "mapping": "導師站 v113 · app/DashboardUI.tsx · PeriodBars",
       "sourceComponent": {
         "id": "dashboard-period-bars",
         "export": "PeriodBars",
@@ -15985,7 +16104,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=income",
-      "mapping": "導師站 v106 · app/RevenueOverview.tsx · RevenueOverview",
+      "mapping": "導師站 v113 · app/RevenueOverview.tsx · RevenueOverview",
       "sourceComponent": {
         "id": "revenue-overview",
         "export": "RevenueOverview",
@@ -16049,7 +16168,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plan-new",
-      "mapping": "導師站 v106 · app/MentorFields.tsx · MentorSelect",
+      "mapping": "導師站 v113 · app/MentorFields.tsx · MentorSelect",
       "sourceComponent": {
         "id": "mentor-select",
         "export": "MentorSelect",
@@ -16118,7 +16237,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-      "mapping": "導師站 v106 · app/MentorFields.tsx · MentorDatePicker",
+      "mapping": "導師站 v113 · app/MentorFields.tsx · MentorDatePicker",
       "hint": "展開可預約時段，切到「特定日期調整」後點選日期。",
       "sourceComponent": {
         "id": "mentor-date-picker",
@@ -16191,7 +16310,7 @@
         }
       ],
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=plans-availability&mode=play",
-      "mapping": "導師站 v106 · app/SharedAvailability.tsx · SharedAvailabilityEditor",
+      "mapping": "導師站 v113 · app/SharedAvailability.tsx · SharedAvailabilityEditor",
       "sourceComponent": {
         "id": "shared-availability",
         "export": "SharedAvailabilityEditor",
@@ -19656,7 +19775,7 @@
       "sourceUrl": "https://xtalent-mentor-742.bonny80.chatgpt.site/?scene=role-both-unread&mode=play",
       "code": null,
       "prototypeFile": "app/Inbox.tsx",
-      "mapping": "#985 · InboxButton · Header 與 UserDropdown 的組合用法，沒有獨立 Story",
+      "mapping": "InboxButton · 聊聊未讀數獨立計算，不併入通知鈴鐺",
       "system": {
         "origin": "pattern",
         "label": "無獨立案例",
@@ -20196,7 +20315,7 @@
       },
       "profile-completion-notice": {
         "level": "業務元件",
-        "scope": "切換成導師時，提醒先說明完成必填資料後成為 L1 並公開在導師搜尋；切換成學員時可開啟「編輯學員資料」或稍後再填",
+        "scope": "導師資料尚未完成時顯示「補齊必填資料後即成為導師，並公開在導師搜尋」。關閉後若仍未完成，重整或登入時再次提醒。學員可略過，之後從選單編輯學員資料。",
         "reuse": [
           {
             "name": "Toast",
@@ -20306,7 +20425,7 @@
       },
       "direction-tabs": {
         "level": "既有延伸",
-        "scope": "標題與各自的已選數量並列，職位、技能與主題可分別編輯",
+        "scope": "技能和主題依職位分組，各自顯示已選數量和漏選提醒。",
         "reuse": [
           {
             "name": "個人頁編輯",
@@ -20352,7 +20471,7 @@
       },
       "pool-filters": {
         "level": "業務元件",
-        "scope": "技能、主題可複選，產業單選。符合任一條件且符合搜尋關鍵字的導師都會列出。",
+        "scope": "技能、主題與產業都可多選。同類符合任一項，跨類須同時符合，未選的類別略過。",
         "reuse": [
           {
             "name": "MentorFilterDropdown",
@@ -20604,7 +20723,7 @@
       },
       "plan-schedule": {
         "level": "業務元件",
-        "scope": "選擇共用或自訂開放時段。",
+        "scope": "只顯示「套用可預約時段」。單選框在左、文字在右，垂直置中。免費方案至少須提前 48 小時。",
         "reuse": []
       },
       "availability-grid": {
@@ -20994,7 +21113,7 @@
       },
       "question-type": {
         "level": "業務元件",
-        "scope": "方案編輯時可選擇文字、單選或連結題。",
+        "scope": "只提供文字題與單選題。文字題可直接貼上連結。",
         "reuse": []
       },
       "contribution-summary": {
@@ -21558,16 +21677,16 @@
   ],
   "productReleases": {
     "home": {
-      "version": 24,
+      "version": 30,
+      "commit": "5de946c0d476bfb36e75a92c6cdfedae6edeff5a",
       "source": "https://xtalent-explore-proposal.bonny80.chatgpt.site/",
-      "date": "2026-12-17",
-      "commit": "163c552100b229bc8822f75c4ad031140696d8cc"
+      "date": "2026-12-31"
     },
     "mentor": {
-      "version": 106,
+      "version": 119,
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/",
-      "date": "2026-12-17",
-      "commit": "f7b83efbff666d8a0c5f7eee376a1e6f100b7cda"
+      "date": "2026-12-31",
+      "commit": "065bee94418a47864fe948051b4c487f82a962c4"
     },
     "mentee": {
       "version": 35,
@@ -21576,22 +21695,29 @@
       "commit": "a95041ac02b632176bec2ae5b1bb046be21f592f"
     },
     "chat": {
-      "version": 30,
+      "version": 38,
       "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
-      "date": "2026-12-17",
-      "commit": "63fff9983b3339f65320ee223fbadd0bdd43cc1b"
+      "date": "2026-12-31",
+      "commit": "e34ab277a46e27749fe13ec36ccb0522bdbb7849"
     },
     "mentorOnboarding": {
-      "version": 110,
+      "version": 119,
       "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/onboarding/",
-      "date": "2026-12-29",
-      "commit": "10737bcdad17f3e3abf9f877db0e8b428ba016af"
+      "date": "2026-12-31",
+      "commit": "065bee94418a47864fe948051b4c487f82a962c4"
     },
     "menteeOnboarding": {
       "version": 39,
       "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/onboarding/",
       "date": "2026-12-29",
       "commit": "0b58c104ef0593972b5d169d67c190b94231d61e"
+    },
+    "menteeProfile": {
+      "version": 48,
+      "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/",
+      "date": "2026-12-31",
+      "commit": "b59e93cd09842a9bff7e49fa355a1b4be74e6f29",
+      "sharedSourceCommit": "065bee94418a47864fe948051b4c487f82a962c4"
     }
   },
   "legacyMentorRelease": {
@@ -21636,6 +21762,49 @@
         "從預約聯絡時，依目前身分、預約編號和聯絡對象核對，返回同一個預約頁籤。",
         "手機對話內的返回鍵先回清單，再由「返回原頁」退出聊聊。"
       ]
+    },
+    "notifications": {
+      "ticket": "985",
+      "entry": "notification-bell",
+      "screen": "role-switch",
+      "scenario": "role-alerts-mentor",
+      "example": "https://x-talent-design-hub.x-talent.workers.dev/?view=screens&screen=role-switch&ticket=985&scenario=role-alerts-mentor&mode=play",
+      "roles": [
+        "mentor",
+        "mentee"
+      ],
+      "rules": [
+        "鈴鐺只顯示目前身分的通知和未讀數，沒有未讀時隱藏數字",
+        "開啟清單不會標為已讀，點選一則通知後可查看對應的預約",
+        "「全部標為已讀」只影響目前身分，不會清除另一個身分的通知或聊聊未讀",
+        "要看另一個身分的通知，先點頭像切換身分，再開啟鈴鐺"
+      ]
+    }
+  },
+  "headerReleases": {
+    "mentor": {
+      "version": 119,
+      "commit": "065bee94418a47864fe948051b4c487f82a962c4",
+      "source": "https://xtalent-mentor-742.bonny80.chatgpt.site/",
+      "date": "2026-12-31"
+    },
+    "mentee": {
+      "version": 48,
+      "commit": "b59e93cd09842a9bff7e49fa355a1b4be74e6f29",
+      "source": "https://xtalent-mentee-growth.bonny80.chatgpt.site/",
+      "date": "2026-12-31"
+    },
+    "home": {
+      "version": 30,
+      "commit": "5de946c0d476bfb36e75a92c6cdfedae6edeff5a",
+      "source": "https://xtalent-explore-proposal.bonny80.chatgpt.site/",
+      "date": "2026-12-31"
+    },
+    "chat": {
+      "version": 38,
+      "commit": "e34ab277a46e27749fe13ec36ccb0522bdbb7849",
+      "source": "https://xtalent-chat-654.bonny80.chatgpt.site/",
+      "date": "2026-12-31"
     }
   }
 }

@@ -8,3 +8,8 @@ header[data-hub-legacy-header] {
 [data-hub-legacy-header] :is(.xt-pop,.xt730-header-pop,.hp-account-pop:not([hidden])) {
   visibility:visible; pointer-events:auto;
 }
+/* Isolate the v2 notification button from the older 40px snapshot rule. */
+.hub-account-host header.identity-header[data-header-version="xt-v2"] .fr-header-actions button.fr-icon[aria-label="通知"] {
+  width:30px!important; height:30px!important; min-width:30px!important; min-height:30px!important;
+  color:inherit!important;
+}
