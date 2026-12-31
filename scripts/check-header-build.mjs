@@ -84,3 +84,7 @@ for (const file of ['index.html','pages/frontend.html']) {
   const weights=source(file).match(/Noto\+Sans\+TC:wght@([0-9;]+)/)?.[1]?.split(';')
   assert.ok(weights?.includes('600'),file+' must load the actual semibold face used by the menu')
 }
+
+const chatAdapter=source('chat/account-adapter.css')
+assert.ok(source('chat/preview.html').includes('account-adapter.css?v='+signature(chatAdapter).slice(0,12)), 'Stale chat menu adapter')
+assert.ok(chatAdapter.includes('.xm-account-menu.identity-menu .identity-options h3{color:var(--ds-fg-secondary)}'), 'Use the shared text color for the chat menu title')

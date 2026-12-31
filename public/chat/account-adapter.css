@@ -6,3 +6,5 @@
 .hub-chat-account .identity-header[data-header-version="xt-v2"] .identity-trigger{--identity-tint:inherit;--identity-ink:inherit;--identity-ring:inherit}
 .hub-chat-account .identity-header[data-header-version="xt-v2"] .identity-trigger .identity-portrait>img{display:block;box-sizing:border-box;min-height:0;max-height:100%;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .hub-chat-account .identity-header[data-header-version="xt-v2"] .identity-trigger[data-role="mentor"] .identity-portrait{outline:2px solid var(--identity-ring);outline-offset:1px}
+/* Chat expects a complete color, but the menu provides HSL channels. */
+.xm-account-menu.identity-menu .identity-options h3{color:var(--ds-fg-secondary)}

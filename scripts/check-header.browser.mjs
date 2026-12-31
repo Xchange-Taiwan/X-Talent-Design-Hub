@@ -132,7 +132,8 @@ async function checkSwitch(track,role) {
     const bounds=panel.getBoundingClientRect()
     const rows=[...panel.querySelectorAll('nav :is(a,button)')]
     const visible=box.top>=Math.max(bounds.top,0)-1 && box.bottom<=Math.min(innerHeight,bounds.bottom)+1
-    return {visible,rowRadii:[...new Set(rows.map(row=>getComputedStyle(row).borderRadius))],
+    const title=getComputedStyle(panel.querySelector('.identity-options h3'))
+    return {visible,title:[title.color,title.fontSize,title.fontWeight,title.lineHeight],rowRadii:[...new Set(rows.map(row=>getComputedStyle(row).borderRadius))],
       background:s.backgroundColor,ink:s.color,border:s.borderWidth,
       current:getComputedStyle(panel.querySelector('.identity-current')).color,
       radius:s.borderRadius,menu:getComputedStyle(panel).borderRadius,
@@ -141,6 +142,7 @@ async function checkSwitch(track,role) {
   })
   assert.ok(result.visible,'Role switch must be visible without scrolling')
   assert.deepEqual(result.rowRadii,['4px'])
+  assert.deepEqual(result.title,['rgb(71, 77, 87)','12px','500','18px'],'Role title must use the shared secondary text style')
   assert.equal(result.version,'1')
   assert.equal(result.background,role==='mentor'?'rgb(235, 230, 255)':'rgb(214, 245, 245)')
   assert.equal(result.ink,result.current)
