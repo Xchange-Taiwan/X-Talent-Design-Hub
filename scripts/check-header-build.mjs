@@ -78,3 +78,9 @@ for (const id of ['home','about']){
   assert.equal(manifest.screens.find(s=>s.hubScreenId===id).sourceVersion,homepage)
   assert.equal(JSON.parse(source('design-hub-kb.json')).screens.find(s=>s.id===id).version,homepage)
 }
+
+// Referencing weight 600 in CSS is insufficient when the webfont only supplies 500 and 700.
+for (const file of ['index.html','pages/frontend.html']) {
+  const weights=source(file).match(/Noto\+Sans\+TC:wght@([0-9;]+)/)?.[1]?.split(';')
+  assert.ok(weights?.includes('600'),file+' must load the actual semibold face used by the menu')
+}
